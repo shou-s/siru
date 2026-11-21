@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>しょう式 AIでつくるAmazon Tシャツ販売手順書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--card:#fff;--ink:#14304d;--sub:#56636f;--accent:#e2633f;--teal:#2f7f86;--line:#06C755;--soft:#eef3f6}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.8;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+.page{max-width:560px;margin:0 auto;padding:0 16px 40px}
+.nw{display:inline-block}
+.cover{margin:0 -16px;width:calc(100% + 32px);max-width:none}
+.screen{background:var(--card);border-radius:20px;padding:26px 20px;margin-top:18px;box-shadow:0 2px 10px rgba(20,48,77,.06)}
+h1{font-size:23px;line-height:1.5;font-weight:900;letter-spacing:.01em}
+h2{font-size:21px;line-height:1.5;font-weight:900;margin-bottom:14px}
+h3{font-size:17px;font-weight:900;margin:18px 0 8px}
+p+p{margin-top:10px}
+.step-k{display:inline-block;background:var(--ink);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:2px 12px;margin-bottom:8px;letter-spacing:.05em}
+.fig{border-radius:14px;margin:6px 0 14px}
+.note{font-size:14px;color:var(--sub)}
+.small{font-size:13px;color:var(--sub)}
+ul.chk{list-style:none;padding:0;margin:8px 0 0}
+ul.chk li{position:relative;padding-left:28px;margin-top:6px}
+ul.chk li:before{content:"";position:absolute;left:2px;top:.45em;width:16px;height:16px;border:2px solid var(--teal);border-radius:4px}
+ol.num{padding-left:1.4em;margin-top:6px}
+ol.num li{margin-top:6px;padding-left:2px}
+ol.num li::marker{font-weight:900;color:var(--teal)}
+details{margin-top:12px;background:var(--soft);border-radius:12px;padding:10px 14px}
+summary{cursor:pointer;font-weight:700;font-size:15px}
+details[open] summary{margin-bottom:6px}
+.pains{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pains span{background:#fdeee8;color:var(--ink);font-weight:700;font-size:15px;border-radius:999px;padding:4px 14px}
+.toc{list-style:none;padding:0;counter-reset:t}
+.toc li{counter-increment:t;border-top:1px solid #e7e1d6}
+.toc li:first-child{border-top:0}
+.toc a{display:flex;align-items:center;gap:12px;padding:11px 2px;color:var(--ink);text-decoration:none;font-weight:700}
+.toc a:before{content:counter(t);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;display:grid;place-items:center}
+.toc a:after{content:"›";margin-left:auto;color:var(--sub);font-size:20px}
+.toc li.sp a:before{content:"！";background:var(--accent)}
+.toc li.sp a{color:var(--accent)}
+.toc li.plain a:before{content:"・";background:#c9c2b5}
+/* プロンプト */
+.ask{font-size:14px;color:var(--sub);margin-bottom:8px}
+.ask b{color:var(--ink)}
+.prompt{border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;padding:8px 10px 8px 14px;font-size:14px;font-weight:700}
+.copy{font:inherit;font-weight:900;font-size:15px;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:8px 16px;cursor:pointer;min-height:40px}
+.copy.done{background:var(--teal)}
+.prompt pre{margin:0;padding:14px;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;line-height:1.75;background:#fbfaf7}
+.prompt.long pre{max-height:260px;overflow:auto;font-size:13.5px}
+.mean{margin-top:12px;background:#fdeee8;border-radius:12px;padding:12px 14px;font-size:15px}
+.mean b{display:block;font-size:13px;color:var(--accent)}
+/* LINE */
+.btn-line{display:block;text-align:center;background:var(--line);color:#fff;font-weight:900;font-size:17px;text-decoration:none;border-radius:999px;padding:15px 14px;box-shadow:0 4px 0 #04a34f;margin-top:14px}
+.btn-line:active{transform:translateY(2px);box-shadow:0 2px 0 #04a34f}
+.linecard{border:2px solid #d6efdf}
+.linecard .book{border-radius:10px;margin-bottom:12px}
+.linecard .q{font-weight:900;font-size:17px}
+.linecard p.d{font-size:15px;margin-top:6px}
+.mid{background:#f2faf5;border:2px solid #cdeedb}
+/* 本人 */
+.me{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.me img{width:64px;height:64px;border-radius:50%;flex:none}
+.me div{font-size:14px;color:var(--sub);line-height:1.5}
+.me b{display:block;color:var(--ink);font-size:16px}
+.honest{border:2px solid var(--accent)}
+.honest h2{color:var(--accent)}
+.fact{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:12px}
+.fact dt{font-size:13px;color:var(--sub);font-weight:700}
+.fact dd{margin:0 0 8px;font-weight:700}
+.fact dd:last-child{margin-bottom:0}
+.voice{margin-top:12px;border-left:4px solid var(--accent);padding:4px 0 4px 12px;font-weight:700}
+/* 動画 */
+.video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;margin-top:10px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.alt{font-size:13px;color:var(--sub);margin-top:8px;text-align:center}
+.alt a{color:var(--sub)}
+.rsv p{font-size:13px;color:var(--sub);margin-top:8px;text-align:center}
+.rsv .btn-line{border-radius:12px}
+/* 最後 */
+.cta img{border-radius:10px}
+.cta .ctatxt{margin:14px 0}
+.cta .contents{margin-top:4px}
+.nowfree{text-align:center;font-weight:900;font-size:18px;color:var(--accent);margin-top:16px}
+.cta .btn-line{font-size:18px;padding:17px 14px}
+.fine{margin-top:16px;font-size:12px;color:var(--sub);text-align:center}
+.fine p+p{margin-top:2px}
+.warn li{margin-top:10px}
+.warn b{color:var(--accent)}
+.foot{text-align:center;font-size:12px;color:var(--sub);margin-top:24px}
+</style>
+</head>
+<body>
+<main class="page">
+
+<img class="cover" src="img/amazon-tshirt-guide/cover.webp" width="1080" height="1080" alt="しょう式 AIでつくるAmazon Tシャツ販売手順書。現役電気工事士×AI しょう。しょうの写真と、イメージのTシャツ2枚（富士山と桜の柄、ヘッドホンをつけた猫の柄）" decoding="async" fetchpriority="high">
+
+<!-- 公式LINE（最初） -->
+<section class="screen linecard">
+  <img class="book" src="img/common/textbook-cover.webp" width="1200" height="676" alt="AIマネタイズの教科書" decoding="async">
+  <p class="q">AIで在宅ワークを始めたい方へ</p>
+  <p class="d">始め方を1冊にまとめた『AIマネタイズの教科書』を、公式LINEで無料でお渡ししています。</p>
+  <a class="btn-line" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener noreferrer">公式LINEで無料で受け取る</a>
+</section>
+
+<!-- 導入 -->
+<section class="screen" id="intro">
+  <h1><span class="nw">絵心ゼロ・在庫なしで、</span><span class="nw">AIとTシャツを作って</span><span class="nw">Amazonで売る</span></h1>
+  <div class="pains"><span>絵心ゼロ</span><span>在庫を持ちたくない</span><span>スキマ時間しかない</span></div>
+  <p>そんな会社員の方でも始められるのが、AIとAmazonの仕組みを使ったTシャツ販売です。僕は電気工事士の仕事をしながら、寝る前にパソコンで作っています。</p>
+  <p>僕が実際にやっている手順を、そのまま順番にまとめました。</p>
+  <img class="fig" src="img/amazon-tshirt-guide/sample.webp" width="900" height="675" alt="白いTシャツ2枚。左は胸にサーフボードと筆記体の小さなワンポイント、右は背中に夕焼けのヤシの木とサーフボードの大きなプリント" loading="lazy" decoding="async" style="margin-top:14px">
+  <p class="note">動画で作ったTシャツです。左が前面のワンポイント、右が背面のプリント。</p>
+</section>
+
+<!-- 目次 -->
+<section class="screen" id="toc">
+  <h2>全体の流れ</h2>
+  <ol class="toc">
+    <li><a href="#step1">ChatGPTでテーマを考える</a></li>
+    <li><a href="#step2">AIでデザイン画像を作る</a></li>
+    <li><a href="#step3">Canvaで仕上げる</a></li>
+    <li><a href="#step4">Merch on Demandに申し込む</a></li>
+    <li><a href="#step5">審査に通ったら出品する</a></li>
+    <li class="plain"><a href="#caution">ここだけは知っておいて</a></li>
+    <li class="plain"><a href="#job">会社員の方は、先にここも確認</a></li>
+    <li class="sp"><a href="#honest"><span><span class="nw">正直な話：</span><span class="nw">僕がつまずいたところ</span></span></a></li>
+  </ol>
+  <p class="note" style="margin-top:10px">特別なソフトも、絵のスキルもいりません。</p>
+</section>
+
+<!-- STEP1 -->
+<section class="screen" id="step1">
+  <span class="step-k">手順 1</span>
+  <h2>ChatGPTでテーマを考える</h2>
+  <img class="fig" src="img/amazon-tshirt-guide/s1-theme.webp" width="1080" height="1484" alt="ChatGPTの同じチャットで続けて聞く説明図。1 テーマを10個考えて、気になるテーマを1つ選ぶ。2 アイデアを20個出して、イメージが固まったら。3 画像用のプロンプトを英語で。下に、テーマは動物より柴犬や猫のシルエットのようにしぼるほど刺さる" loading="lazy" decoding="async">
+  <h3>選び方のコツ</h3>
+  <ul class="chk">
+    <li>富士山・桜・波などの和柄は、海外でも人気</li>
+    <li>一言ジョークや、前向きな言葉も定番</li>
+    <li>既存のキャラクターやブランド名は、絶対に避ける</li>
+  </ul>
+  <details>
+    <summary>有料プランを使っている方へ</summary>
+    <p class="note">ChatGPTは無料版でも作れます。有料プランで「思考モード」がある場合は、それを使うと構図や色使いのバランスが安定しやすくなります。</p>
+  </details>
+</section>
+
+<section class="screen">
+  <p class="ask"><b>手順1-①</b> ChatGPTの新しいチャットに貼って送る</p>
+  <div class="prompt"><div class="prompt-head"><span>テーマを10個聞く</span><button class="copy" type="button" data-copy="p1">コピー</button></div><pre id="p1">Tシャツのデザインテーマを10個考えて。海外でも日本でも需要がありそうな、シンプルで定番のテーマでお願い。</pre></div>
+</section>
+
+<section class="screen">
+  <p class="ask"><b>手順1-②</b> 気になるテーマを1つ選んで、同じチャットで送る</p>
+  <div class="prompt"><div class="prompt-head"><span>アイデアを20個出す</span><button class="copy" type="button" data-copy="p2">コピー</button></div><pre id="p2">このテーマでデザインのアイデアを20個出してください。</pre></div>
+</section>
+
+<section class="screen">
+  <p class="ask"><b>手順1-③</b> イメージが固まったら、同じチャットで送る</p>
+  <div class="prompt"><div class="prompt-head"><span>画像用のプロンプトを作る</span><button class="copy" type="button" data-copy="p3">コピー</button></div><pre id="p3">このイメージを画像生成するためのプロンプトを英語で作ってください。</pre></div>
+  <p class="note" style="margin-top:12px">テーマ決めからプロンプト作りまで、全部ChatGPTに任せられます。</p>
+</section>
+
+<!-- STEP2 -->
+<section class="screen" id="step2">
+  <span class="step-k">手順 2</span>
+  <h2>AIでデザイン画像を作る</h2>
+  <p>ChatGPTの画像生成に切り替えて、下の文を送ります。<b>［テーマ］</b>の所を、決めたテーマに書き換えてください。</p>
+  <div class="prompt" style="margin-top:12px"><div class="prompt-head"><span>デザイン画像を作る</span><button class="copy" type="button" data-copy="p4">コピー</button></div><pre id="p4">[テーマ]をモチーフにしたTシャツプリント用のデザインを作って。背景は透過、線画かフラットイラスト風、色は2〜3色くらいでシンプルに。</pre></div>
+  <p class="note" style="margin-top:12px">気に入るまで作り直してOK。ただし無料版は作れる回数に上限があります。</p>
+  <h3>できたら確かめる3つ</h3>
+  <ul class="chk">
+    <li>背景が透明になっているか</li>
+    <li>画像が小さすぎないか（印刷でぼやけます）</li>
+    <li>実在のキャラクターや有名人に似ていないか</li>
+  </ul>
+</section>
+
+<!-- 作例 -->
+<section class="screen" id="sample">
+  <h2>僕が実際に使ったプロンプト</h2>
+  <img class="fig" src="img/amazon-tshirt-guide/sample.webp" width="900" height="675" alt="前面にワンポイント、背面に大きなサーフ柄のプリントを入れた白いTシャツ" loading="lazy" decoding="async">
+  <p>動画に出てきたこのTシャツは、次の2つの文で作りました。そのままコピーして使えます。</p>
+</section>
+
+<section class="screen">
+  <p class="ask"><b>前面</b> ChatGPTの画像生成に貼って送る</p>
+  <div class="prompt long"><div class="prompt-head"><span>Tシャツ前面</span><button class="copy" type="button" data-copy="p5">コピー</button></div><pre id="p5">Create an original T-shirt graphic design based on the following theme:
+
+Theme: [
+ミニマル・ワンポイント / クリーン・カジュアル（Minimalist Chest Typography / Clean Casual）
+背面に大胆なバックプリントを配置し、前面はシンプルに抑える「バックプリントTシャツのフロントデザイン」の定番スタイル。
+サマー・シーズン・ベーシック（Summer Essential / Basic Resort Wear）
+余白を広く取ったクリーンなホワイトボディに、季節感のあるシンプルなワードをワンポイントで配置したミニマリズムデザイン。
+
+主な構成要素
+タイポグラフィ: 左胸に配置された、Summerと書かれた小さいサーフボード、手描き感のある筆記体（ブラック）のテキスト「Bluesky」
+レイアウト: 左胸（Chest Logo位置）へのミニマルなワンポイント配置
+色使い: クリーンなホワイト（ボディ）× ブラック（ロゴ）の極めてシンプルなモノトーン配色
+]
+
+Design a visually striking and unique illustration suitable for printing on a T-shirt. The design should have a clear focal point, a balanced composition, and strong visual impact even when viewed from a distance.</pre></div>
+  <div class="mean"><b>何をお願いしている文か</b>白いTシャツの左胸に、「Summer」と書いた小さなサーフボードと、筆記体の「Bluesky」を黒一色で入れる、シンプルな前面デザインを頼む文です。最後の段落は「遠くから見ても目を引く、Tシャツ用のオリジナルの絵にして」という意味です。</div>
+</section>
+
+<section class="screen">
+  <p class="ask"><b>背面</b> ChatGPTの画像生成に貼って送る</p>
+  <div class="prompt long"><div class="prompt-head"><span>Tシャツ背面</span><button class="copy" type="button" data-copy="p6">コピー</button></div><pre id="p6">Create an original T-shirt graphic design based on the following theme:
+
+Theme: [
+ヴィンテージ・サーフ＆ビーチカルチャー（Vintage Surf / Coastal Summer Lifestyle）
+80年代〜90年代の西海岸サーフスタイルをベースにした、夏・海・リゾート感を前面に出したグラフィック。
+コラージュ＆タイポグラフィ・サーフアート（Surfboard Collage &amp; Hand-Drawn Typography）
+サーフボードのシルエットの中に夕焼けのヤシの木風景（フォト風グラフィック）をはめ込み、手描き風の落書きレタリングを重ねるコラージュ表現。
+チル＆リラックス・ストリート（Chill &amp; Vacation Streetwear）
+「hello」「take it easy」「SUMMER 1980」など、リラックスしたメッセージとポップな色使いを組み合わせた抜け感のあるデザイン。
+
+主な構成要素
+モチーフ: 2枚のサーフボード（1枚は夕暮れのヤシの木ビーチ風景、もう1枚は黒地のチョークアート風レタリング）、左右のヤシの木のシルエット、ビーチサンダルマーク
+タイポグラフィ: 水色のラフな筆記体「Summer」、ピンクの筆記体「Relax and don't stress」、サーフボード内のチョーク風文字、下部のシンプルなサンセリフ体「WAVE RIDERS '80 / SUMMER CLUB」
+色使い: 白ボディをベースに、夕焼けのグラデーション（ピンク・オレンジ・水色）と、パステルイエロー・サーモンピンク・ブラックを組み合わせた軽やかなサマーカラーパレット
+]
+
+Design a visually striking and unique illustration suitable for printing on a T-shirt. The design should have a clear focal point, a balanced composition, and strong visual impact even when viewed from a distance.</pre></div>
+  <div class="mean"><b>何をお願いしている文か</b>80〜90年代の西海岸のサーフ風に、夕焼けのヤシの木を入れたサーフボードと黒板風のサーフボードの2枚を並べ、手描き風の文字を重ねた背面デザインを頼む文です。最後の段落は、前面と同じ意味です。</div>
+</section>
+
+<!-- STEP3 -->
+<section class="screen" id="step3">
+  <span class="step-k">手順 3</span>
+  <h2><span class="nw">Canvaで</span><span class="nw">シャツに合わせて仕上げる</span></h2>
+  <img class="fig" src="img/amazon-tshirt-guide/s3-canva.webp" width="1080" height="1484" alt="Canvaで仕上げる説明図。前面のTシャツ写真の胸のワンポイントに丸印で「ここに1つ」。1 Tシャツのテンプレートを選ぶ、2 作った画像を貼る、3 位置と大きさを整える（胸のワンポイントが定番）、4 背景が透明なPNGで保存（横幅3000ピクセル以上が目安）" loading="lazy" decoding="async">
+  <p class="note">背景が透明になっていないときは、無料のサイト「remove.bg」に画像を通すと、きれいに透明にできます。</p>
+</section>
+
+<!-- 公式LINE（真ん中） -->
+<section class="screen mid">
+  <h2><span class="nw">ここから先で、</span><span class="nw">止まりそうな方へ</span></h2>
+  <p>1人で進めるのが不安な方は、公式LINEで教科書を受け取ってください。</p>
+  <a class="btn-line" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener noreferrer">公式LINEで無料で受け取る</a>
+</section>
+
+<!-- STEP4 -->
+<section class="screen" id="step4">
+  <span class="step-k">手順 4</span>
+  <h2>Merch on Demandに申し込む</h2>
+  <img class="fig" src="img/amazon-tshirt-guide/s4-apply.webp" width="1080" height="1631" alt="審査は2段階の説明図。審査1 アカウントを開く審査は僕の場合1週間ほど、公式の目安は2週間。事業内容の説明がいちばん大事で、どんなジャンルを誰に向けて売りたいか。審査2 デザインごとの出品の審査は僕の場合2日くらい。そのあと販売スタート" loading="lazy" decoding="async">
+  <ol class="num">
+    <li>Amazon.com（アメリカ版）のアカウントを用意する<br><span class="small">日本のAmazonとは別。無料で作れます</span></li>
+    <li>Merch on Demandのページの「招待をリクエストする」から申し込む</li>
+    <li>事業内容の説明を入れる</li>
+    <li>銀行口座と税金の情報を入れて、申請を終える</li>
+    <li>結果を待つ</li>
+  </ol>
+  <details>
+    <summary>事業内容の書き方の例</summary>
+    <p class="note">「なんとなくTシャツを売りたい」より、「猫好きな女性向けに、シンプルな猫柄デザインを展開したい」のように、ジャンルと相手を具体的に書くと通りやすいと言われています。</p>
+  </details>
+  <p class="small" style="margin-top:10px">待つ期間は人によって違い、数日〜2週間前後が多いようです。長いと2〜8週間かかった例もあるそうです。</p>
+</section>
+
+<!-- STEP5 -->
+<section class="screen" id="step5">
+  <span class="step-k">手順 5</span>
+  <h2>審査に通ったら出品する</h2>
+  <ol class="num">
+    <li>管理画面（Merchポータル）にログイン</li>
+    <li>デザイン画像をアップロード</li>
+    <li>商品の種類・サイズ・色を選ぶ</li>
+    <li>タイトルと説明文を入れる<br><span class="small">検索されやすい言葉を入れると、見つけてもらいやすくなります</span></li>
+    <li>価格を決めて公開<br><span class="small">相場の目安は2,000〜3,000円くらい</span></li>
+  </ol>
+  <p class="note" style="margin-top:10px">最初は一度に出品できる数に上限があり、売れるごとに増えていく仕組みです。焦らずコツコツで大丈夫です。</p>
+  <h3>公開ボタンを押す前に</h3>
+  <ul class="chk">
+    <li>絵が真ん中にきれいに置かれているか</li>
+    <li>画像が小さすぎて、ぼやけていないか</li>
+    <li>背景がちゃんと透明になっているか</li>
+    <li>誰かの権利を侵害していないか（キャラクター・ブランド名など）</li>
+  </ul>
+</section>
+
+<!-- 注意点 -->
+<section class="screen" id="caution">
+  <h2>ここだけは知っておいて</h2>
+  <ul class="num warn" style="padding-left:1.2em">
+    <li><b>既存のキャラクターやブランドに似せたデザインはNG。</b>AIで作った画像でも、著作権・商標の侵害になり得ます。最悪の場合、アカウント停止もあります。</li>
+    <li><b>登録すればすぐ売れるわけではありません。</b>審査に通った人だけが出品できます。</li>
+    <li><b>最初は日本のAmazonだけ。</b>ある程度売れてくると、日本・アメリカ・イギリス・ドイツ・フランス・イタリア・スペインの7か国のAmazonに、自動で広げてくれます。</li>
+    <li><b>デザインも1つずつ審査されます。</b>アカウントが通ったあとも、ポリシーに沿っているかチェックされます。</li>
+  </ul>
+  <p class="note" style="margin-top:12px">怖がらせたいわけではなく、知っていれば安心して続けられる内容です。</p>
+</section>
+
+<!-- 会社員の確認 -->
+<section class="screen" id="job">
+  <h2><span class="nw">会社員の方は、</span><span class="nw">先にここも確認</span></h2>
+  <ul class="chk">
+    <li><b>会社のきまり</b>：就業規則で、副業が認められているか</li>
+    <li><b>届け出</b>：副業を始めるときに、会社への届け出が必要か</li>
+    <li><b>確定申告</b>：副業の所得が年間20万円をこえるときが目安</li>
+  </ul>
+  <p class="note" style="margin-top:12px">きまりや税金は、会社や状況によって異なります。くわしくは会社の担当の方や、税務署・税理士などの専門家に確認してください。</p>
+</section>
+
+<!-- 最初の一手 -->
+<section class="screen" id="first">
+  <h2>まずは、手順1だけ</h2>
+  <p>ChatGPTにテーマを10個聞いて、気になるものを1つ選ぶところまで。ここから始めてみてください。</p>
+  <p class="note"><a href="#step1" style="color:var(--teal);font-weight:700">手順1のプロンプトに戻る</a></p>
+</section>
+
+<!-- 本人の章 -->
+<section class="screen honest" id="honest">
+  <div class="me"><img src="img/amazon-tshirt-guide/shou.webp" width="240" height="240" alt="しょう" loading="lazy" decoding="async"><div><b>しょう</b>電気工事士として働きながら、AIで副業に取り組んでいます</div></div>
+  <h2><span class="nw">正直な話：</span><span class="nw">僕がつまずいたところ</span></h2>
+  <p>Tシャツ販売を始めたのは、正直に言うと「流行っていたから」です。</p>
+  <p>いちばんつまずいたのは、Merch on Demandの申請方法でした。審査が2段階あって、まずアカウントを開くまでに1週間ほどかかりました。</p>
+  <dl class="fact">
+    <dt>アカウントを開く審査</dt><dd><span class="nw">僕の場合は1週間ほど</span><span class="nw">（公式の目安は2週間）</span></dd>
+    <dt>出品の審査</dt><dd>僕の場合は2日くらい</dd>
+    <dt>1枚作って出品するまで</dt><dd>慣れてきてから15分ほど</dd>
+    <dt>作業する時間</dt><dd>仕事のあと、寝る前にパソコンで</dd>
+  </dl>
+  <p class="voice">申請で待つ時間は長かったけど、慣れてきてからは、1枚15分ほどで出品できるようになりました。</p>
+</section>
+
+<!-- 動画 -->
+<section class="screen" id="video">
+  <h2>動画でも、お話ししています</h2>
+  <p><span class="nw">見終わったら、</span><span class="nw">下のボタンから進んでください。</span></p>
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/VTwTClDVMFE?rel=0&amp;playsinline=1" title="動画でも、お話ししています" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <p class="alt"><span class="nw">動画が表示されない場合は、</span><a href="https://youtu.be/VTwTClDVMFE" target="_blank" rel="noopener noreferrer">こちら（YouTubeで見る）</a></p>
+  <div class="rsv">
+    <a class="btn-line" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener noreferrer">LINEでサポート会を予約する</a>
+    <p>LINE登録後に届く『AIマネタイズの教科書』の中から、無料で予約できます。</p>
+  </div>
+</section>
+
+<!-- 公式LINE（最後） -->
+<section class="screen cta" id="cta">
+  <img src="img/common/textbook-cover.webp" width="1200" height="676" alt="AIマネタイズの教科書" loading="lazy" decoding="async">
+  <p class="ctatxt">Tシャツ販売は、AIで収益化する方法の中の、ほんの入り口です。ほかにどんな方法があるのか、その始め方を『AIマネタイズの教科書』にまとめました。</p>
+  <img class="contents" src="img/common/textbook-contents.webp" width="1122" height="1402" alt="教科書の目次：第1章 いま一番始めやすいAIマネタイズ手法、第2章 ChatGPT収益化プロンプト3選、第3章 AIマネタイズ神テンプレート、第4章 マネタイズのための生成AIツール3選、第5章 AI×SNSで収益を生むリアル事例、最終章 特別特典" loading="lazy" decoding="async">
+  <p class="nowfree"><span class="nw">今だけ、</span><span class="nw">公式LINEで</span><span class="nw">無料プレゼント中です</span></p>
+  <a class="btn-line" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener noreferrer">公式LINEで無料で受け取る</a>
+  <div class="fine">
+    <p>※ 成果や収益を保証するものではありません。</p>
+    <p>※ 税金や会社のきまりは、状況によって異なります。</p>
+  </div>
+</section>
+
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.copy).textContent;
+    function ok(){b.textContent='コピーしました';b.classList.add('done');setTimeout(function(){b.textContent='コピー';b.classList.remove('done')},1800)}
+    function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+  });
+});
+</script>
+</body>
+</html>
