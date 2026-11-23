@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>しょう式 AI塗り絵づくり手順書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#EFE7D8; --card:#FFFDF8; --ink:#2E3B33; --sub:#5F6962;
+  --coral:#E0705A; --coral-d:#B4503B; --sage:#8DB596; --cream:#F5EEDF;
+  --line:#06C755; --hair:#E2D8C4;
+  --font:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+  --round:"Zen Maru Gothic","Hiragino Maru Gothic ProN",var(--font);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);line-height:1.8;font-size:16px}
+main{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+img{max-width:100%;height:auto;display:block}
+.nw{display:inline-block}
+.cover{width:100%;box-shadow:0 10px 28px rgba(46,59,51,.25)}
+.card{background:var(--card);border-radius:18px;padding:22px 18px;margin-top:18px;border:1px solid var(--hair)}
+h1,h2{font-family:var(--round);font-weight:900}
+h1{font-size:24px;line-height:1.5;margin:0 0 12px}
+h2{font-size:21px;line-height:1.5;margin:0 0 12px}
+h3{font-size:16px;margin:18px 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.kicker{display:inline-block;font-size:13px;font-weight:900;color:#fff;background:var(--coral);border-radius:999px;padding:1px 12px;margin-bottom:8px}
+.lead b{background:linear-gradient(transparent 60%,rgba(224,112,90,.3) 0)}
+.note{font-size:13px;color:var(--sub)}
+.fig{margin:12px 0;border-radius:12px;overflow:hidden;border:1px solid var(--hair)}
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+.samples img{border:1px solid var(--hair);border-radius:6px;background:#fff}
+.cap{font-size:13px;color:var(--sub);text-align:center;margin:-4px 0 12px}
+.flow{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px;counter-reset:f}
+.flow a{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--hair);border-radius:12px;padding:10px 12px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none}
+.flow a span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;display:grid;place-items:center}
+.flow .honest a{background:#FFF1EC;border-color:#F2C3B6}
+.flow .honest a span{background:var(--coral)}
+.flow a::after{content:"›";margin-left:auto;color:var(--sub)}
+.points{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.points li{background:var(--cream);border-radius:12px;padding:10px 14px;font-size:15px}
+.points b{display:block;font-size:16px}
+.spec{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 12px}
+.spec th,.spec td{border-bottom:1px solid var(--hair);padding:9px 6px;text-align:left;vertical-align:top}
+.spec th{width:6.2em;white-space:nowrap;color:var(--coral-d)}
+.spec td small{display:block;color:var(--sub);font-size:13px;line-height:1.6}
+.step-h{display:flex;align-items:center;gap:8px;font-weight:900;font-size:17px;margin:22px 0 8px;font-family:var(--round)}
+.step-h b{font-weight:900}
+.step-h > span{font-size:12px;background:var(--ink);color:#fff;border-radius:6px;padding:1px 8px;font-family:var(--font)}
+.service{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.service img{width:22px;height:22px}
+.mark{border-left:4px solid var(--coral);background:#FFF1EC;padding:8px 12px;border-radius:0 10px 10px 0;font-size:15px;margin:12px 0}
+.mark b{color:var(--coral-d)}
+.warn{border-left-color:#D39B1C;background:#FFF7E2}
+.warn b{color:#8C6510}
+.prompt{margin:12px 0;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:12px 14px}
+.prompt .ttl{font-weight:900;font-size:15px;margin:0 0 4px}
+.hint{font-size:13px;color:var(--sub);margin:0 0 8px}
+details.full summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--coral-d);padding:4px 0 8px;list-style:none}
+details.full summary::-webkit-details-marker{display:none}
+details.full summary::before{content:"＋ ";}
+details.full[open] summary::before{content:"− ";}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--cream);border-radius:10px;padding:12px;font-family:var(--font);font-size:14px;line-height:1.7;margin:0 0 10px}
+button.copy{display:block;width:100%;border:0;border-radius:999px;background:var(--ink);color:#fff;font-family:var(--font);font-weight:700;font-size:15px;padding:12px;cursor:pointer}
+button.copy:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.status{font-size:13px;min-height:1.4em;margin:6px 0 0;text-align:center}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li{position:relative;padding:8px 12px 8px 40px;background:#fff;border:1px solid var(--hair);border-radius:10px;font-size:15px;line-height:1.6}
+.check li::before{content:"";position:absolute;left:12px;top:11px;width:18px;height:18px;border:2px solid var(--sage);border-radius:4px}
+.check li small{display:block;color:var(--sub);font-size:13px}
+.ng li::before{content:"×";border:0;color:var(--coral);font-weight:900;font-size:20px;top:4px;left:14px}
+.qa{border-bottom:1px solid var(--hair);padding:4px 0}
+.qa summary{cursor:pointer;font-weight:700;padding:8px 0;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"Q. ";color:var(--coral)}
+.qa p{font-size:15px}
+.quote{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;margin:4px 0 14px}
+.quote img{width:76px;height:76px;object-fit:cover;border-radius:50%;border:3px solid var(--sage)}
+.quote strong{font-family:var(--round);font-size:18px;line-height:1.5}
+.honest p{font-size:15.5px}
+.honest .facts{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.honest .facts li{background:var(--cream);border-radius:12px;padding:10px;text-align:center;font-size:13px;line-height:1.5}
+.honest .facts b{display:block;font-size:20px;font-family:var(--round);color:var(--coral-d)}
+.line-card{background:#F4FBF6;border-color:#BFE6CB}
+.line-card .mini{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.line-card .mini img{border-radius:8px}
+.line-card .to{font-weight:900;font-size:16px;margin:0 0 4px}
+.line-card p{font-size:14px;margin:0}
+.btn-line{display:block;text-align:center;background:var(--line);color:#fff;text-decoration:none;font-weight:900;font-size:17px;border-radius:999px;padding:15px 12px;box-shadow:0 4px 0 #04913E}
+.btn-line.sm{font-size:15px;padding:12px}
+.video{position:relative;width:100%;margin:8px auto 8px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vlink{text-align:center;font-size:13px;margin:0 0 16px}
+.vlink a{color:var(--sub)}
+.small{font-size:13px;color:var(--sub);text-align:center;margin:8px 0 0}
+.closing img{border-radius:12px;margin:0 0 14px}
+.closing .now{text-align:center;font-weight:900;font-size:17px;color:var(--coral-d);margin:4px 0 12px}
+.closing .legal{font-size:12px;color:var(--sub);margin:14px 0 0;line-height:1.7}
+footer{color:#7E7768;font-size:12px;text-align:center;padding:0 16px 30px;line-height:1.7}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img class="cover" src="img/ai-nurie-guide/cover.webp" width="1254" height="1254" alt="しょう式 AI塗り絵づくり手順書。テーマ選びからAmazon出品まで。現役電気工事士×AI しょう。しょうの写真と、半分だけ色を塗った塗り絵" decoding="async">
+</header>
+
+<!-- 最初のLINEカード -->
+<section class="card line-card" aria-label="公式LINEのご案内">
+  <div class="mini">
+    <img src="img/common/textbook-cover.webp" width="1200" height="676" alt="AIマネタイズの教科書" loading="lazy" decoding="async">
+    <div><p class="to">AIで在宅ワークを始めたい方へ</p></div>
+  </div>
+  <p style="margin-bottom:12px">始め方を1冊にまとめた『AIマネタイズの教科書』を、公式LINEで無料でお渡ししています。</p>
+  <a class="btn-line sm" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener noreferrer">公式LINEで無料で受け取る</a>
+</section>
+
+<section class="card lead">
+  <h1><span class="nw">絵心ゼロの</span><span class="nw">電気工事士でも、</span><br><span class="nw">AIで塗り絵の本が</span><span class="nw">作れました</span></h1>
+  <p>僕はふだん工具しか握っていないので、絵心はゼロです。それでも、ChatGPTで作った塗り絵の本が、<b>僕の場合は27部売れました。</b></p>
+  <p>大人の塗り絵は、Amazonで根強く売れているジャンルです。<b>印刷から発送までAmazonがやってくれる</b>ので、在庫を抱えずに始められます。</p>
+  <div class="samples">
+    <img src="img/ai-nurie-guide/sample-1.webp" width="1055" height="1491" alt="塗り絵のページ。森の中のキャンプ場。テント、たき火、いす、ランタン、もみじの葉" loading="lazy" decoding="async">
+    <img src="img/ai-nurie-guide/sample-2.webp" width="1055" height="1491" alt="塗り絵のページ。桜の咲く昔ながらの町並み。ちょうちん、石だたみ、水車、五重塔" loading="lazy" decoding="async">
+    <img src="img/ai-nurie-guide/sample-3.webp" width="1055" height="1491" alt="塗り絵のページ。花に囲まれた庭の小屋。バラ、チューリップ、テーブルとティーポット" loading="lazy" decoding="async">
+  </div>
+  <p class="cap">僕がChatGPTで作った塗り絵のページ</p>
+</section>
+
+<section class="card">
+  <h2>やることは4つ</h2>
+  <ol class="flow">
+    <li><a href="#step1"><span>1</span>ChatGPTでテーマを調べる</a></li>
+    <li><a href="#step2"><span>2</span>塗り絵のページを作る</a></li>
+    <li><a href="#step3"><span>3</span>印刷用のPDFと表紙を作る</a></li>
+    <li><a href="#step4"><span>4</span>KDPに登録して販売申請</a></li>
+    <li class="honest"><a href="#honest"><span>!</span>正直な話：最初につまずいたのは…</a></li>
+  </ol>
+  <p class="note" style="margin:12px 0 0">KDPは、Amazonで本を出すためのサービス（Kindleダイレクト・パブリッシング）です。</p>
+</section>
+
+<section class="card">
+  <h2><span class="nw">売れている塗り絵に</span><span class="nw">共通すること</span></h2>
+  <ul class="points">
+    <li><b>ずっと眺めていたい場所</b>カフェ、小さな部屋、お店、庭など、塗りながら落ち着ける空間</li>
+    <li><b>線がはっきりして塗りやすい</b>塗る場所がきちんと分かれている</li>
+    <li><b>レビューの「不満」に答えている</b>「細かすぎる」「線が薄い」などの声は、そのまま作るときの注意点になる</li>
+  </ul>
+  <p style="margin:12px 0 0">テーマは自分で考えなくて大丈夫。次のプロンプトで、ChatGPTに調べてもらいます。</p>
+</section>
+
+<!-- やること1 -->
+<section class="card" id="step1">
+  <span class="kicker">やること 1</span>
+  <div class="service"><img src="img/ai-nurie-guide/chatgpt.svg" width="22" height="22" alt="">ChatGPT</div>
+  <h2><span class="nw">ChatGPTで、</span><span class="nw">売れているテーマを調べる</span></h2>
+  <p>ChatGPTを開いて、下のプロンプトを貼り付けて送ります。</p>
+  <img class="fig" src="img/ai-nurie-guide/s1-theme.webp" width="1140" height="1739" alt="ChatGPTにプロンプト①を貼って送ると、商品名・テーマ・レビューの数・出典の表と、テーマの特徴3つ、テーマ案5つが返ってくる図" loading="lazy" decoding="async">
+
+  <div class="prompt">
+    <p class="ttl">プロンプト① テーマを調べる</p>
+    <p class="hint">貼る場所：ChatGPTの入力欄</p>
+    <details class="full"><summary>全文を見る</summary>
+<pre id="p1">Amazonでレビューが多い、大人向けの塗り絵の本をウェブで調べてください。
+
+・商品名、テーマ、確認できたレビューの数、出典のURLを、5件まとめて表にしてください
+・その5件に共通する「売れているテーマの特徴」を3つ教えてください
+・そのうえで、オリジナルの塗り絵に使えるテーマを5つ提案してください
+・既存の絵柄やキャラクターは真似しないでください
+・レビューの数は売れた数ではないので、人気の目安として扱ってください</pre>
+    </details>
+    <button type="button" class="copy" data-copy="p1">プロンプト①をコピー</button>
+    <p class="status" role="status" aria-live="polite"></p>
+  </div>
+  <p class="mark warn"><b>確かめる：</b>ChatGPTが出すレビューの数は、ずれていることがあります。出典のURLを開いて、Amazonの画面で数字を見てからテーマを決めてください。</p>
+
+  <h3>本のサイズとページ数を決める</h3>
+  <p>はじめての1冊は、この形にしておくと迷いません。</p>
+  <table class="spec">
+    <tr><th>サイズ</th><td>A4（8.27×11.69インチ）</td></tr>
+    <tr><th>絵の枚数</th><td>30枚<small>選ぶ分も入れて、その2〜3倍（60〜90枚）作るつもりで</small></td></tr>
+    <tr><th>絵の裏</th><td>白紙<small>色ペンが裏に写っても、次の絵がだめにならないように</small></td></tr>
+    <tr><th>印刷</th><td>白黒<small>中身は線画なので、カラーにしなくて大丈夫</small></td></tr>
+  </table>
+</section>
+
+<!-- やること2 -->
+<section class="card" id="step2">
+  <span class="kicker">やること 2</span>
+  <div class="service"><img src="img/ai-nurie-guide/chatgpt.svg" width="22" height="22" alt="">ChatGPT</div>
+  <h2>塗り絵のページを作る</h2>
+  <p>1ページずつ、ChatGPTに描いてもらいます。テーマと季節のところだけ、自分で書き換えて送ってください。</p>
+  <img class="fig" src="img/ai-nurie-guide/s2-pages.webp" width="1140" height="1455" alt="プロンプト②で1ページ目ができ、同じチャットで「次のページを作って」と送ると、違う場面の2ページ目ができる図" loading="lazy" decoding="async">
+
+  <div class="prompt">
+    <p class="ttl">プロンプト② 塗り絵のページを作る</p>
+    <p class="hint">貼る場所：ChatGPTの入力欄。かっこの中は書き換える</p>
+    <details class="full"><summary>全文を見る</summary>
+<pre id="p2">大人向けのオリジナル塗り絵を1ページ作ってください。子ども向けの塗り絵にはしないでください。
+
+・テーマ：（①で選んだテーマを入れる。例：花に囲まれた森の小さなおうち）
+・季節：（春・夏・秋・冬から1つ選んで入れる）。この季節以外の花や小物は入れないでください
+・大人向けなので、花びら、葉っぱ、建物、地面などに細かい模様や描き込みを入れ、画面全体に描き込みを広げてください。空いている部分は少なくしてください
+・線は細めで太さをそろえてください。子ども向けのような太い線、大きく単純な形、空いた部分の多い絵は避けてください
+・白い背景に、黒のはっきりした線画で描いてください。陰影、グレー、塗り、グラデーション、文字、ロゴ、署名は入れないでください
+・線はすべて閉じて、色鉛筆で塗れる大きさの面にしてください
+・縦長A4（8.27:11.69）の構図で、絵は紙の端から少し内側に収めて、まわりに余白をとってください。絵のまわりに枠線は入れないでください
+・2ページ目からは、同じチャットで「次のページを作って」と送ると、前のページと違う場面と構図で、同じくらいの細かさで描いてください
+・既存作品の絵柄やキャラクター、ブランドは使わないでください</pre>
+    </details>
+    <button type="button" class="copy" data-copy="p2">プロンプト②をコピー</button>
+    <p class="status" role="status" aria-live="polite"></p>
+  </div>
+  <p class="mark"><b>2ページ目からは、</b>同じチャットで「次のページを作って」と送るだけで、違う場面の絵ができます。</p>
+
+  <h3>この4つで、使う絵を選ぶ</h3>
+  <ul class="check">
+    <li>グレーの影が入っていない<small>影があると、どこを塗ればいいか分からなくなる</small></li>
+    <li>線が途中で切れていない<small>線が閉じていないと、塗る場所の区切りがあいまいになる</small></li>
+    <li>ペンが入らないほど細かすぎない<small>レビューで不満が出やすいところ</small></li>
+    <li>絵が紙の端まで詰まっていない<small>端から1cm以上内側に収まっていないと、印刷で切れる</small></li>
+  </ul>
+  <p class="mark"><b>影が残ったら：</b>同じ画面で「グレーの影を全部消して、黒い線だけにしてください」と頼みます。直らなければ、作り直したほうが早いです。</p>
+  <p class="note">無料のChatGPTは、画像を作れる回数が少なめです。何十枚も作るなら、有料プランのほうが途中で止まりません。</p>
+</section>
+
+<!-- 真ん中のLINEカード -->
+<section class="card line-card" aria-label="公式LINEのご案内">
+  <h2 style="font-size:18px">ここから先で、止まりそうな方へ</h2>
+  <p style="margin-bottom:12px">1人で進めるのが不安な方は、公式LINEで教科書を受け取ってください。</p>
+  <a class="btn-line sm" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener noreferrer">公式LINEで無料で受け取る</a>
+</section>
+
+<!-- やること3 -->
+<section class="card" id="step3">
+  <span class="kicker">やること 3</span>
+  <h2><span class="nw">印刷用のPDFと</span><span class="nw">表紙を作る</span></h2>
+
+  <p class="step-h"><span>STEP1</span>画像を大きくする</p>
+  <img class="fig" src="img/ai-nurie-guide/s3-upscale.webp" width="1140" height="1316" alt="ChatGPTの小さな画像を、Upscaylなどで2〜3倍にして、A4で300dpi以上、横2,480×縦3,508ピクセルくらいにする図" loading="lazy" decoding="async">
+  <p>ChatGPTの画像は、そのままだと印刷には小さいです。無料の拡大ソフト「Upscayl（アップスケイル）」などで、2〜3倍に大きくします。</p>
+  <p class="mark warn"><b>注意：</b>画像が小さいままだと、KDPの審査で「解像度が足りない」と言われることがあります。</p>
+
+  <p class="step-h"><span>STEP2</span>Canvaで並べてPDFにする</p>
+  <img class="fig" src="img/ai-nurie-guide/s3-canva.webp" width="1140" height="1358" alt="Canvaで画像を選び、メニューの「背景として設定」を押すと、絵がページいっぱいに広がる図。絵は端から1cm以上内側" loading="lazy" decoding="async">
+  <table class="spec">
+    <tr><th>サイズ</th><td>21.0×29.7cm（A4）でデザインを作る</td></tr>
+    <tr><th>絵の入れ方</th><td>画像を入れて選び、「背景として設定」<small>画像がページ全体に広がります</small></td></tr>
+    <tr><th>余白</th><td>絵は紙の端から1cm以上内側に</td></tr>
+  </table>
+  <img class="fig" src="img/ai-nurie-guide/s3-order.webp" width="1140" height="1340" alt="絵、白紙、絵、白紙の順に交互に並べる図。白紙が2ページ以上続かないように" loading="lazy" decoding="async">
+  <table class="spec">
+    <tr><th>並べ方</th><td>絵→白紙→絵→白紙…と交互に<small>白紙が2ページ以上続かないように</small></td></tr>
+    <tr><th>書き出し</th><td>「PDF（印刷）」を選んでダウンロード</td></tr>
+  </table>
+
+  <p class="step-h"><span>STEP3</span>表紙の絵を作る</p>
+  <p>表紙は中身と違ってカラーにします。「塗るとこうなる」という完成見本のような絵にすると、中身が伝わります。タイトルの文字はAIに入れさせず、あとからCanvaで載せます。</p>
+  <img class="fig" src="img/ai-nurie-guide/s3-cover.webp" width="1140" height="1257" alt="表紙の上から3分の1はタイトルを載せる場所として淡い色にし、下にカラーの絵を描く図" loading="lazy" decoding="async">
+  <div class="prompt">
+    <p class="ttl">プロンプト③ 表紙の絵を作る</p>
+    <p class="hint">貼る場所：ChatGPTの入力欄。かっこの中は書き換える</p>
+    <details class="full"><summary>全文を見る</summary>
+<pre id="p3">塗り絵の本の表紙の絵を1枚作ってください。
+
+・テーマ：（中のページと同じテーマを入れる）
+・季節：（中のページと同じ季節を入れる）。この季節以外の花や小物は入れないでください
+・中の線画をやさしい色で塗った、完成見本のようなカラーの絵にしてください
+・絵は画面全体に広げてください
+・上から3分の1は、あとでタイトルを載せる場所です。真っ白にはせず、空や淡い色の背景にして、細かい絵は描かないでください。下の絵と自然につながるようにしてください
+・文字、ロゴ、署名は入れないでください
+・縦長A4（8.27:11.69）にしてください
+・既存作品の絵柄やキャラクター、ブランドは使わないでください</pre>
+    </details>
+    <button type="button" class="copy" data-copy="p3">プロンプト③をコピー</button>
+    <p class="status" role="status" aria-live="polite"></p>
+  </div>
+  <p class="mark warn"><b>表紙は1枚の画像に：</b>裏表紙・背表紙までつながった1枚で、幅はページ数で変わります。いちばん確実なのは、KDPの「表紙作成ツール」かテンプレートに絵を入れて、タイトルを載せる方法です。</p>
+</section>
+
+<!-- やること4 -->
+<section class="card" id="step4">
+  <span class="kicker">やること 4</span>
+  <h2><span class="nw">KDPに登録して、</span><span class="nw">販売申請する</span></h2>
+  <p>kdp.amazon.co.jp を開いて、ふだん使っているAmazonのアカウントでログインします。</p>
+  <img class="fig" src="img/ai-nurie-guide/s4-kdp.webp" width="1140" height="1661" alt="KDPで、口座と税務情報の登録、ペーパーバックの作成、項目の選択、PDFと表紙のアップロード、価格を決めて申請、の順に進める図" loading="lazy" decoding="async">
+
+  <p class="step-h"><span>STEP1</span><b><span class="nw">先に、お金の</span><span class="nw">受け取り情報を入れる</span></b></p>
+  <p>売上を受け取る銀行口座と、税務情報（税金のための本人情報）を最初に登録します。ここが終わらないと、本を出す手続きに進めません。</p>
+
+  <p class="step-h"><span>STEP2</span><b><span class="nw">ペーパーバックを作成して、</span><span class="nw">こう選ぶ</span></b></p>
+  <table class="spec">
+    <tr><th>本の形</th><td>ペーパーバック<small>Kindle（電子書籍）ではなく、紙の本のほう</small></td></tr>
+    <tr><th>ISBN</th><td>KDPの無料ISBNを使う</td></tr>
+    <tr><th>AIで作ったか</th><td>「AI生成」と申告する<small>ChatGPTで作った絵は、中身も表紙もAI生成にあたります</small></td></tr>
+    <tr><th>本文のインク</th><td>白黒</td></tr>
+    <tr><th>判型</th><td>8.27×11.69インチ（A4）</td></tr>
+    <tr><th>原稿</th><td>やること3のPDFと表紙をアップロード</td></tr>
+    <tr><th>価格</th><td>価格の画面に出る、受け取れる金額を見て決めてください</td></tr>
+  </table>
+  <p class="vlink" style="text-align:left"><a href="https://kdp.amazon.co.jp/ja_JP/help/topic/G202172740" target="_blank" rel="noopener noreferrer">迷ったら、KDP公式ヘルプ「本の作成」を見ながら進める</a></p>
+  <p class="mark"><b>1冊ずつ：</b>KDPには、短い期間に出せる本の数に上限があり、まとめて出そうとすると止まります。上限の数は変わることがあるので、KDPの画面の案内を確認してください。</p>
+</section>
+
+<section class="card">
+  <h2><span class="nw">本が出せなくなる、</span><span class="nw">3つのNG</span></h2>
+  <ul class="check ng">
+    <li>アニメや有名ブランドのキャラクターを使う<small>権利の侵害になります。権利の確認は、出した人の責任です</small></li>
+    <li>売れている本の絵柄をまねる<small>参考にするのはテーマまで。絵はオリジナルにします</small></li>
+    <li>AIで作ったことを申告しない<small>KDPの登録画面で、AI生成かどうかを正しく選びます</small></li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>申請前のチェック</h2>
+  <p>この6つがそろっていれば大丈夫です。</p>
+  <ul class="check">
+    <li>テーマはAmazonの画面で確かめた<small>プロンプト①の出典URLを開いた</small></li>
+    <li>絵に影・文字・ロゴが入っていない<small>4つの基準で選んだ</small></li>
+    <li>画像を300dpi以上に大きくした<small>A4なら横2,480ピクセル以上</small></li>
+    <li>絵と白紙が交互で、端から1cm以上空いている<small>CanvaでPDF（印刷）にした</small></li>
+    <li>表紙はKDPのツールかテンプレートで作った<small>タイトルはCanvaかツールで載せた</small></li>
+    <li>「AI生成」を申告した<small>中身と表紙の両方</small></li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>よくある質問</h2>
+  <details class="qa"><summary>無料のChatGPTでもできますか？</summary>
+    <p>テーマを調べて、数枚作ってみるところまではできます。ただ、無料プランは画像を作れる回数が少ないので、1冊分（60〜90枚）を作るなら有料プランのほうが早く終わります。</p></details>
+  <details class="qa"><summary>お金は先にかかりますか？</summary>
+    <p>KDPへの登録と出版は無料です。印刷代は、売れたときに売上から引かれます。かかるのは、ChatGPTやCanvaを有料で使う場合の料金くらいです。</p></details>
+  <details class="qa"><summary>何ページくらいがいいですか？</summary>
+    <p>はじめは絵30枚（裏の白紙を入れて60ページ）がおすすめです。</p></details>
+</section>
+
+<section class="card">
+  <h2><span class="nw">副業で始める前に、</span><span class="nw">確かめること</span></h2>
+  <ul class="check">
+    <li>会社の就業規則<small>副業をしてよいか、届け出が必要か</small></li>
+    <li>確定申告<small>年間の副業の所得が20万円を超えるときが目安です</small></li>
+  </ul>
+  <p class="note" style="margin:10px 0 0">税金や会社のきまりは、人によって状況が違います。くわしくは、会社の担当の方や税理士などの専門家に確認してください。</p>
+</section>
+
+<!-- 本人の章 -->
+<section class="card honest" id="honest">
+  <span class="kicker">正直な話</span>
+  <div class="quote">
+    <img src="img/ai-nurie-guide/shou.webp" width="480" height="480" alt="しょう" loading="lazy" decoding="async">
+    <strong><span class="nw">最初につまずいたのは、</span><span class="nw">絵ではなく</span><span class="nw">Amazonのアカウント</span><span class="nw">作成でした</span></strong>
+  </div>
+  <p>始めたきっかけは、AIで作れるものを探して、Amazonなどをリサーチしていたときです。AIで作った塗り絵が売れているのを見て、「これなら自分でも作れるかも」と思いました。</p>
+  <p>電気工事士の仕事をしながらなので、作業は仕事から帰ってきて寝る前の時間。テーマのリサーチは、仕事の休憩中にやっています。</p>
+  <p>やってみると、案出しはAIがやってくれて、僕は選ぶだけ。思ったより簡単でした。</p>
+  <ul class="facts">
+    <li><b>30分</b>27部売れた本を<br>作るのにかかった時間</li>
+    <li><b>27部</b>その本が<br>売れた数</li>
+  </ul>
+  <p class="note" style="margin:10px 0 0">どちらも僕の場合の数字です。</p>
+</section>
+
+<!-- 動画 -->
+<section class="card" id="video">
+  <h2>動画でも、お話ししています</h2>
+  <p>見終わったら、下のボタンから進んでください。</p>
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/VTwTClDVMFE?rel=0&amp;playsinline=1" title="AI塗り絵づくりの解説動画" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <p class="vlink">動画が表示されない場合は、<a href="https://youtu.be/VTwTClDVMFE" target="_blank" rel="noopener noreferrer">こちら（YouTubeで見る）</a></p>
+  <a class="btn-line" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener noreferrer">LINEでサポート会を予約する</a>
+  <p class="small">LINE登録後に届く『AIマネタイズの教科書』の中から、無料で予約できます。</p>
+</section>
+
+<!-- 最後の画面 -->
+<section class="card closing">
+  <img src="img/common/textbook-cover.webp" width="1200" height="676" alt="AIマネタイズの教科書" loading="lazy" decoding="async">
+  <p>塗り絵の本が1冊できたら、AIでできることを、もう少し広げてみませんか。僕が電気工事士の仕事をしながら取り組んできたAIの使い方を、『AIマネタイズの教科書』にまとめました。</p>
+  <img src="img/common/textbook-contents.webp" width="1122" height="1402" alt="教科書の目次：第1章 いま一番始めやすいAIマネタイズ手法、第2章 ChatGPT収益化プロンプト3選、第3章 AIマネタイズ神テンプレート、第4章 マネタイズのための生成AIツール3選、第5章 AI×SNSで収益を生むリアル事例、最終章 特別特典" loading="lazy" decoding="async">
+  <p class="now"><span class="nw">今だけ、</span><span class="nw">公式LINEで</span><span class="nw">無料プレゼント中です</span></p>
+  <a class="btn-line" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener noreferrer">公式LINEで無料で受け取る</a>
+  <p class="legal">成果や収益を保証するものではありません<br>税金や会社のきまりは、状況によって異なります</p>
+</section>
+</main>
+<footer>しょう｜現役電気工事士×AI活用<br>Amazon、Kindle、ChatGPT、Canva、LINEは、各社の商標または登録商標です。<br>このページは各社とは関係のない、個人による解説です。</footer>
+<script>
+document.querySelectorAll('button.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var text=document.getElementById(btn.dataset.copy).textContent;
+    var status=btn.nextElementSibling;
+    function done(ok){ if(status){status.textContent=ok?'コピーしました':'コピーできませんでした。「全文を見る」を開いて、長押しでコピーしてください';} }
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(fallback(text))});
+    }else{ done(fallback(text)); }
+  });
+});
+function fallback(text){
+  var t=document.createElement('textarea'); t.value=text; t.setAttribute('readonly','');
+  t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select();
+  var ok=false; try{ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(t); return ok;
+}
+</script>
+</body>
+</html>
