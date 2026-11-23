@@ -140,7 +140,7 @@ details[open] summary{margin-bottom:6px}
 <section class="screen" id="step1">
   <span class="step-k">手順 1</span>
   <h2>ChatGPTでテーマを考える</h2>
-  <img class="fig" src="img/amazon-tshirt-guide/s1-theme.webp" width="1080" height="1484" alt="ChatGPTの同じチャットで続けて聞く説明図。1 テーマを10個考えて、気になるテーマを1つ選ぶ。2 アイデアを20個出して、イメージが固まったら。3 画像用のプロンプトを英語で。下に、テーマは動物より柴犬や猫のシルエットのようにしぼるほど刺さる" loading="lazy" decoding="async">
+  <img class="fig" src="img/amazon-tshirt-guide/s1-theme.webp" width="1080" height="1215" alt="ChatGPTの同じチャットで続けて聞く説明図。1 テーマを10個考えて、気になるテーマを1つ選ぶ。2 アイデアを20個出して、デザイン案を広げる。下に、テーマは動物より柴犬や猫のシルエットのようにしぼるほど刺さる" loading="lazy" decoding="async">
   <h3>選び方のコツ</h3>
   <ul class="chk">
     <li>富士山・桜・波などの和柄は、海外でも人気</li>
@@ -163,11 +163,6 @@ details[open] summary{margin-bottom:6px}
   <div class="prompt"><div class="prompt-head"><span>アイデアを20個出す</span><button class="copy" type="button" data-copy="p2">コピー</button></div><pre id="p2">このテーマでデザインのアイデアを20個出してください。</pre></div>
 </section>
 
-<section class="screen">
-  <p class="ask"><b>手順1-③</b> イメージが固まったら、同じチャットで送る</p>
-  <div class="prompt"><div class="prompt-head"><span>画像用のプロンプトを作る</span><button class="copy" type="button" data-copy="p3">コピー</button></div><pre id="p3">このイメージを画像生成するためのプロンプトを英語で作ってください。</pre></div>
-  <p class="note" style="margin-top:12px">テーマ決めからプロンプト作りまで、全部ChatGPTに任せられます。</p>
-</section>
 
 <!-- STEP2 -->
 <section class="screen" id="step2">
@@ -182,55 +177,6 @@ details[open] summary{margin-bottom:6px}
     <li>画像が小さすぎないか（印刷でぼやけます）</li>
     <li>実在のキャラクターや有名人に似ていないか</li>
   </ul>
-</section>
-
-<!-- 作例 -->
-<section class="screen" id="sample">
-  <h2>僕が実際に使ったプロンプト</h2>
-  <img class="fig" src="img/amazon-tshirt-guide/sample.webp" width="900" height="675" alt="前面にワンポイント、背面に大きなサーフ柄のプリントを入れた白いTシャツ" loading="lazy" decoding="async">
-  <p>動画に出てきたこのTシャツは、次の2つの文で作りました。そのままコピーして使えます。</p>
-</section>
-
-<section class="screen">
-  <p class="ask"><b>前面</b> ChatGPTの画像生成に貼って送る</p>
-  <div class="prompt long"><div class="prompt-head"><span>Tシャツ前面</span><button class="copy" type="button" data-copy="p5">コピー</button></div><pre id="p5">Create an original T-shirt graphic design based on the following theme:
-
-Theme: [
-ミニマル・ワンポイント / クリーン・カジュアル（Minimalist Chest Typography / Clean Casual）
-背面に大胆なバックプリントを配置し、前面はシンプルに抑える「バックプリントTシャツのフロントデザイン」の定番スタイル。
-サマー・シーズン・ベーシック（Summer Essential / Basic Resort Wear）
-余白を広く取ったクリーンなホワイトボディに、季節感のあるシンプルなワードをワンポイントで配置したミニマリズムデザイン。
-
-主な構成要素
-タイポグラフィ: 左胸に配置された、Summerと書かれた小さいサーフボード、手描き感のある筆記体（ブラック）のテキスト「Bluesky」
-レイアウト: 左胸（Chest Logo位置）へのミニマルなワンポイント配置
-色使い: クリーンなホワイト（ボディ）× ブラック（ロゴ）の極めてシンプルなモノトーン配色
-]
-
-Design a visually striking and unique illustration suitable for printing on a T-shirt. The design should have a clear focal point, a balanced composition, and strong visual impact even when viewed from a distance.</pre></div>
-  <div class="mean"><b>何をお願いしている文か</b>白いTシャツの左胸に、「Summer」と書いた小さなサーフボードと、筆記体の「Bluesky」を黒一色で入れる、シンプルな前面デザインを頼む文です。最後の段落は「遠くから見ても目を引く、Tシャツ用のオリジナルの絵にして」という意味です。</div>
-</section>
-
-<section class="screen">
-  <p class="ask"><b>背面</b> ChatGPTの画像生成に貼って送る</p>
-  <div class="prompt long"><div class="prompt-head"><span>Tシャツ背面</span><button class="copy" type="button" data-copy="p6">コピー</button></div><pre id="p6">Create an original T-shirt graphic design based on the following theme:
-
-Theme: [
-ヴィンテージ・サーフ＆ビーチカルチャー（Vintage Surf / Coastal Summer Lifestyle）
-80年代〜90年代の西海岸サーフスタイルをベースにした、夏・海・リゾート感を前面に出したグラフィック。
-コラージュ＆タイポグラフィ・サーフアート（Surfboard Collage &amp; Hand-Drawn Typography）
-サーフボードのシルエットの中に夕焼けのヤシの木風景（フォト風グラフィック）をはめ込み、手描き風の落書きレタリングを重ねるコラージュ表現。
-チル＆リラックス・ストリート（Chill &amp; Vacation Streetwear）
-「hello」「take it easy」「SUMMER 1980」など、リラックスしたメッセージとポップな色使いを組み合わせた抜け感のあるデザイン。
-
-主な構成要素
-モチーフ: 2枚のサーフボード（1枚は夕暮れのヤシの木ビーチ風景、もう1枚は黒地のチョークアート風レタリング）、左右のヤシの木のシルエット、ビーチサンダルマーク
-タイポグラフィ: 水色のラフな筆記体「Summer」、ピンクの筆記体「Relax and don't stress」、サーフボード内のチョーク風文字、下部のシンプルなサンセリフ体「WAVE RIDERS '80 / SUMMER CLUB」
-色使い: 白ボディをベースに、夕焼けのグラデーション（ピンク・オレンジ・水色）と、パステルイエロー・サーモンピンク・ブラックを組み合わせた軽やかなサマーカラーパレット
-]
-
-Design a visually striking and unique illustration suitable for printing on a T-shirt. The design should have a clear focal point, a balanced composition, and strong visual impact even when viewed from a distance.</pre></div>
-  <div class="mean"><b>何をお願いしている文か</b>80〜90年代の西海岸のサーフ風に、夕焼けのヤシの木を入れたサーフボードと黒板風のサーフボードの2枚を並べ、手描き風の文字を重ねた背面デザインを頼む文です。最後の段落は、前面と同じ意味です。</div>
 </section>
 
 <!-- STEP3 -->
