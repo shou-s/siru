@@ -215,7 +215,7 @@ HANDLERS = {
     "line-emoji-sales-guide": type_line_emoji_sales,
     "digital-paper-3steps": type_digital_paper,
     "digital-sticker": type_sticker,
-    "note-automation-guide": type_note,
+    "note-automation-guide": lambda s: type_a(s, DISC_A),
     "rakuten-claude-guide": type_rakuten,
     "ai-image-prompts-guide": type_d,
     "ai-image-prompts-guide-2": type_d,
