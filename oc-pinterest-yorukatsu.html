@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<title>しょう式 Pinterest夜活マニュアル</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --page:#E9E6EE; --card:#FFFDF8; --ink:#24273A; --sub:#5C5F72;
+  --navy:#1E2640; --amber:#E9A92F; --amber-d:#B97F12; --amber-l:#FFF1D2;
+  --pin:#C9433A; --hair:#E2DCCF; --line:#06C755; --line-d:#04913E;
+  --font:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+  --round:"Zen Maru Gothic","Noto Sans JP",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--font);line-height:1.8;font-size:16px;
+  background:linear-gradient(180deg,#1E2640 0,#2C3657 420px,var(--page) 421px)}
+main{max-width:560px;margin:0 auto;padding:16px 16px 32px}
+img{max-width:100%;height:auto;display:block}
+.nw{display:inline-block}
+.cover{width:100%;border-radius:20px;box-shadow:0 14px 34px rgba(10,14,30,.45)}
+.card{background:var(--card);border-radius:20px;padding:22px 18px;margin-top:18px;border:1px solid var(--hair);box-shadow:0 4px 14px rgba(30,38,64,.07)}
+h1,h2{font-family:var(--round);font-weight:900;line-height:1.5}
+h1{font-size:23px;margin:0 0 12px}
+h2{font-size:21px;margin:0 0 12px}
+p{margin:0 0 12px}
+.note{font-size:13px;color:var(--sub)}
+.mk{background:linear-gradient(transparent 58%,var(--amber-l) 0);font-weight:700}
+.fig{margin:14px -6px;border-radius:14px;border:1px solid var(--hair);overflow:hidden;width:calc(100% + 12px);max-width:none}
+.step{display:inline-block;font-family:var(--round);font-weight:900;font-size:14px;color:var(--amber);background:var(--navy);border-radius:999px;padding:2px 12px;margin-bottom:8px;letter-spacing:.04em}
+/* LINE */
+.face-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--line);color:#fff;text-decoration:none;font-weight:900;font-size:16px;border-radius:999px;padding:8px 18px 8px 8px;box-shadow:0 4px 0 var(--line-d);line-height:1.4;min-height:56px}
+.face-btn img{width:42px;height:42px;border-radius:50%;border:2px solid #fff;flex:none}
+.face-btn span{flex:1;text-align:center}
+.face-btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line-d)}
+.line-card{background:#fff;border:2px solid #CDEFD9}
+.line-card .who{font-family:var(--round);font-weight:900;font-size:18px;margin:12px 0 6px;line-height:1.5}
+.line-card img.book{border-radius:10px}
+.line-card.mid{background:#F3FBF6}
+/* intro */
+.voice{display:grid;grid-template-columns:68px 1fr;gap:12px;align-items:start;background:var(--navy);color:#FBF3E2;border-radius:16px;padding:14px;margin:14px 0}
+.voice img{width:68px;height:68px;border-radius:50%;border:3px solid var(--amber)}
+.voice strong{display:block;font-family:var(--round);color:#FFD98A;font-size:16px;line-height:1.55;margin-bottom:4px}
+.voice p{margin:0;font-size:14px;line-height:1.7}
+.kit{font-size:15px;background:#F4EFE4;border-radius:12px;padding:10px 14px}
+.kit ul{margin:4px 0 0;padding-left:1.2em}
+.under{text-align:center;font-family:var(--round);font-weight:900;font-size:17px;background:var(--amber-l);border-radius:12px;padding:10px 12px;margin:0}
+/* prompt */
+.prompt{margin:14px 0;border:2px solid var(--navy);border-radius:16px;background:#fff;overflow:hidden}
+.prompt .ph{background:#E9ECF5;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.5}
+.prompt .ph small{display:block;font-weight:500;color:var(--sub);font-size:13px}
+.prompt pre{white-space:pre-wrap;word-break:break-word;background:#FBF8F1;margin:12px 14px;border-radius:10px;padding:12px;font-family:var(--font);font-size:14px;line-height:1.7}
+.prompt .act{padding:0 14px 14px}
+button.copy{display:block;width:100%;border:0;border-radius:999px;background:var(--navy);color:#fff;font-family:var(--font);font-weight:900;font-size:16px;padding:13px;cursor:pointer;box-shadow:0 3px 0 #0D1226}
+button.copy:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.status{font-size:13px;min-height:1.4em;margin:6px 0 0;text-align:center;color:var(--line-d)}
+.check{border-left:5px solid var(--amber);background:var(--amber-l);border-radius:0 12px 12px 0;padding:10px 12px;margin:12px 0 0;font-size:15px}
+/* theme table */
+.themes{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 8px}
+.themes th{font-size:12px;color:var(--sub);font-weight:700;text-align:right;padding:4px 6px;border-bottom:2px solid var(--navy);line-height:1.4}
+.themes th:first-child{text-align:left}
+.themes td{padding:9px 6px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap;line-height:1.45}
+.themes td:first-child{text-align:left;white-space:normal;font-weight:700}
+.themes tr.here td{background:#FFF6E3}
+.themes .ast{color:var(--pin)}
+.themes .tg{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--navy);border-radius:999px;padding:0 7px;margin-left:4px;vertical-align:1px}
+/* confirm */
+.confirm{background:#FFF8EA;border:2px dashed #E3C58A}
+.confirm ul{margin:0;padding-left:1.2em}
+.confirm li{margin:6px 0}
+.confirm li b{display:block}
+/* honest */
+.honest{background:var(--navy);color:#FBF3E2;border:0}
+.honest h2{color:#FFD98A}
+.honest .me{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.honest .me img{width:64px;height:64px;border-radius:50%;border:3px solid var(--amber);flex:none}
+.honest .me p{margin:0;font-size:14px;line-height:1.6}
+.honest .num{background:rgba(255,255,255,.08);border:1px solid rgba(255,217,138,.4);border-radius:14px;padding:12px 14px;margin:14px 0 0}
+.honest .num b{color:#FFD98A;font-family:var(--round);font-size:18px}
+.honest .num small{display:block;font-size:12.5px;color:#C9CCDA;margin-top:4px}
+/* video */
+.video-card h2{margin-bottom:4px}
+.vframe{position:relative;width:100%;margin:14px auto 8px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vlink{text-align:center;font-size:13px;margin:0 0 16px}
+.vlink a{color:var(--sub)}
+.btn-wide{display:block;width:100%;text-align:center;background:var(--line);color:#fff;text-decoration:none;font-weight:900;font-size:17px;border-radius:14px;padding:16px 12px;box-shadow:0 4px 0 var(--line-d)}
+.small{font-size:12.5px;color:var(--sub);margin:8px 0 0;text-align:center}
+/* closing */
+.closing img{border-radius:12px;margin:0 0 14px}
+.closing .now{text-align:center;font-family:var(--round);font-weight:900;font-size:18px;color:var(--amber-d);margin:4px 0 12px}
+.disclaimer{font-size:12px;color:var(--sub);text-align:center;margin:18px 0 0;line-height:1.7}
+footer{color:#7D8093;font-size:12px;text-align:center;padding:0 16px 28px}
+</style>
+<style>.oc-ask{max-width:560px;margin:28px auto;padding:0 16px;box-sizing:border-box;text-align:center;font-size:15px;line-height:1.9;font-weight:700;color:inherit}</style></head>
+<body>
+<main>
+<header>
+<img alt="しょう式 Pinterest夜活マニュアル。記事づくりから投稿まで。現役電気工事士×AI しょう" class="cover" decoding="async" height="1254" src="img/pinterest-yorukatsu/cover.webp" width="1254"/>
+</header>
+
+
+<section class="card">
+<h1><span class="nw">お風呂上がりの15分で、</span><span class="nw">Pinterestに1投稿</span></h1>
+<p>本業が忙しくて、副業にまとまった時間が取れない方へ。ChatGPTで<span class="mk">記事の案→画像</span>まで作って、Pinterestに投稿する流れを、僕のやり方のまままとめました。</p>
+<div class="voice">
+<img alt="しょう" decoding="async" height="240" loading="lazy" src="img/pinterest-yorukatsu/shou.webp" width="240"/>
+<div><strong>一度投稿しておけば、仕事をしている間も、ゴルフに行っている間も、投稿は置いたまま。やらない選択肢はないよね。</strong>
+<p>ただ、投稿するだけで収益になるわけではありません。先に仕組みを見ておきます。</p></div>
+</div>
+<div class="kit"><strong>用意するもの</strong>
+<ul>
+<li>ChatGPT（記事の案と画像づくり）</li>
+<li>Pinterestのアカウント</li>
+<li>ブログやnoteの記事（投稿に貼るリンク先）</li>
+</ul>
+</div>
+</section>
+<section class="card" id="mechanism">
+<h2>収益が発生する仕組み</h2>
+<img alt="収益が発生する仕組み。1 ChatGPTで有料記事を作る（例：40代からの運気アップ・風水入門）。2 Pinterestに画像を投稿する（記事を読みたくなる画像と説明文をのせる）。3 noteなどの記事の販売ページへ案内する（Pinterestからリンクをクリックしてもらう）。4 記事が買われると収益になる（例：1件980円の場合。販売手数料などが別に引かれます）" class="fig" decoding="async" height="1132" loading="lazy" src="img/pinterest-yorukatsu/money.webp" width="1080"/>
+<p class="under"><span class="nw">Pinterestは、</span><span class="nw">記事を売るための</span><span class="nw">入り口として使います</span></p>
+<p class="note" style="margin:10px 0 0">980円は、僕がnoteで調べた価格の中央値をもとにした例です。投稿しても、記事が買われるとは限りません。</p>
+</section>
+<section class="card" id="step1">
+<span class="step">STEP 1</span>
+<h2>記事の案を出してもらう</h2>
+<img alt="ChatGPTの画面のイメージ。記事の案を5つ出してもらい、「初心者でもわかるタロット占い完全ガイド」を1つ選んで、次のプロンプトへ進む" class="fig" decoding="async" height="1028" loading="lazy" src="img/pinterest-yorukatsu/ideas.webp" width="1080"/>
+<div class="prompt">
+<div class="ph">記事の案を出すプロンプト<small>貼る場所：ChatGPTの新しいチャット</small></div>
+<pre id="p1">Pinterestで発信する記事の案を、「占い・スピリチュアル」のジャンルで5つ出してください。
+読む人は、このジャンルの初心者です。
+それぞれ、記事のタイトル案と、どんな悩みに答える記事かを1行で添えてください。</pre>
+<div class="act">
+<button class="copy" data-copy="p1" type="button">プロンプトをコピー</button>
+<p aria-live="polite" class="status" role="status"></p>
+</div>
+</div>
+<p class="note">「占い・スピリチュアル」は、<a href="#themes">おすすめテーマ</a>の中から好きなジャンルに書き換えられます。僕は今回、売れ筋の占い・スピリチュアルから「初心者でもわかるタロット占い完全ガイド」に決めました。</p>
+</section>
+<section class="card" id="step2">
+<span class="step">STEP 2</span>
+<h2>テーマを、記事の構成にする</h2>
+<p>同じチャットのまま送ります。（例）の部分を、STEP1で選んだテーマに書き換えてください。</p>
+<div class="prompt">
+<div class="ph">記事の構成を作るプロンプト<small>貼る場所：STEP1と同じチャット</small></div>
+<pre id="p2">選んだテーマ：（例：初心者でもわかるタロット占い完全ガイド）
+このテーマで読む人のお悩みの解決方法を、Pinterestでパッと目を惹く記事の構成にしてください。</pre>
+<div class="act">
+<button class="copy" data-copy="p2" type="button">プロンプトをコピー</button>
+<p aria-live="polite" class="status" role="status"></p>
+</div>
+</div>
+<p class="check">見出しの並びが返ってきたら、次へ進みます。</p>
+</section>
+<section class="card" id="step3">
+<span class="step">STEP 3</span>
+<h2>画像のための指示文を作ってもらう</h2>
+<p>これも同じチャットで送ります。そのまま使えるので、書き換えはいりません。</p>
+<div class="prompt">
+<div class="ph">画像の指示文を作るプロンプト<small>貼る場所：STEP2と同じチャット</small></div>
+<pre id="p3">この記事の内容を視覚化した画像を生成するための、最適なプロンプトを作成してください。</pre>
+<div class="act">
+<button class="copy" data-copy="p3" type="button">プロンプトをコピー</button>
+<p aria-live="polite" class="status" role="status"></p>
+</div>
+</div>
+</section>
+
+
+<section class="card" id="step4">
+<span class="step">STEP 4</span>
+<h2>ChatGPTで、縦長の画像を作る</h2>
+<img alt="同じチャットで縦長の画像まで作る画面のイメージ。縦3・横2の縦長の画像ができる。縦長になっているか、文字がまちがっていないかを確かめて、画像を保存する" class="fig" decoding="async" height="760" loading="lazy" src="img/pinterest-yorukatsu/gen.webp" width="1080"/>
+<div class="prompt">
+<div class="ph">画像を作るプロンプト<small>貼る場所：STEP3と同じチャット</small></div>
+<pre id="p4">このプロンプトで、Pinterest用の縦長（2:3）の画像を作ってください。</pre>
+<div class="act">
+<button class="copy" data-copy="p4" type="button">プロンプトをコピー</button>
+<p aria-live="polite" class="status" role="status"></p>
+</div>
+</div>
+<p class="note">Pinterestでは、縦長の画像が目に留まりやすいです。縦3：横2（たとえば1000×1500）で作ります。</p>
+</section>
+<section class="card" id="step5">
+<span class="step">STEP 5</span>
+<h2>Pinterestに投稿する</h2>
+<img alt="Pinterestの投稿画面のイメージ。STEP4の画像をのせて、1 タイトル、2 説明文、3 リンクを入れて公開する。リンクはブログやnoteの記事のリンク" class="fig" decoding="async" height="1046" loading="lazy" src="img/pinterest-yorukatsu/post.webp" width="1080"/>
+<p>STEP4で保存した画像をのせて、3か所を入れたら公開します。これで1投稿が終わりです。</p>
+</section>
+<section class="card" id="repeat">
+<h2>同じ流れで、続けて作る</h2>
+<img alt="STEP1で出た残りの案を使って、2つめ、3つめと同じ流れで投稿画像を作っていくイメージ" class="fig" decoding="async" height="1104" loading="lazy" src="img/pinterest-yorukatsu/repeat.webp" width="1080"/>
+<p>余裕がある日は、STEP1で出た残りの案を使って、STEP2から同じ流れをくり返します。僕も余裕がある日は、あと5個くらい量産していきます。</p>
+</section>
+<section class="card" id="themes">
+<h2>Pinterestでおすすめのテーマ</h2>
+<p>noteで、購入が確認された記事の数と、価格の中央値を、僕がジャンルごとに調べました。</p>
+<table class="themes">
+<thead><tr><th scope="col">ジャンル</th><th scope="col">記事数</th><th scope="col">価格の<br/>中央値</th></tr></thead>
+<tbody>
+<tr><td>投資・資産形成<span class="ast">※</span></td><td>378本</td><td>980円</td></tr>
+<tr><td>恋愛・マッチングアプリ</td><td>329本</td><td>1,000円</td></tr>
+<tr class="here"><td>占い・スピリチュアル<span class="tg">今回の作例</span></td><td>306本</td><td>1,200円</td></tr>
+<tr><td>婚活・結婚生活</td><td>213本</td><td>980円</td></tr>
+<tr><td>ライティング・情報発信</td><td>206本</td><td>980円</td></tr>
+<tr><td>キャリア・転職</td><td>205本</td><td>980円</td></tr>
+<tr><td>ダイエット・ボディメイク<span class="ast">※</span></td><td>115本</td><td>980円</td></tr>
+<tr><td>メンタル・自己肯定感<span class="ast">※</span></td><td>109本</td><td>600円</td></tr>
+<tr><td>美容・スキンケア<span class="ast">※</span></td><td>18本</td><td>825円</td></tr>
+</tbody>
+</table>
+<p class="note" style="margin:0 0 6px">数字は、僕が調べたときの目安です。時期によって変わります。</p>
+<p class="note" style="margin:0"><span class="ast" style="color:var(--pin)">※</span>のジャンルでは、お金や健康の効果を言い切らないようにしてください。くわしくは専門家に確認してください。</p>
+</section>
+<section class="card confirm">
+<h2>投稿する前に、確かめること</h2>
+<ul>
+<li><b>画像を使ってよいか</b>画像を作ったAIのきまりで、投稿や販売に使ってよいかを確かめます。</li>
+<li><b>内容を読み返す</b>ChatGPTの文章は、事実と違うことがあります。出す前に自分で読み返します。</li>
+<li><b>テーマを1つに絞る</b>毎回ちがうジャンルを投稿するより、まずは1つのジャンルに絞って続けます。</li>
+</ul>
+</section>
+<section class="card confirm">
+<h2>会社員の方は、先にここも確認</h2>
+<ul>
+<li><b>会社のきまり</b>副業してよいか、就業規則を確かめます。</li>
+<li><b>会社への届け出</b>届け出が必要な会社もあります。</li>
+<li><b>確定申告</b>副業の所得が1年で20万円を超えるときは、確定申告が必要になるのが目安です。</li>
+</ul>
+<p class="note" style="margin:10px 0 0">税金や手続きは人によって違います。くわしくは税務署や税理士などの専門家に確認してください。</p>
+</section>
+<section class="card">
+<h2>今夜は、STEP1だけ</h2>
+<p>プロンプトをコピーして、記事の案を5つ出すところまで。1つ選べたら、そのままSTEP5まで進めてみてください。</p>
+</section>
+<!-- 本人の章 -->
+<section class="card honest" id="honest">
+<h2>正直な話、僕はこう続けています</h2>
+<div class="me">
+<img alt="しょう" decoding="async" height="240" loading="lazy" src="img/pinterest-yorukatsu/shou.webp" width="240"/>
+<p>電気工事士として、現場一筋で10年。いまも本業を続けながら取り組んでいます。</p>
+</div>
+<p>本業で時間が取れないので、できるだけ時間をかけずに収益化できる方法はないか、ずっと探していました。</p>
+<p>Pinterestは、1つの投稿に15分くらい。仕事の合間にChatGPTに案を出してもらって、家に帰ってから画像を作っています。</p>
+<div class="num"><b>11月は50件投稿して、売上は5万円くらいでした。</b><small>僕の場合の数字です。同じ結果になるとは限りません。</small></div>
+</section>
+
+
+
+<section class="card closing" id="cta"><p class="oc-ask">分からないところは、オープンチャットで質問してください。分かる範囲でお答えします。</p><p class="disclaimer">成果や収益を保証するものではありません<br/>税金や会社のきまりは、状況によって異なります</p></section>
+</main>
+<footer>しょう｜現役電気工事士×AI活用</footer>
+<script>
+document.querySelectorAll('button.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var text=document.getElementById(btn.dataset.copy).textContent;
+    var status=btn.nextElementSibling;
+    function done(ok){ if(status){status.textContent=ok?'コピーしました。ChatGPTに貼り付けてください':'コピーできませんでした。上の文を長押しでコピーしてください';} }
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(fallback(text))});
+    }else{done(fallback(text));}
+  });
+});
+function fallback(text){
+  var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';
+  document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);return ok;
+}
+</script>
+</body>
+</html>
