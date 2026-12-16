@@ -16,7 +16,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup, Comment
 
 HERE = Path(__file__).resolve().parent
-ASK = "分からないところは、オープンチャットで質問してください。分かる範囲でお答えします。"
+ASK = ""  # 末尾に足す一言。空なら何も足さない
 CTA_RE = re.compile(r"utage|lin\.ee|公式LINE|教科書|textbook|youtube|youtu\.be|サポート会|shv-box|無料プレゼント")
 
 OC_CSS = (
@@ -43,6 +43,17 @@ def ask_tag(soup, tag="p"):
     return el
 
 
+def put_ask(soup, el, style=None):
+    """案内の枠を、一言に置き換える（一言が空なら、枠ごと消す）。"""
+    if not ASK:
+        el.decompose()
+        return
+    tag = ask_tag(soup)
+    if style:
+        tag["style"] = style
+    el.replace_with(tag)
+
+
 def has_cta(el):
     return bool(CTA_RE.search(str(el)))
 
@@ -56,7 +67,8 @@ def rebuild_closing(soup, sec, keep_selector):
     """最後の案内の枠を、「質問はオープンチャットで」と注意書きだけにする。"""
     keep = [e.extract() for e in sec.select(keep_selector)]
     sec.clear()
-    sec.append(ask_tag(soup))
+    if ASK:
+        sec.append(ask_tag(soup))
     for e in keep:
         sec.append(e)
 
@@ -69,6 +81,8 @@ def strip_comments(soup):
 
 
 def add_css(soup):
+    if not ASK:
+        return
     head = soup.head or soup
     st = soup.new_tag("style")
     st.string = OC_CSS
@@ -96,9 +110,12 @@ def type_d(soup):
         cls = el.get("class", [])
         txt = el.get_text(" ", strip=True)
         if el.name == "div" and "box-card" in cls and "closing" in cls:
-            el.clear()
-            el.append(ask_tag(soup))
-            el["class"] = [c for c in cls if c != "closing"] or ["box-card"]
+            if ASK:
+                el.clear()
+                el.append(ask_tag(soup))
+                el["class"] = [c for c in cls if c != "closing"] or ["box-card"]
+            else:
+                el.decompose()
         elif el.name == "div" and "box-card" in cls and has_cta(el):
             el.decompose()
         elif el.name == "h2" and txt == "次のステップ":
@@ -129,10 +146,13 @@ def type_rakuten(soup):
     rm_all(soup, "section.s0 .linecard")
     rm_all(soup, "section.s4 .linecard")
     rm_all(soup, "section.s11")
+    # 最後の画面は注意書きだけになるので、その1つ前の画面の下に移して、最後の画面は消す
     s12 = soup.select_one("section.s12")
-    rebuild_closing(soup, s12.select_one(".wrap"), ".fine")
+    fine = s12.select_one(".fine").extract()
+    s12.decompose()
+    soup.select_one("section.s10 .wrap").append(fine)
     for p in soup.select("section.s0 p.sm"):
-        p.string = p.get_text().replace("全部で12枚", "全部で11枚")
+        p.string = p.get_text().replace("全部で12枚", "全部で10枚")
     renumber(soup)
 
 
@@ -140,8 +160,12 @@ def type_digital_paper(soup):
     rm_all(soup, "section.s0 .gift")
     rm_all(soup, "section.s0 .lc-wrap")
     rm_all(soup, "section.s8 .lc-wrap")
+    # 最後の画面は注意書きだけになるので、その1つ前の画面の下に移して、最後の画面は消す
     s11 = soup.select_one("section.s11")
-    rebuild_closing(soup, s11.select_one(".wrap"), ".fine")
+    fine = s11.select_one(".fine").extract()
+    s11.decompose()
+    soup.select_one("section.s10 .wrap").append(fine)
+    renumber(soup)
 
 
 # ---- 形式C: 1枚ものの古いページ
@@ -151,7 +175,8 @@ def type_stamp_next(soup):
     wrap = cta.select_one(".wrap")
     disc = wrap.select_one("p.cta-disc").extract()
     wrap.clear()
-    wrap.append(ask_tag(soup))
+    if ASK:
+        wrap.append(ask_tag(soup))
     wrap.append(disc)
     # 注意書きが読めるように、元のCTA枠の枠線や余白は使わず素直に並べる
     disc["style"] = "text-align:center;font-size:12px;line-height:1.8;opacity:.75;margin:12px 0 0"
@@ -159,27 +184,23 @@ def type_stamp_next(soup):
 
 def type_animated(soup):
     rm_all(soup, "div.lc-wrap")
-    cta = soup.select_one("section.cta")
-    cta.replace_with(ask_tag(soup))
+    put_ask(soup, soup.select_one("section.cta"))
 
 
 def type_line_emoji_sales(soup):
-    sec = soup.select_one("section.personal-cta")
-    tag = ask_tag(soup)
-    tag["style"] = "margin-bottom:96px"  # 右下の固定ボタンと重ならないように
-    sec.replace_with(tag)
+    put_ask(soup, soup.select_one("section.personal-cta"), "margin-bottom:96px")
 
 
 def type_sticker(soup):
     rm_all(soup, "div.lc-wrap")
-    card = soup.select_one("div.support-card")
-    card.replace_with(ask_tag(soup))
+    put_ask(soup, soup.select_one("div.support-card"))
 
 
 def type_note(soup):
     rm_all(soup, "div.lc-wrap")
-    card = soup.select_one("div.support-card")
-    card.replace_with(ask_tag(soup))
+    put_ask(soup, soup.select_one("div.support-card"))
+    if not ASK:
+        rm_all(soup, "section#ai-support")  # 「最後に」の見出しだけが残るので、枠ごと消す
 
 
 HANDLERS = {
