@@ -51,14 +51,14 @@
 `utage` / `公式LINE` / `教科書` / `youtube` / `サポート会` / `期間限定`
 （⑭⑮の `oc-ai-image-prompts-guide*.html` にある「YouTube」は、画像の使い道の説明で、動画ではないので問題なし）
 
-## 特典まとめページ（tokuten-matome.html）
+## 特典まとめページ（tokuten-list.html）
 
 オープンチャットのノートに貼る、検索つきの一覧ページ。リンク先は `oc-` のページ。
-公開先: https://shou-s.github.io/siru/tokuten-matome.html
+公開先: https://shou-s.github.io/siru/tokuten-list.html
 
 新しい特典を作ったら、次をセットで行う:
 
-1. `tokuten-matome.html` の `ITEMS`（先頭）に1件足す（番号 `n`、ページ名 `slug`、カテゴリ `cat`、題名、一言の説明、探すときの言葉 `kw`、追加日 `added`）。
+1. `tokuten-list.html` の `ITEMS`（先頭）に1件足す（番号 `n`、ページ名 `slug`、カテゴリ `cat`、題名、一言の説明、探すときの言葉 `kw`、追加日 `added`）。
 2. 一覧用の画像を `img/matome/番号.webp`（480×480）に置く（ページ先頭のサムネと同じ画像を、小さくしたもの）。
 3. 新着に出す特典は1つだけ。新しい特典に `isNew:true` を付け、前の特典の `isNew` は外す。
 4. カテゴリは `すべて` / `作って販売` / `LINE` / `仕事を受ける` / `調べて発信` から選ぶ（足す場合は `CATS` にも足す）。
