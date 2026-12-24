@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>しょう式 メルカリ出品画像マニュアル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9F3FB; --card:#fff; --ink:#17324A; --sub:#56697A; --blue:#1573C8; --blue-d:#0D4F8F;
+  --pale:#F1F7FC; --hair:#D3E3F0; --knit:#C8742A; --knit-pale:#FDF3E8;
+  --font:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.8}
+main{max-width:560px;margin:0 auto;padding:16px 14px 32px}
+img{display:block;max-width:100%;height:auto}
+p{margin:0 0 12px}
+p,li,dd{text-wrap:pretty;line-break:strict}
+.nw{display:inline-block}
+.cover{width:100%;border-radius:16px}
+section{background:var(--card);border-radius:16px;padding:26px 18px;margin-top:16px}
+h1{font-size:25px;line-height:1.5;font-weight:900;margin:0 0 12px}
+h2{font-size:22px;line-height:1.5;font-weight:900;margin:0 0 12px}
+h3{font-size:17px;line-height:1.5;font-weight:700;margin:22px 0 8px}
+.small{font-size:13px;color:var(--sub);line-height:1.7}
+figure{margin:0}
+figcaption{font-size:13px;font-weight:700;text-align:center;margin-top:6px;line-height:1.5}
+.pic{border-radius:12px;border:1px solid var(--hair);width:100%}
+/* 元の写真 → 仕上がり */
+.turn{display:grid;grid-template-columns:1fr 28px 1fr;align-items:center;margin:14px 0 12px}
+.turn .ar{text-align:center;color:var(--blue);font-weight:900;font-size:22px;line-height:1;padding-bottom:26px}
+.turn .to .pic{border:2px solid var(--blue)}
+.turn .to figcaption{color:var(--blue-d)}
+.who{list-style:none;margin:0;padding:0}
+.who li{padding:11px 0 11px 30px;border-bottom:1px solid var(--hair);position:relative;font-weight:500}
+.who li:last-child{border:0;padding-bottom:0}
+.who li::before{content:"";position:absolute;left:4px;top:18px;width:14px;height:8px;border-left:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:rotate(-45deg)}
+/* 一覧の大きさで見くらべ */
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--pale);border-radius:12px;padding:10px;margin:14px 0 8px}
+.list div{aspect-ratio:1;border-radius:4px;overflow:hidden;background:#DCE6EE}
+.list .hit{outline:3px solid var(--blue);outline-offset:1px}
+.list img{width:100%;height:100%;object-fit:cover}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.cmp>div{border-radius:12px;padding:14px 12px;background:var(--pale)}
+.cmp b{display:block;margin-bottom:6px}
+.cmp ul{list-style:none;margin:0;padding:0;font-size:14px}
+.cmp li{padding:3px 0}
+@media(max-width:350px){.cmp>div{padding:12px 9px}.cmp ul{font-size:13px}}
+.cmp .ai{background:var(--blue);color:#fff}
+.cmp .ai p{margin:0;font-size:15px;font-weight:700;line-height:1.7}
+/* 本人の章 */
+.me{background:var(--ink);color:#fff}
+.me h2{color:#fff}
+.me .tag{display:inline-block;font-size:13px;font-weight:700;color:#FFD9B0;margin-bottom:4px}
+.day{display:grid;gap:8px;margin:14px 0}
+.day div{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
+.day span{display:block;font-size:13px;color:#FFD9B0;font-weight:700}
+.day strong{font-size:17px;line-height:1.5}
+.me p:last-child{margin:0}
+.me .small{color:#C9D8E4}
+/* 手順 */
+.step{font-size:14px;font-weight:900;color:var(--blue);letter-spacing:.06em;margin:0 0 2px}
+.skip{display:inline-block;background:var(--knit-pale);color:#8A4A12;font-size:13px;font-weight:700;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+.flow{list-style:none;margin:0;padding:0;counter-reset:n}
+.flow li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--hair);font-weight:700}
+.flow li:last-child{border:0}
+.flow li::before{content:counter(n);width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;display:grid;place-items:center;line-height:1}
+.flow small{display:block;font-size:13px;color:var(--sub);font-weight:400;line-height:1.6}
+/* 送り方 */
+.chat{background:var(--pale);border:1px solid var(--hair);border-radius:14px;padding:12px;margin:14px 0 6px}
+.chat .app{font-size:13px;font-weight:700;color:var(--sub);text-align:center;margin-bottom:8px}
+.msg{margin-left:auto;width:88%;background:#fff;border:1px solid var(--hair);border-radius:14px;padding:10px;display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:center;font-size:13px;line-height:1.6}
+.msg img{border-radius:8px}
+.msg b{color:var(--blue-d)}
+details{border:2px solid var(--blue);border-radius:12px;margin:12px 0;overflow:hidden;background:#fff}
+summary{cursor:pointer;list-style:none;padding:13px 44px 13px 14px;font-weight:700;position:relative;line-height:1.6;color:var(--blue-d)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";position:absolute;right:14px;top:12px;font-weight:900}
+details[open] summary::after{content:"−"}
+.in{padding:0 14px 14px}
+.in p:last-child{margin-bottom:0}
+details.q{border-width:1px;border-color:var(--hair);margin:8px 0}
+details.q summary{color:var(--ink)}
+.where{font-size:13px;color:var(--sub);margin-bottom:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--pale);border-radius:10px;padding:12px;margin:0 0 10px;font:14px/1.75 var(--font)}
+button{display:block;width:100%;border:0;border-radius:10px;background:var(--blue);color:#fff;font:700 16px/1.5 var(--font);padding:13px;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--knit);outline-offset:2px}
+.ok{background:var(--pale);border-radius:10px;padding:12px 14px;font-size:15px;margin:12px 0 0}
+.ok b{color:var(--blue-d)}
+.rule{background:var(--knit-pale);border:2px solid var(--knit);border-radius:12px;padding:14px;margin:14px 0}
+.rule b{display:block;color:#8A4A12;font-size:17px;line-height:1.5;margin-bottom:4px}
+.rule ul{margin:0;padding-left:1.2em;font-size:15px}
+.rule li{margin:4px 0}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.order .pic{aspect-ratio:1;object-fit:cover}
+.order em{font-style:normal;color:var(--blue);margin-right:4px}
+.chk{margin:0}
+.chk dt{font-weight:700;margin-top:14px;padding-left:12px;border-left:4px solid var(--blue);line-height:1.5}
+.chk dd{margin:6px 0 0;font-size:15px}
+.last{font-size:13px;color:var(--sub);text-align:center;margin:22px 0 0;line-height:1.9}
+.last p{margin:0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img class="cover" src="img/mercari-photo-guide/cover.webp" width="1080" height="1080" alt="しょう式 メルカリ出品画像マニュアル。いつもの服の写真が、ChatGPTで商品画像に">
+</header>
+
+<section>
+  <h1><span class="nw">服の撮影のために、</span><span class="nw">部屋を片づけなくて</span><span class="nw">大丈夫です。</span></h1>
+  <p>床で撮った写真をChatGPTに送ると、メルカリの1枚目に使う画像を作ってくれます。</p>
+  <div class="turn">
+    <figure><img class="pic" src="img/mercari-photo-guide/before.webp" width="900" height="900" alt="床に広げて真上から撮ったケーブル編みのニット"><figcaption>床で撮った写真</figcaption></figure>
+    <div class="ar" aria-hidden="true">▶</div>
+    <figure class="to"><img class="pic" src="img/mercari-photo-guide/finish.webp" width="900" height="900" alt="マネキンに着せたニットに、商品名とサイズと状態が入った出品画像"><figcaption>仕上げた画像</figcaption></figure>
+  </div>
+  <p class="small" style="margin:0">どちらも、僕が実際に試したときの画像です。</p>
+</section>
+
+<section>
+  <h2>こんな人向けです</h2>
+  <ul class="who">
+    <li>家の服を売りたいけど、写真を撮るのが面倒</li>
+    <li>どう撮っても、背景に生活感が出る</li>
+    <li>何枚撮っても、なんとなく見づらい</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="nw">一覧に並ぶのは、</span><span class="nw">1枚目の画像だけ</span></h2>
+  <p>服を探している人は、まず小さな画像を見て選びます。床で撮った写真の中に並べると、見え方はこれだけ変わります。</p>
+  <div class="list" role="img" aria-label="一覧画面のイメージ。床で撮ったニットの写真5枚の中に、仕上げた画像が1枚並んでいる">
+    <div><img src="img/mercari-photo-guide/list-navy.webp" alt=""></div><div><img src="img/mercari-photo-guide/before.webp" alt=""></div><div><img src="img/mercari-photo-guide/list-wine.webp" alt=""></div>
+    <div><img src="img/mercari-photo-guide/list-gray.webp" alt=""></div><div class="hit"><img src="img/mercari-photo-guide/finish.webp" alt=""></div><div><img src="img/mercari-photo-guide/list-green.webp" alt=""></div>
+  </div>
+  <p class="small">スマホの一覧で見たときのイメージ。ほかの色の4枚は、見本用に色を変えたものです。</p>
+  <h3>1枚目を作る手間をくらべると</h3>
+  <div class="cmp">
+    <div><b>自分で撮る</b><ul><li>部屋を片づける</li><li>角度を変えて撮る</li><li>明るさを直す</li><li>背景を切り抜く</li></ul></div>
+    <div class="ai"><b>ChatGPT</b><p>写真とプロンプト（お願いの文）を送る</p></div>
+  </div>
+</section>
+
+<section class="me" id="me">
+  <span class="tag">僕の場合</span>
+  <h2><span class="nw">撮影に、ものすごく</span><span class="nw">時間がかかっていました</span></h2>
+  <p>僕は電気工事士として働きながら、メルカリで物販をしてきました。出したのも売れたのも、数百点あります。</p>
+  <p>その中で時間を取られていたのが撮影です。今はこう分けています。</p>
+  <div class="day">
+    <div><span>帰宅後</span><strong>服をパッと撮る</strong></div>
+    <div><span>仕事の休憩時間</span><strong>ChatGPTで画像にする</strong></div>
+  </div>
+  <p>マネキンの画像は、1着数分でできました。つまずいたところもなかったです。</p>
+  <p class="small">点数は、僕のこれまでのメルカリ全体の数です。この方法で売れた数ではありません。</p>
+</section>
+
+<section>
+  <h2>やり方は3ステップ</h2>
+  <ol class="flow">
+    <li><div>マネキンに着せる<small>服の写真と、プロンプトを送る</small></div></li>
+    <li><div>背景を白にする<small>もう白くなっていれば、とばす</small></div></li>
+    <li><div>出品画像に仕上げる<small>商品名・サイズ・状態を入れる</small></div></li>
+  </ol>
+</section>
+
+<section id="step1">
+  <p class="step">STEP 1</p>
+  <h2><span class="nw">服の写真を送って、</span><span class="nw">マネキンに着せてもらう</span></h2>
+  <div class="turn">
+    <figure><img class="pic" src="img/mercari-photo-guide/before.webp" width="900" height="900" alt="床で撮ったニットの写真" loading="lazy"><figcaption>送る写真</figcaption></figure>
+    <div class="ar" aria-hidden="true">▶</div>
+    <figure class="to"><img class="pic" src="img/mercari-photo-guide/mannequin.webp" width="900" height="900" alt="同じニットを、首から下のマネキンに着せた画像" loading="lazy"><figcaption>マネキンに</figcaption></figure>
+  </div>
+  <div class="chat">
+    <div class="app">ChatGPT（送り方のイメージ）</div>
+    <div class="msg"><img src="img/mercari-photo-guide/before.webp" width="84" height="84" alt="" loading="lazy"><div><b>服の写真</b>と<b>プロンプト</b>を、いっしょに送る</div></div>
+  </div>
+  <details>
+    <summary>マネキンのプロンプト</summary>
+    <div class="in">
+      <p class="where">（　）を自分の服に書きかえて、写真といっしょにChatGPTに送る</p>
+<pre id="p1">あなたは、古着の商品写真を撮るカメラマンです。
+添付した写真の服を、マネキンに着せた商品画像にしてください。
+
+【服の情報】
+・種類：（例：ケーブル編みのニット）
+・実物の色：（例：キャメル）
+
+【服は実物どおりに】
+・編み目、柄、ロゴ、ボタンの数と位置を変えない
+・着丈、そでの長さ、身幅のバランスを変えない
+・傷、汚れ、毛玉、色あせは、消さずに残す
+・写真で見えない部分に、柄や飾りを足さない
+
+【撮り方】
+・頭のないシンプルなマネキンに着せて、正面から
+・えりからすそ、両そでの先まで、全部入れる
+・背景は真っ白。昼間のようなやわらかい光
+・正方形（1:1）
+
+画像ができたら、元の写真とちがって見えるところを文章で教えてください。</pre>
+      <button type="button" data-copy="p1">プロンプトをコピー</button>
+    </div>
+  </details>
+  <p class="ok"><b>ここを確認：</b>できた画像を、実物の服と見くらべます。家の明かりで撮ると黄色っぽく写ることがあるので、色は特に見てください。丈や形が変わることもあります。</p>
+</section>
+
+<section id="step2">
+  <p class="step">STEP 2</p>
+  <h2>背景を真っ白にする</h2>
+  <span class="skip">もう白ければ、とばしてOK</span>
+  <p>僕のときは、STEP 1だけで背景まで白くなりました。部屋や色が残ったときだけ、このプロンプトを送ってください。</p>
+  <details>
+    <summary>白背景のプロンプト</summary>
+    <div class="in">
+      <p class="where">STEP 1と同じチャットに送る</p>
+<pre id="p2">いま作った画像の、背景だけを直してください。
+
+【背景】
+・ムラのない真っ白にする
+・部屋の家具や、床と壁の色を残さない
+・影は、マネキンの足もとに薄く残すだけ
+
+【服】
+・色を明るくしたり、白っぽくしたりしない
+・ふちを削らず、編み目や毛羽立ちも残す
+・画面の中央に大きく置き、まわりに少しだけ余白を取る
+
+正方形（1:1）でお願いします。</pre>
+      <button type="button" data-copy="p2">プロンプトをコピー</button>
+    </div>
+  </details>
+</section>
+
+<section id="step3">
+  <p class="step">STEP 3</p>
+  <h2><span class="nw">商品の情報を入れて、</span><span class="nw">1枚目に仕上げる</span></h2>
+  <figure><img class="pic" src="img/mercari-photo-guide/finish.webp" width="900" height="900" alt="ニットの下に「ケーブル編みのニット　サイズM　数回着用・目立つ汚れなし」と入った出品画像" loading="lazy"><figcaption>商品名・サイズ・状態が入る</figcaption></figure>
+  <details>
+    <summary>仕上げのプロンプト</summary>
+    <div class="in">
+      <p class="where">（　）を自分の服に書きかえて、同じチャットに送る</p>
+<pre id="p3">この画像を、フリマアプリの一覧で目に留まる1枚目に仕上げてください。
+
+【入れる文字】この3つだけ。一字も変えない
+・商品名：（例：ケーブル編みのニット）
+・サイズ：（例：サイズM）
+・状態：（例：数回着用・目立つ汚れなし）
+
+【文字の見せ方】
+・商品名をいちばん大きく。サイズと状態は、その下に
+・画像の下側にまとめて、服に重ねない
+・太い文字で、背景とはっきり差がつく色にする
+・切手くらいの大きさに縮めても、商品名が読めるように
+
+【変えないところ】
+・服の色、形、柄、傷や汚れは、そのまま
+・値段や、「新品」「美品」などの言葉は足さない
+・正方形（1:1）</pre>
+      <button type="button" data-copy="p3">プロンプトをコピー</button>
+    </div>
+  </details>
+  <p class="ok"><b>ここを確認：</b>文字のまちがいがなく、サイズと状態が実物と合っていれば完成です。</p>
+</section>
+
+<section id="photos">
+  <h2><span class="nw">2枚目からは、</span><span class="nw">実物の写真を並べる</span></h2>
+  <div class="order">
+    <figure><img class="pic" src="img/mercari-photo-guide/finish.webp" width="900" height="900" alt="作った出品画像" loading="lazy"><figcaption><em>1</em>作った画像</figcaption></figure>
+    <figure><img class="pic" src="img/mercari-photo-guide/before.webp" width="900" height="900" alt="床で撮った実物のニットの全体" loading="lazy"><figcaption><em>2</em>実物の全体</figcaption></figure>
+    <figure><img class="pic" src="img/mercari-photo-guide/tag.webp" width="420" height="420" alt="えりもとの札が見える写真" loading="lazy"><figcaption><em>3</em>タグ・サイズ</figcaption></figure>
+    <figure><img class="pic" src="img/mercari-photo-guide/detail.webp" width="420" height="420" alt="そで口とすそを近くで写した写真" loading="lazy"><figcaption><em>4</em>気になるところ</figcaption></figure>
+  </div>
+  <div class="rule">
+    <b>メルカリの決まりです</b>
+    <ul>
+      <li>AIで作った画像だけで出品しない。実物の写真ものせる</li>
+      <li>傷や汚れを、画像の加工で消さない</li>
+    </ul>
+  </div>
+  <p style="margin:0">毛玉や汚れも、そのまま写しておくと、買う人が安心できます。</p>
+</section>
+
+<section>
+  <h2>出品するときのコツ</h2>
+  <h3 style="margin-top:0">冬物は、寒いうちに出す</h3>
+  <p>ニットやコートは、着る時期に合わせて出します。</p>
+  <h3>タイトルに3つ入れる</h3>
+  <p>ブランド名・アイテム名・サイズ。この3つは、探す人が検索に使う言葉です。</p>
+  <details>
+    <summary>タイトルと説明文のプロンプト</summary>
+    <div class="in">
+      <p class="where">（　）を書きかえて、STEP 3と同じチャットに送る</p>
+<pre id="p4">この服をフリマアプリに出します。
+下の情報だけを使って、タイトルと説明文を作ってください。
+
+【服の情報】
+・ブランド：（　）
+・アイテム名：（例：ケーブル編みのニット）
+・色：（例：キャメル）
+・サイズ表記：（例：M）
+・測った長さ：（例：着丈〇cm、身幅〇cm）
+・着た回数：（例：数回）
+・傷や汚れ：（例：そで口に小さな毛玉あり）
+
+【タイトル】
+・40字以内で、3つの案を出す
+・ブランド、アイテム名、サイズ、色を入れる
+
+【説明文】
+・最初の2行で、どんな服か、どんな状態かが分かるように
+・そのあとに、サイズ感、着た回数、合わせやすい服や場面
+・傷や汚れは、場所と程度をはっきり書く
+・スマホで読みやすいように、短く改行する
+
+【守ること】
+・書いていないことは想像で足さず、「要確認」と書く
+・検索用の言葉は、この服に関係のあるものだけを5つ</pre>
+      <button type="button" data-copy="p4">プロンプトをコピー</button>
+    </div>
+  </details>
+  <p class="small" style="margin:0">着用回数や状態は、実物と合っているか読み直してから使ってください。</p>
+</section>
+
+<section>
+  <h2>よくある質問</h2>
+  <details class="q"><summary>お金はかかる？</summary><div class="in"><p>ChatGPTの無料プランで始められます。作れる枚数に上限があるので、止まったら時間をおいて続けてください。たくさん出品するなら、有料のPlusのほうが進めやすいです。</p></div></details>
+  <details class="q"><summary>服以外でも使える？</summary><div class="in"><p>バッグや靴、小物にも使えます。STEP 1で、マネキンのプロンプトの代わりにこちらを送ってください。</p>
+<pre id="p5">あなたは、中古品の商品写真を撮るカメラマンです。
+添付した写真の品物を、白い台の上に置いた商品画像にしてください。
+
+【品物の情報】
+・種類：（例：革のトートバッグ）
+・実物の色：（例：こげ茶）
+
+【品物は実物どおりに】
+・形、柄、ロゴ、金具やひもの数と位置を変えない
+・たて、よこ、厚みのバランスを変えない
+・傷、汚れ、すれ、色あせは、消さずに残す
+・写真で見えない部分に、柄や飾りを足さない
+
+【撮り方】
+・元の写真と同じ向きで、台の上に自然に置く
+・品物の全体を、はしまで入れる
+・背景は真っ白。昼間のようなやわらかい光
+・正方形（1:1）
+
+画像ができたら、元の写真とちがって見えるところを文章で教えてください。</pre>
+      <button type="button" data-copy="p5">プロンプトをコピー</button>
+      <p style="margin-top:12px">STEP 2と3は、「服」を品物の名前に、「マネキン」を「台」に書きかえれば使えます。</p></div></details>
+  <details class="q"><summary>作った画像だけで出品していい？</summary><div class="in"><p>いいえ。作った画像は1枚目に使い、2枚目からは実物の写真をのせます。メルカリの決まりです。</p></div></details>
+  <details class="q"><summary>服の色や形が変わったら？</summary><div class="in"><p>同じチャットで「色と形は元の写真に合わせて、作り直して」と送ります。それでも直らないときは、その画像は使わず、実物の写真を1枚目にしてください。</p></div></details>
+  <details class="q"><summary>1着にどれくらいかかる？</summary><div class="in"><p>僕の場合、マネキンの画像を作るのは1着数分でした。プロンプトを送ったら、あとは待つだけです。</p></div></details>
+</section>
+
+<section id="check">
+  <h2><span class="nw">副業にするなら、</span><span class="nw">先に確認すること</span></h2>
+  <dl class="chk">
+    <dt>会社のきまり</dt>
+    <dd>就業規則で副業がどうなっているか、届け出がいるかを見ておきます。</dd>
+    <dt>自分が着ていた服を売るとき</dt>
+    <dd>売ったお金に、税金は原則かかりません。</dd>
+    <dt>売るために仕入れた服のとき</dt>
+    <dd>もうけは税金の対象です。会社員の場合、副業の所得が年間20万円を超えたら確定申告、が目安です。20万円以下でも、住民税の申告が必要な場合があります。</dd>
+    <dd>古着を仕入れて売るなら、「古物商」の許可が必要な場合もあります。</dd>
+  </dl>
+  <p class="small" style="margin:14px 0 0">くわしくは、税務署や警察署などの窓口や、専門家に確認してください。</p>
+</section>
+
+<section>
+  <h2>まずは1着、試してみてください</h2>
+  <ol class="flow">
+    <li><div>服の写真をマネキンに着せる</div></li>
+    <li><div>背景が白くなければ、白にする</div></li>
+    <li><div>情報を入れて、1枚目に仕上げる</div></li>
+  </ol>
+  <p style="margin:10px 0 0">できたら2枚目に、床で撮った実物の写真を並べます。</p>
+</section>
+
+<div class="last">
+  <p>成果や収益を保証するものではありません</p>
+  <p>税金や会社のきまりは、状況によって異なります</p>
+</div>
+</main>
+<script>
+document.querySelectorAll('button[data-copy]').forEach(function(b){
+  var label=b.textContent;
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.copy);
+    function done(t){b.textContent=t;setTimeout(function(){b.textContent=label},2500)}
+    function old(){
+      var a=document.createElement('textarea');a.value=el.textContent;a.style.cssText='position:fixed;top:0;opacity:0';
+      document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();
+      done(ok?'コピーしました':'文を長押ししてコピーしてください');
+    }
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(el.textContent).then(function(){done('コピーしました')},old)}else{old()}
+  });
+});
+</script>
+</body>
+</html>
