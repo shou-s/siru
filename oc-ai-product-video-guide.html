@@ -127,11 +127,17 @@ button:focus-visible,video:focus-visible,summary:focus-visible,a:focus-visible{o
 .ops li{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;padding:9px 0;line-height:1.65}
 .ops li+li{border-top:1px solid var(--hair)}
 .mini{width:62px;height:62px;border-radius:10px;border:1px solid var(--hair);background:#fff;object-fit:cover}
-.mini.menu{position:relative}
-.mini.menu i{position:absolute;left:12px;width:18px;height:3px;border-radius:2px;background:var(--ink)}
-.mini.menu i:nth-child(1){top:13px}.mini.menu i:nth-child(2){top:20px}.mini.menu i:nth-child(3){top:27px;width:12px}
-.mini.menu::before{content:"";position:absolute;left:4px;top:4px;width:34px;height:34px;border-radius:50%;border:3px solid var(--cherry)}
-.mini.menu em{position:absolute;right:5px;bottom:4px;font:700 13px/1.4 var(--body)}
+.mini.plus,.mini.add{position:relative}
+.mini.plus::before,.mini.add::after{content:"";position:absolute;border-radius:50%;border:3px solid var(--cherry);background:linear-gradient(var(--ink),var(--ink)) center/14px 3px no-repeat,linear-gradient(var(--ink),var(--ink)) center/3px 14px no-repeat,#fff}
+.mini.plus::before{left:5px;top:5px;width:34px;height:34px}
+.mini.plus em{position:absolute;right:5px;bottom:4px;font:700 13px/1.4 var(--body)}
+.mini.add img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;border-radius:9px}
+.mini.add::after{left:3px;bottom:3px;width:28px;height:28px}
+.mini.both{display:flex;align-items:center;justify-content:center;gap:6px}
+.mini.both img{width:24px;height:38px;object-fit:cover;object-position:50% 28%;border-radius:4px}
+.mini.both span{display:grid;gap:6px}
+.mini.both i{display:block;width:19px;height:4px;border-radius:2px;background:#A9C9BA}
+.mini.both i:last-child{width:12px}
 @media(max-width:340px){.tl li{grid-template-columns:36px 1fr 62px;gap:10px}.tl .th{width:62px;height:62px}}
 .film{background:#12241D;border-radius:12px;padding:18px 7px;position:relative}
 .film::before,.film::after{content:"";position:absolute;left:7px;right:7px;height:6px;background:repeating-linear-gradient(90deg,var(--card) 0 9px,transparent 9px 18px);border-radius:2px;opacity:.85}
@@ -308,9 +314,10 @@ pre{white-space:pre-wrap;word-break:keep-all;line-break:strict;overflow-wrap:any
   <p class="step"><span class="no">4</span><span class="app"><svg aria-hidden="true"><use href="#i-gem"/></svg>Gemini</span></p>
   <h2><span class="nw">Geminiに、</span><span class="nw">写真とプロンプトを送る</span></h2>
   <ol class="ops">
-    <li><span class="mini menu" aria-hidden="true"><i></i><i></i><i></i><em>動画</em></span><div>左上の<wbr>メニューから<span class="nw"><b>「動画」</b>を選ぶ</span></div></li>
-    <li><img class="mini" src="img/ai-product-video-guide/photo.webp" width="62" height="62" alt="" loading="lazy"><div><span class="nw"><b>「画像を<wbr>追加」</b>で、</span>最初に<wbr>撮った<span class="nw">写真を入れる</span></div></li>
-    <li><span class="mini lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div>さっきコピーした<wbr><b>プロンプト</b>を<wbr>貼って、<span class="nw">送信する</span></div></li>
+    <li><span class="mini plus" aria-hidden="true"><em>動画</em></span><div><span class="nw">新しい<span class="nw">チャットを開いて、</span></span><span class="nw">左の<b>「＋」</b>を押し、</span><span class="nw"><b>「動画の生成」</b>を選ぶ</span></div></li>
+    <li><span class="mini lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div>さっきコピーした<wbr><b>プロンプト</b>を貼る</div></li>
+    <li><span class="mini add" aria-hidden="true"><img src="img/ai-product-video-guide/photo.webp" width="62" height="62" alt="" loading="lazy"></span><div><span class="nw">もう一度<b>「＋」</b>を<wbr>押して、</span><span class="nw"><b>「写真」</b>から、</span><span class="nw">最初に<wbr>撮った<span class="nw">写真を選ぶ</span></span></div></li>
+    <li><span class="mini both" aria-hidden="true"><img src="img/ai-product-video-guide/photo.webp" width="24" height="38" alt="" loading="lazy"><span><i></i><i></i><i></i></span></span><div><span class="nw">写真と<span class="nw">プロンプトを、</span></span><span class="nw">一緒に<b>送信</b>する</span></div></li>
   </ol>
   <p class="small" style="margin-top:6px">動画が<wbr>できるまで、<span class="nw">数分かかることがあります。</span></p>
   <figure class="out">
@@ -325,7 +332,7 @@ pre{white-space:pre-wrap;word-break:keep-all;line-break:strict;overflow-wrap:any
   <details class="q"><summary>カフェに<span class="nw">行かないと作れない？</span></summary><div class="in"><p>家の<wbr>飲み物や<wbr>お菓子でも<wbr>作れます。<wbr>ロゴの<wbr>ない<wbr>コップや<wbr>お皿に<wbr>移して<wbr>撮ると、<wbr>そのまま<wbr>見本に<span class="nw">使いやすいです。</span></p></div></details>
   <details class="q"><summary>絵コンテが、<span class="nw">文章だけで出てきた</span></summary><div class="in"><p>同じ<wbr>チャットで<wbr>「文章ではなく、<wbr>1枚の<wbr>画像に<wbr><span class="nw">して」と</span><wbr>送ってみてください。<wbr>無料プランは<wbr>画像を<wbr>作れる<wbr>回数に<wbr>上限が<wbr>あるので、<wbr>止まったときは、<wbr>画面に<wbr>出る<span class="nw">時間まで待ちます。</span></p></div></details>
   <details class="q"><summary>プロンプトが<span class="nw">英語で出てきた</span></summary><div class="in"><p>英語のまま<wbr>貼っても<wbr>使えます。<wbr>中身を<wbr>知りたいときは、<wbr>ChatGPTに<wbr>「日本語に<wbr><span class="nw">して」と</span><span class="nw">送ってください。</span></p></div></details>
-  <details class="q"><summary>Geminiに<wbr><span class="nw">「動画」が</span><span class="nw">見つからない</span></summary><div class="in"><p>入力するところの<wbr>そばの<wbr><span class="nw">「ツール」の</span><wbr>中も<wbr>見てください。<wbr>ないときは、<wbr>有料プランに<wbr>なっているかを<wbr>確認します。<wbr>会社や<wbr>学校の<wbr>アカウントでは<wbr>使えないことが<wbr>あるので、<wbr>自分の<span class="nw">アカウントで開きます。</span></p></div></details>
+  <details class="q"><summary><span class="nw">「動画の生成」が</span><span class="nw">見つからない</span></summary><div class="in"><p>Geminiの<wbr>左上の<wbr>メニューの<wbr>中に、<wbr><span class="nw">「動画」が</span><wbr>あることも<wbr>あります。<wbr>どちらも<wbr>ないときは、<wbr>有料プランに<wbr>なっているかを<wbr>確認します。<wbr>会社や<wbr>学校の<wbr>アカウントでは<wbr>使えないことが<wbr>あるので、<wbr>自分の<span class="nw">アカウントで開きます。</span></p></div></details>
   <details class="q"><summary>商品の<wbr>形や<span class="nw">色が変わった</span></summary><div class="in"><p>プロンプトの<wbr>最後に<wbr>この文を<wbr>足して、<wbr>もう一度<span class="nw">送ってみてください。</span></p>
 <pre id="p3">商品の形、色、<wbr>中身は、<wbr>添付した<wbr>写真のまま<wbr>変えないでください。<wbr>写真に<wbr>ない<wbr>文字や<wbr>ロゴは<wbr>足さないでください。</pre>
     <button type="button" data-copy="p3">この文をコピー</button></div></details>
