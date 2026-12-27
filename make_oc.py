@@ -4,7 +4,7 @@
 
 消すもの: 公式LINEの案内・ボタン、YouTube動画、教科書の画像と紹介、期間限定の案内など
 残すもの: 手順・プロンプト・注意書き・本人の体験
-足すもの: 末尾に「分からないところは、オープンチャットで質問してください。」
+足すもの: 最初と最後に、公式LINE（教科書）の画像（line_gift.py）
 
 使い方:  python3 make_oc.py            （15ページすべて）
          python3 make_oc.py ai-ehon-guide   （指定したページだけ）
@@ -14,6 +14,8 @@ import re
 import sys
 from pathlib import Path
 from bs4 import BeautifulSoup, Comment
+
+import line_gift
 
 HERE = Path(__file__).resolve().parent
 ASK = ""  # 末尾に足す一言。空なら何も足さない
@@ -229,7 +231,7 @@ def make(name):
     strip_comments(soup)
     add_css(soup)
     out = HERE / f"oc-{name}.html"
-    out.write_text(str(soup), encoding="utf-8")
+    out.write_text(line_gift.add(str(soup), out.stem), encoding="utf-8")
     return out
 
 
