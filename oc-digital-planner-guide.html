@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>しょう式 ChatGPTで作る 和風デジタル手帳 販売マニュアル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kon:#2B2A5F; --kon2:#4E4C8A; --ake:#F19072; --ake-d:#C9623F; --ake-p:#FDEEE8; --fuji:#ECEAF5; --fuji-d:#D9D5EA;
+  --sumi:#232136; --sub:#57546F; --white:#fff; --shu:#C8432E;
+  --body:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+  --head:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+  --lab:"Marcellus","Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;color:var(--sumi);background:var(--fuji);font-family:var(--body);font-size:16px;line-height:1.8}
+main{max-width:560px;margin:0 auto;padding:12px 12px 36px}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+p{margin:0 0 12px}
+ul,ol,dl{list-style:none;margin:0;padding:0}
+dd{margin:0}
+i,u,em{font-style:normal;text-decoration:none}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+p,li,dt,dd,td,th,summary,h1,h2,h3,h4,a,b,button,.cue span,.prof span,.loop span{line-break:strict;word-break:keep-all;overflow-wrap:anywhere}
+p,li,dd,summary{text-wrap:pretty}
+a{color:var(--kon)}
+.nw{display:inline-block;text-indent:0}
+h1,h2,h3,h4{font-family:var(--head);font-weight:900;font-feature-settings:"palt";letter-spacing:.02em;text-wrap:balance;margin:0}
+h1{font-size:28px;line-height:1.45;margin-bottom:14px}
+h2{font-size:23px;line-height:1.45;margin-bottom:14px}
+h3{font-size:18px;line-height:1.5;margin:28px 0 8px}
+.small{font-size:13px;line-height:1.7;color:var(--sub)}
+section{background:var(--white);border-radius:6px;padding:28px 18px 26px;margin-top:14px;scroll-margin-top:12px}
+section>:last-child{margin-bottom:0}
+.cover{display:block;width:100%;border-radius:6px}
+.wait{aspect-ratio:1;display:grid;place-content:center;gap:4px;text-align:center;border:2px dashed var(--kon2);color:var(--kon);background:#F7F6FB;padding:20px}
+.wait span{font-size:14px;color:var(--sub)}
+.gpt{width:24px;height:24px;mix-blend-mode:multiply}
+.pic{width:100%;border-radius:6px}
+
+/* 押せる見本 */
+.demo{margin:20px -6px 12px}
+.cue{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px;margin:0 6px 8px;line-height:1.5}
+.cue b{font-size:15px}
+.cue span{font-size:14px;color:var(--ake-d);font-weight:700}
+.dev{background:#17162B;border-radius:20px;padding:11px;box-shadow:0 14px 26px -12px rgba(43,42,95,.55)}
+.pgs{position:relative;border-radius:9px;overflow:hidden;background:#FFFDF9}
+.pv{width:100%;aspect-ratio:3/4}
+.pgs button{position:absolute;padding:0;margin:0;border:0;background:none;font:700 11px/1 Helvetica,Arial,sans-serif;letter-spacing:.02em}
+.mt button{left:90.365%;width:9.635%;height:7.2266%;border-radius:7px 0 0 7px;background:#ECEAF5;color:var(--kon)}
+.mt .on,.tp .on{background:var(--kon);color:#fff}
+.tp{position:absolute;top:2.35%;right:10.7%;min-width:27%;display:flex;justify-content:flex-end;gap:4px;background:#FFFDF9}
+.pgs .tp button{position:relative;height:25px;padding:0 9px;border:1.5px solid var(--kon);border-radius:99px;background:#FFFDF9;color:var(--kon)}
+.pgs .tp button::after{content:"";position:absolute;inset:-9px -2px}
+.pgs .tp .on{background:var(--kon);color:#fff}
+.pgs .mini button{width:26%;height:19%}
+.pgs .cov{inset:0}
+.pgs [hidden],[data-now=p-cover] .mt,[data-now=p-cover] .tp{display:none}
+.hint{animation:hint 1.5s ease-in-out 5}
+@keyframes hint{50%{background:var(--ake);color:var(--sumi)}}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:9px}
+.chips button{min-height:42px;padding:0;border:1.5px solid var(--fuji-d);border-radius:5px;background:#fff;font-size:14px;font-weight:700}
+.chips .on{background:var(--ake);border-color:var(--ake)}
+
+.who{margin-bottom:18px}
+.who li{position:relative;padding:12px 0 12px 32px;border-bottom:1px solid var(--fuji-d);font-weight:500;line-height:1.7}
+.who li::before{content:"";position:absolute;left:3px;top:18px;width:15px;height:8px;border:solid var(--ake);border-width:0 0 4px 4px;transform:rotate(-45deg)}
+.jump{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jump a{display:grid;place-items:center;min-height:50px;padding:6px;border:1.5px solid var(--kon);border-radius:5px;font-size:14.5px;font-weight:700;line-height:1.4;text-align:center;text-decoration:none}
+
+/* 僕の場合 */
+.me{background:var(--kon);color:#fff}
+.prof{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.prof img{width:64px;height:64px;border-radius:50%;flex:none}
+.prof b{display:block;color:#FFB79E;font-size:15px;line-height:1.5}
+.prof span{display:block;font-size:14px;line-height:1.6}
+.loop{position:relative;display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:22px;margin:18px 0 46px}
+.loop>span{position:relative;z-index:1;display:grid;place-content:center;min-height:66px;padding:6px 4px;border-radius:5px;background:#fff;color:var(--sumi);font-size:14px;font-weight:700;line-height:1.5;text-align:center}
+.loop .nw{display:block}
+.loop .ai{background:var(--ake)}
+.loop>span+span::before{content:"";position:absolute;right:100%;top:50%;margin:-7px 5px 0 0;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:#fff}
+.loop svg{position:absolute;left:0;right:0;top:100%;width:100%;height:26px;overflow:visible}
+.loop path{fill:none;stroke:#A9A6D6;stroke-width:2;vector-effect:non-scaling-stroke}
+.loop>i{position:absolute;left:16.67%;top:100%;margin:-1px 0 0 -6px;border:solid transparent;border-width:0 6px 9px;border-bottom-color:#A9A6D6}
+.loop em{position:absolute;left:50%;top:100%;margin-top:11px;transform:translateX(-50%);padding:0 9px;background:var(--kon);font-size:13px;line-height:18px;white-space:nowrap}
+.go{display:inline-block;color:#fff;font-weight:700;padding:4px 0;text-underline-offset:5px;text-decoration-color:var(--ake);text-decoration-thickness:2px}
+
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:14px 0 0}
+.flow li{position:relative;display:grid;place-content:center;min-height:62px;border-radius:5px;background:var(--fuji);font-size:14px;font-weight:700;line-height:1.5;text-align:center}
+.flow .nw{display:block}
+.flow li+li::before{content:"";position:absolute;right:100%;top:50%;margin:-6px 3px 0 0;border:solid transparent;border-width:6px 0 6px 9px;border-left-color:var(--ake)}
+.vs{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:15px;line-height:1.5;text-align:center;table-layout:fixed}
+.vs td,.vs th{padding:10px 4px;border-bottom:1px solid var(--fuji-d)}
+.vs tr>:first-child{width:24%;padding-left:0;font-size:14px;color:var(--sub);text-align:left;white-space:nowrap}
+.vs thead tr>*{border:0;font-size:14px}
+.vs tr>:last-child{background:var(--ake-p);font-weight:700}
+.vs thead th:last-child{background:var(--ake);border-radius:5px 5px 0 0}
+.vs .nw{display:block}
+
+.three li{display:grid;grid-template-columns:60px 1fr;gap:16px;align-items:center;font-weight:700;line-height:1.55}
+.three li+li{margin-top:22px;position:relative}
+.three li+li::before{content:"";position:absolute;left:22px;top:-15px;border:solid transparent;border-width:9px 8px 0;border-top-color:var(--ake)}
+.three img{width:60px;border-radius:4px;box-shadow:0 0 0 1px var(--fuji-d)}
+.three div b{display:block;font:400 17px/1.4 var(--lab);color:var(--ake-d);letter-spacing:.04em}
+.sell{display:block;border-radius:4px;box-shadow:0 0 0 1px var(--fuji-d);overflow:hidden}
+.sell img{height:54px;object-fit:cover;object-position:50% 45%;border-radius:0;box-shadow:none}
+.sell i{display:block;margin:4px;background:var(--kon);color:#fff;border-radius:3px;font-size:12px;line-height:20px;text-align:center}
+.kit li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--fuji-d)}
+.kit li:last-child{padding-bottom:0}
+.kit li>span{width:44px;height:44px;display:grid;place-items:center;border-radius:5px;background:var(--fuji)}
+.kit .gpt{width:28px;height:28px}
+.kit svg,.band svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kit svg{width:28px;height:28px}
+.kit b{display:block;font-size:16px;line-height:1.5}
+.kit p{margin:0;font-size:14px;line-height:1.7;color:var(--sub)}
+
+/* 手順：千代紙の帯と、手帳の表紙と同じ形の札 */
+.st{padding-top:0;margin-top:26px}
+.band{position:relative;margin:0 -18px 24px}
+.band>img:first-child{width:100%;height:68px;object-fit:cover;border-radius:6px 6px 0 0}
+.band b{position:absolute;left:18px;bottom:-14px;background:#FFFDF9;color:var(--kon);font:400 23px/1 var(--lab);letter-spacing:.06em;padding:12px 17px 11px 18px;outline:1px solid var(--kon);outline-offset:-4px;box-shadow:0 1px 3px rgba(35,33,54,.22)}
+.band span{position:absolute;right:12px;bottom:-14px;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--fuji-d);border-radius:99px;padding:3px 12px 3px 8px;font-size:13px;font-weight:700;line-height:22px}
+.band .gpt,.band svg{width:20px;height:20px}
+
+.th{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;margin:14px -4px 20px}
+.th button{display:flex;flex-direction:column;align-items:center;padding:4px;border:0;border-radius:6px;background:none;text-align:center}
+.th img{width:100%;border-radius:3px;box-shadow:0 1px 4px rgba(35,33,54,.3)}
+.th b{display:block;font-size:13.5px;line-height:1.3;margin-top:7px;letter-spacing:-.02em}
+.th small{display:block;font-size:11px;line-height:1.4;color:var(--sub)}
+.th [aria-pressed=true]{background:var(--ake)}
+.th [aria-pressed=true] small{color:var(--sumi)}
+
+/* プロンプトの箱 */
+.pc{border:1.5px solid var(--kon);border-radius:6px;margin:16px 0;overflow:hidden;scroll-margin-top:16px}
+.pc h4{display:flex;gap:9px;align-items:center;font-size:17px;line-height:1.45;padding:12px 14px 0}
+.pc .gpt{flex:none}
+.pn{font-size:14px;line-height:1.7;margin:4px 14px 0}
+.px{position:relative;margin:10px 14px 0;background:var(--fuji);border-radius:4px}
+pre{margin:0;padding:12px 13px;font:15px/1.8 var(--body);white-space:pre-wrap;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+mark{background:#FFCDBB;color:inherit;border-radius:3px;padding:2px 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.new{animation:new .7s ease-out}
+@keyframes new{0%{background:var(--ake)}}
+.l{display:block}
+.h{padding-left:1em;text-indent:-1em}
+.n{padding-left:1.25em;text-indent:-1.25em}
+.clip{max-height:120px;overflow:hidden}
+.clip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;border-radius:0 0 4px 4px;background:linear-gradient(rgba(236,234,245,0),var(--fuji) 92%)}
+.pb{display:grid;grid-template-columns:1fr 1.35fr;gap:8px;padding:10px 14px 15px}
+.more{padding:11px 4px;border:1.5px solid var(--fuji-d);border-radius:5px;background:#fff;font-size:14.5px;font-weight:700;line-height:1.5}
+.cp,.big{padding:12px 4px;border:0;border-radius:5px;background:var(--ake);color:var(--sumi);font-weight:700;line-height:1.5;box-shadow:0 3px 0 var(--ake-d);text-align:center;text-decoration:none}
+.cp:active,.big:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ake-d)}
+.cp.done{background:var(--kon);color:#fff;box-shadow:0 3px 0 #16153a}
+.big{display:block;font-size:17px;padding:14px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #1467C8;outline-offset:2px}
+
+/* 短いプロンプト：1つずつコピーする */
+.sp{display:grid;gap:8px;padding:11px 14px 15px}
+.sp li{display:grid;grid-template-columns:1fr 74px;gap:9px;align-items:center;background:var(--fuji);border-radius:4px;padding:11px 9px 13px 12px}
+.sp p{margin:0;font-size:15px;line-height:1.75}
+.sp .cp{padding:10px 2px;font-size:14px;line-height:20px}
+.sp .done{font-size:13px}
+.sp .say{display:block;background:none;padding:8px 0 0;font-size:14px;font-weight:700;line-height:1.7}
+
+.ok{display:grid;grid-template-columns:36px 1fr;gap:13px;align-items:start;background:var(--ake-p);border-radius:5px;padding:14px;margin:16px 0}
+.ok i{width:36px;height:36px;border-radius:5px;background:var(--shu);color:#fff;font-size:13px;font-weight:700;line-height:36px;text-align:center;letter-spacing:.02em}
+.ok p{margin:0;font-size:15px;line-height:1.75}
+
+.send{display:grid;grid-template-columns:78px 22px 1fr;align-items:center;gap:8px;background:var(--fuji);border-radius:14px 14px 4px 14px;padding:13px;margin-bottom:14px}
+.send img{width:78px;border-radius:4px}
+.send i{position:relative;width:18px;height:18px;margin:auto;background:linear-gradient(var(--kon),var(--kon)) center/18px 3.5px no-repeat,linear-gradient(var(--kon),var(--kon)) center/3.5px 18px no-repeat}
+.send p{margin:0;background:#fff;border-radius:6px;padding:12px;font-size:14.5px;line-height:1.7}
+.kinds{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.kinds li{text-align:center;font-size:13px;line-height:1.5}
+.kinds img{width:100%;border-radius:3px;box-shadow:0 0 0 1px var(--fuji-d);margin-bottom:5px}
+.kinds b,.kinds span{display:block}
+.chk,.list,.open{counter-reset:n}
+.chk>li,.list>li,.open>li{position:relative;counter-increment:n;padding:8px 0 8px 38px;line-height:1.7}
+.chk>li::before,.list>li::before,.open>li::before{content:counter(n);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;background:var(--kon);color:#fff;font:700 15px/26px var(--body);text-align:center}
+.chk p{margin:0}
+.list small{display:block;font-size:13px;line-height:1.7;color:var(--sub);margin-top:2px}
+.chk{margin-bottom:16px}
+.cal{position:relative;margin-top:8px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px var(--fuji-d)}
+.cal i{position:absolute;left:70.6%;top:4%;width:15.8%;height:81%;border:3px solid var(--shu);border-radius:7px}
+
+/* 押して開くもの */
+summary{cursor:pointer;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+.q{border:1.5px solid var(--fuji-d);border-radius:6px;margin:10px 0}
+.q summary{padding:13px 42px 13px 14px;font-weight:700;line-height:1.6}
+.q summary::after{content:"";position:absolute;right:17px;top:50%;width:9px;height:9px;margin-top:-8px;border:solid var(--ake-d);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}
+.q[open] summary::after{transform:translateY(5px) rotate(225deg)}
+.in{padding:0 14px 15px}
+.in>:last-child{margin-bottom:0}
+.in p,.in li{font-size:15px;line-height:1.75}
+.in .small{font-size:13px}
+.in .open{margin-bottom:10px}
+.fix dt{font-weight:700;font-size:15px;line-height:1.6}
+.fix dd{font-size:15px;line-height:1.75}
+.fix dd+dt{margin-top:12px}
+.fee{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:14.5px;line-height:1.5}
+.fee th{font-weight:500;text-align:left;padding:8px 6px 8px 0;border-bottom:1px solid var(--fuji-d)}
+.fee td{text-align:right;white-space:nowrap;padding:8px 0;border-bottom:1px solid var(--fuji-d);font-weight:700}
+.fee .sum>*{border:0;font-weight:700;font-size:17px}
+
+.slot{background:var(--fuji);border-radius:6px;padding:15px 14px 13px;margin:16px 0}
+.sl{font-weight:700;margin-bottom:10px}
+.slot li{display:grid;grid-template-columns:92px 16px 1fr;gap:10px;align-items:center;background:#fff;border-radius:5px;padding:10px;font-size:14px;line-height:1.55}
+.slot li+li{margin-top:7px}
+.slot li>i{border:solid transparent;border-width:8px 0 8px 12px;border-left-color:var(--ake)}
+.slot div b{display:block;font-size:16px}
+.slot .small{margin:10px 0 0}
+.pics{display:flex}
+.pics img{width:44px;border-radius:3px;box-shadow:0 0 0 1.5px #fff,0 1px 4px rgba(35,33,54,.35)}
+.pics img+img{margin-left:-20px}
+.lines{display:grid;gap:6px}
+.lines u{height:7px;border-radius:3px;background:#B9B5D3}
+.lines u:first-child{background:var(--ake)}
+.lines u:last-child{width:60%}
+.pdf{justify-self:center;width:76px;border:2px solid var(--kon);border-radius:4px;overflow:hidden;text-align:center;line-height:1.4}
+.pdf b{display:block;background:var(--kon);color:#fff;font-size:15px;line-height:27px}
+.pdf small{display:block;font-size:10.5px;line-height:21px;letter-spacing:-.01em}
+
+.rule{border:2px solid var(--ake);border-radius:6px;padding:17px 15px 15px;margin-top:18px}
+.rule h3{margin-top:0}
+.dot li{position:relative;padding:3px 0 3px 18px;line-height:1.7}
+.dot li::before{content:"";position:absolute;left:3px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--ake-d)}
+.rule .small{margin:9px 0 0}
+
+.tips{counter-reset:n}
+.tips>li{counter-increment:n;padding-top:20px;border-top:1px solid var(--fuji-d)}
+.tips>li+li{margin-top:20px}
+.tips>li:first-child{padding-top:0;border:0}
+.tips h3{position:relative;margin-top:0;padding-left:27px}
+.tips h3::before{content:counter(n);position:absolute;left:0;top:0;font:400 26px/27px var(--lab);color:var(--ake-d)}
+.tips>li>:last-child{margin-bottom:0}
+.var{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 4px}
+.var li{text-align:center;font-size:14px;font-weight:700;line-height:1.5}
+.var span{position:relative;display:block;padding-bottom:27%;margin-bottom:6px}
+.var img{width:76%;border-radius:3px;box-shadow:0 1px 5px rgba(35,33,54,.3)}
+.var img+img{position:absolute;right:0;bottom:0;width:50%}
+
+.bar{border-left:5px solid var(--ake);padding-left:11px;margin-top:20px}
+.last{font-size:13px;line-height:1.9;color:#48455F;text-align:center;margin-top:24px}
+.last p{margin:0}
+
+@media(max-width:359px){
+  h1{font-size:26px}h2{font-size:21px}
+  .cue span{font-size:13px}
+  .pgs button{font-size:9.5px}.pgs .tp button{padding:0 6px;height:22px}
+  .loop{gap:17px}.loop>span{font-size:13px}.loop>span+span::before{margin-right:3px}
+  .flow{gap:12px}.flow li{font-size:12.5px}.flow li+li::before{margin-right:2px}
+  .th b{font-size:12px}.th small{font-size:10px}
+  .kinds{gap:6px}.kinds li{font-size:12px}
+  .slot li{grid-template-columns:78px 13px 1fr;gap:8px}.pics img{width:38px}.pdf{width:70px}
+  .vs{font-size:14px}.fee{font-size:13.5px}
+  .sp li{grid-template-columns:1fr}
+  .band b{font-size:20px;padding:11px 14px 10px 15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+<style id="lg-css">
+.lg{box-sizing:border-box;width:100%;max-width:560px;margin:28px auto!important;padding:0 14px;text-align:center;color:#1b2648;font-size:16px;line-height:1.8}
+.lg .lg-a{display:block;margin:0;padding:0;border:0;background:none;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.lg .lg-a img{display:block;width:100%;max-width:100%;height:auto;margin:0;padding:0;border:0;border-radius:14px;box-shadow:0 6px 20px rgba(90,70,20,.2)}
+.lg .lg-tap{margin:10px 0 0;font-size:14px;line-height:1.6;font-weight:700;color:#5d5540}
+.lg .lg-list{box-sizing:border-box;margin:18px 0;padding:6px 16px;background:#fff;border:2px solid #dcc387;border-radius:14px;text-align:left}
+.lg .lg-i{display:flex;gap:12px;align-items:center;margin:0;padding:11px 0;border-bottom:1px dashed #e4d6b2;font-size:15px;line-height:1.5;font-weight:700;color:#1b2648;word-break:keep-all;letter-spacing:0}
+.lg .lg-i:last-child{border-bottom:0}
+.lg .lg-n{flex:none;width:30px;height:30px;border-radius:50%;background:#9a6d17;color:#fff;font-size:14px;line-height:30px;text-align:center}
+.lg .lg-q{display:inline-block;margin:0 0 14px;padding:4px 18px;border-radius:12px;background:#fffdf6;font-size:18px;line-height:1.6;font-weight:800;color:#1b2648}
+.lg .lg-tap{display:inline-block;padding:2px 12px;border-radius:999px;background:#fffdf6}
+</style>
+</head>
+<body>
+<main>
+<header><img class="cover" src="img/digital-planner-guide/cover.webp" width="1080" height="1080" alt="しょう式 ChatGPTで作る 和風デジタル手帳 販売マニュアル。表紙からEtsyの出品まで3ステップ"></header>
+<!--lg--><aside class="lg lg-top"><a class="lg-a" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener"><img src="img/line-gift/top.webp" width="1200" height="480" alt="電気工事士がゼロから始めたAIマネタイズの教科書。5大特典を無料プレゼント。特典を受け取る" decoding="async"></a><p class="lg-tap">タップで受け取れます</p></aside><!--/lg-->
+
+<section class="first">
+<h1><span class="nw">和柄の<wbr>手帳を</span><span class="nw">PDFで<wbr>作って、</span><span class="nw">海外のお店に<wbr>出します。</span></h1>
+<p>デジタル手帳は、<wbr>タブレットで<wbr>使う、<wbr>PDFの<wbr>手帳です。<wbr>表紙も<wbr>中の<wbr>ページも、<wbr>ChatGPTに<span class="nw">頼んで作ります。</span></p>
+<p>出す<wbr>場所は、<wbr>Etsy<wbr><span class="nw">（エッツィー）という</span><wbr>海外の<wbr>ネットショップです。<wbr>日本からも<wbr>出品できます。<wbr>紙に刷らないので、<wbr>在庫も<wbr>発送も<span class="nw">いりません。</span></p>
+<div class="demo" id="demo"><p class="cue"><b>見本の手帳</b><span>右の<wbr>月を、<wbr>押してみてください</span></p><div class="dev"><div class="pgs" data-now="p01"><img class="pv" src="img/digital-planner-guide/p01.webp" width="660" height="880" alt="見本の手帳の、2027年1月のページ"><div class="mt"><button type="button" data-go="p01" style="top:3.320%" aria-label="1月のページを見る">JAN</button><button type="button" data-go="p02" style="top:10.938%" aria-label="2月のページを見る">FEB</button><button type="button" data-go="p03" style="top:18.555%" aria-label="3月のページを見る">MAR</button><button type="button" data-go="p04" style="top:26.172%" aria-label="4月のページを見る">APR</button><button type="button" data-go="p05" style="top:33.789%" aria-label="5月のページを見る">MAY</button><button type="button" data-go="p06" style="top:41.406%" aria-label="6月のページを見る">JUN</button><button type="button" data-go="p07" style="top:49.023%" aria-label="7月のページを見る">JUL</button><button type="button" data-go="p08" style="top:56.641%" aria-label="8月のページを見る">AUG</button><button type="button" data-go="p09" style="top:64.258%" aria-label="9月のページを見る">SEP</button><button type="button" data-go="p10" style="top:71.875%" aria-label="10月のページを見る">OCT</button><button type="button" data-go="p11" style="top:79.492%" aria-label="11月のページを見る">NOV</button><button type="button" data-go="p12" style="top:87.109%" aria-label="12月のページを見る">DEC</button></div><div class="tp"><button type="button" data-go="p-year">YEAR</button><button type="button" data-go="p-notes">NOTES</button></div><div class="mini" hidden><button type="button" data-go="p01" style="left:4.688%;top:14.062%" aria-label="1月のページを見る"></button><button type="button" data-go="p02" style="left:33.203%;top:14.062%" aria-label="2月のページを見る"></button><button type="button" data-go="p03" style="left:61.719%;top:14.062%" aria-label="3月のページを見る"></button><button type="button" data-go="p04" style="left:4.688%;top:34.180%" aria-label="4月のページを見る"></button><button type="button" data-go="p05" style="left:33.203%;top:34.180%" aria-label="5月のページを見る"></button><button type="button" data-go="p06" style="left:61.719%;top:34.180%" aria-label="6月のページを見る"></button><button type="button" data-go="p07" style="left:4.688%;top:54.297%" aria-label="7月のページを見る"></button><button type="button" data-go="p08" style="left:33.203%;top:54.297%" aria-label="8月のページを見る"></button><button type="button" data-go="p09" style="left:61.719%;top:54.297%" aria-label="9月のページを見る"></button><button type="button" data-go="p10" style="left:4.688%;top:74.414%" aria-label="10月のページを見る"></button><button type="button" data-go="p11" style="left:33.203%;top:74.414%" aria-label="11月のページを見る"></button><button type="button" data-go="p12" style="left:61.719%;top:74.414%" aria-label="12月のページを見る"></button></div><button type="button" class="cov" data-go="p-year" aria-label="表紙をめくる" hidden></button></div></div><div class="chips" role="group" aria-label="ページの種類"><button type="button" data-go="p-cover">表紙</button><button type="button" data-go="p-year">年間</button><button type="button" data-go="p01" class="on">月間</button><button type="button" data-go="p-week">週間</button><button type="button" data-go="p-notes">メモ</button></div></div>
+<p class="small">このページの<wbr>説明用に<wbr>作った<wbr>見本です。<wbr>ChatGPTで<wbr>作ると、<wbr>絵や<wbr>並びは<wbr>少し<span class="nw">変わります。</span></p>
+</section>
+
+<section>
+<h2><span class="nw">こんな<wbr>人向けです</span></h2>
+<ul class="who"><li>物を<wbr>売ってみたいけど、<wbr>在庫や<wbr>発送まで<span class="nw">手が回らない</span></li><li>絵も<wbr>デザインも、<wbr>自分では<wbr>作れない</li><li>海外に<wbr>出してみたいけど、<wbr>英語で<span class="nw">止まっている</span></li></ul>
+<nav class="jump" aria-label="このページの中身"><a href="#s1">表紙を作る</a><a href="#s2">手帳にする</a><a href="#s3">Etsyに出品する</a><a href="#qa">よくある質問</a></nav>
+</section>
+
+<section class="me">
+<div class="prof"><img src="img/digital-planner-guide/shou.webp" width="480" height="480" alt="しょう" loading="lazy"><div><b>僕の場合</b><span>電気工事士として<wbr>働きながら、<wbr>AIの<wbr>副業に<wbr>取り組んでいます</span></div></div>
+<h2><span class="nw">つまずいたのは、</span><span class="nw">Etsyの<wbr>登録と<wbr>使い方でした</span></h2>
+<p>そこは、<wbr>AIに<wbr>聞きながら<span class="nw">進めました。</span></p>
+<div class="loop"><span><span class="nw">Etsyの<wbr>画面で</span><span class="nw">止まる</span></span><span class="ai"><span class="nw">AIに</span><span class="nw">聞く</span></span><span><span class="nw">先へ</span><span class="nw">進む</span></span><svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path d="M262 0V13Q262 20 255 20H57Q50 20 50 13V3"/></svg><i aria-hidden="true"></i><em>止まったら、また聞く</em></div>
+<p>なので、<wbr>このページには、<wbr>お店を開く<wbr>手順と、<wbr>困ったときの<wbr>聞き方も<span class="nw">入れました。</span></p>
+<a class="go" href="#c6">Etsyで困ったときの聞き方へ</a>
+</section>
+
+<section>
+<h2><span class="nw">買った<wbr>人は、</span><span class="nw">タブレットで<wbr>書き込みます</span></h2>
+<img class="pic" src="img/digital-planner-guide/write.webp" width="1000" height="860" alt="タブレットで開いた手帳の1月のページに、ペンで予定を書き込んだところ" loading="lazy">
+<ol class="flow"><li><span class="nw">Etsyで</span><span class="nw">買う</span></li><li><span class="nw">PDFを</span><span class="nw">受け取る</span></li><li><span class="nw">アプリで</span><span class="nw">開く</span></li><li><span class="nw">ペンで</span><span class="nw">書き込む</span></li></ol>
+<h3><span class="nw">紙の<wbr>手帳と</span><span class="nw">くらべると</span></h3>
+<table class="vs"><thead><tr><td></td><th scope="col">紙の手帳</th><th scope="col">デジタル手帳</th></tr></thead><tbody>
+<tr><th scope="row">作る</th><td>印刷と製本</td><td>PDFを1つ</td></tr>
+<tr><th scope="row">置く</th><td>在庫の場所</td><td>なし</td></tr>
+<tr><th scope="row">売れたら</th><td>包んで発送</td><td><span class="nw">Etsyが</span><span class="nw">PDFを<wbr>渡す</span></td></tr></tbody></table>
+<p class="small">お客さんから<wbr>質問が<wbr>来たときは、<wbr>自分で<span class="nw">返事をします。</span></p>
+</section>
+
+<section>
+<h2><span class="nw">お店に<wbr>並べるまで、</span><span class="nw">3ステップ</span></h2>
+<ol class="three"><li><img src="img/digital-planner-guide/p-cover.webp" width="660" height="880" alt="" loading="lazy"><div><b>STEP 1</b>表紙の<wbr>画像を<wbr>作る</div></li><li><img src="img/digital-planner-guide/p01.webp" width="660" height="880" alt="" loading="lazy"><div><b>STEP 2</b>表紙を<wbr>添えて、<wbr>PDFの<wbr>手帳にする</div></li><li><span class="sell"><img src="img/digital-planner-guide/p-cover.webp" width="660" height="880" alt="" loading="lazy"><i>公開</i></span><div><b>STEP 3</b>Etsyに<wbr>出品する</div></li></ol>
+<h3>用意するもの</h3>
+<ul class="kit"><li><span><img class="gpt" src="img/digital-planner-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy"></span><div><b>ChatGPT</b><p>表紙と<wbr>PDFを<wbr>作ります。<wbr>無料でも<wbr>試せますが、<wbr>作れる<wbr>画像の<wbr>数などに<span class="nw">上限があります。</span></p></div></li>
+<li><span><svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="15" rx="2"/><path d="M2.5 25.5h27"/></svg></span><div><b>パソコン</b><p>Etsyの<span class="nw">お店を開くときに使います。</span></p></div></li>
+<li><span><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="2.5"/><circle cx="11" cy="14.5" r="2.8"/><path d="M6.8 21c.6-2.4 2.2-3.4 4.2-3.4s3.6 1 4.2 3.4M19 13h6M19 17.5h6"/></svg></span><div><b>身分証とカード</b><p>Etsyの<wbr>登録で<wbr>使います。</p></div></li></ul>
+</section>
+
+<section class="st" id="s1"><div class="band"><img src="img/digital-planner-guide/band1.webp" width="1080" height="190" alt="" loading="lazy"><b>STEP 1</b><span><img class="gpt" src="img/digital-planner-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy">ChatGPT</span></div><h2><span class="nw">柄を<wbr>選んで、</span><span class="nw">表紙の<wbr>画像を<wbr>作る</span></h2><p>柄を<wbr>押すと、<wbr>下の<wbr>プロンプト<wbr><span class="nw">（AIへの<wbr>お願いの文）の</span><wbr>【テーマ】が<span class="nw">入れかわります。</span></p><div class="th" role="group" aria-label="柄を選ぶ"><button type="button" data-t="朝焼けの富士山と、青い波" aria-pressed="true"><img src="img/digital-planner-guide/t-fuji.webp" width="240" height="320" alt="" loading="lazy"><b>富士山</b><small>&nbsp;</small></button><button type="button" data-t="満開の桜" aria-pressed="false"><img src="img/digital-planner-guide/t-sakura.webp" width="240" height="320" alt="" loading="lazy"><b>桜</b><small>&nbsp;</small></button><button type="button" data-t="青海波（せいがいは。波が重なる、日本の昔からの柄）" aria-pressed="false"><img src="img/digital-planner-guide/t-seigaiha.webp" width="240" height="320" alt="" loading="lazy"><b>青海波</b><small>せいがいは</small></button><button type="button" data-t="麻の葉（あさのは。六角形がつながる、日本の昔からの柄）" aria-pressed="false"><img src="img/digital-planner-guide/t-asanoha.webp" width="240" height="320" alt="" loading="lazy"><b>麻の葉</b><small>あさのは</small></button><button type="button" data-t="七宝（しっぽう。丸が重なる、日本の昔からの柄）" aria-pressed="false"><img src="img/digital-planner-guide/t-shippo.webp" width="240" height="320" alt="" loading="lazy"><b>七宝</b><small>しっぽう</small></button><button type="button" data-t="矢絣（やがすり。矢の羽根が並ぶ、日本の昔からの柄）" aria-pressed="false"><img src="img/digital-planner-guide/t-yagasuri.webp" width="240" height="320" alt="" loading="lazy"><b>矢絣</b><small>やがすり</small></button><button type="button" data-t="赤や黄色の紅葉" aria-pressed="false"><img src="img/digital-planner-guide/t-momiji.webp" width="240" height="320" alt="" loading="lazy"><b>紅葉</b><small>もみじ</small></button><button type="button" data-t="赤と白の椿の花" aria-pressed="false"><img src="img/digital-planner-guide/t-tsubaki.webp" width="240" height="320" alt="" loading="lazy"><b>椿</b><small>つばき</small></button><button type="button" data-t="片手を上げた、招き猫" aria-pressed="false"><img src="img/digital-planner-guide/t-neko.webp" width="240" height="320" alt="" loading="lazy"><b>招き猫</b><small>まねきねこ</small></button><button type="button" data-t="水の中を泳ぐ、赤と黒の金魚" aria-pressed="false"><img src="img/digital-planner-guide/t-kingyo.webp" width="240" height="320" alt="" loading="lazy"><b>金魚</b><small>&nbsp;</small></button><button type="button" data-t="夜に光る、赤と白の提灯" aria-pressed="false"><img src="img/digital-planner-guide/t-chochin.webp" width="240" height="320" alt="" loading="lazy"><b>提灯</b><small>ちょうちん</small></button><button type="button" data-t="2027年の干支、未（ひつじ）。松と梅を添えた、お正月らしい絵" aria-pressed="false"><img src="img/digital-planner-guide/t-hitsuji.webp" width="240" height="320" alt="" loading="lazy"><b>ひつじ年</b><small>お正月</small></button></div><p class="small">抹茶や<wbr>竹など、<wbr>ほかの<wbr>テーマに<wbr>書きかえても<span class="nw">大丈夫です。</span></p><div class="pc" id="c1"><h4><img class="gpt" src="img/digital-planner-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy"><span><span class="nw">表紙の<wbr>プロンプト</span></span></h4><p class="pn">ChatGPTの<wbr>新しい<wbr>チャットに<span class="nw">貼って、送ります。</span></p><div class="px" id="x1"><pre id="p1"><span class="l">【テーマ】<mark>朝焼けの<wbr>富士山と、<wbr>青い<wbr>波</mark>
+</span><span class="l">
+</span><span class="l">このテーマで、<wbr>タブレットの<wbr>手帳アプリで<wbr>使う、<wbr>デジタル手帳の<wbr>表紙の<wbr>画像を<wbr>1枚作ってください。
+</span><span class="l">
+</span><span class="l">【条件】
+</span><span class="l h">・海外の<wbr>人が<wbr>見て、<wbr>ひと目で<wbr>日本だと<wbr>分かる、<wbr>上品な<wbr>和風の<wbr>デザイン
+</span><span class="l h">・上の<wbr>ほうに<wbr>英字で<wbr>大きく<wbr>「2027」、<wbr>その下に<wbr>小さく<wbr>「PLANNER」とだけ<wbr>入れる
+</span><span class="l h">・ほかの<wbr>文字、<wbr>ロゴ、<wbr>サインは<wbr>入れない。<wbr>実在の<wbr>作品や<wbr>キャラクターに<wbr>似せない
+</span><span class="l h">・色は<wbr>3〜4色に<wbr>まとめて、<wbr>文字の<wbr>まわりは<wbr>すっきりさせる
+</span><span class="l h">・縦長<wbr>（横3：縦4）。<wbr>平らな絵だけにして、<wbr>タブレットや<wbr>机は<wbr>描かない</span></pre></div><div class="pb"><button type="button" class="more" aria-expanded="false" aria-controls="x1">全文を見る</button><button type="button" class="cp" data-copy="p1">コピーする</button></div></div><p class="small">このページの<wbr>先頭の<wbr>画像のように、<wbr>横長の<wbr>手帳にしたいときは、<wbr><span class="nw">「縦長<wbr>（横3：縦4）」を</span><wbr><span class="nw">「横長<wbr>（横4：縦3）」に</span><span class="nw">書きかえます。</span></p><div class="ok"><i aria-hidden="true">確認</i><p><b>「2027」<wbr><span class="nw">「PLANNER」の</span><wbr>つづり</b>が<wbr>合っていて、<wbr>有名な<wbr>絵や<wbr>キャラクターに<wbr>似ていなければ<span class="nw">大丈夫です。</span></p></div><p>直したい<wbr>所は、<wbr>同じ<wbr>チャットで<wbr>続けて<wbr>頼みます。<wbr>できた<wbr>画像は<wbr>保存して、<span class="nw">STEP 2で使います。</span></p></section>
+
+<section class="st" id="s2"><div class="band"><img src="img/digital-planner-guide/band2.webp" width="1080" height="190" alt="" loading="lazy"><b>STEP 2</b><span><img class="gpt" src="img/digital-planner-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy">ChatGPT</span></div><h2><span class="nw">表紙を<wbr>添えて、</span><span class="nw">PDFの<wbr>手帳にする</span></h2><div class="send"><img src="img/digital-planner-guide/p-cover.webp" width="660" height="880" alt="STEP 1で作った表紙" loading="lazy"><i aria-hidden="true"></i><p>この画像を<wbr>表紙にして…</p></div><p>STEP 1と<wbr>同じ<wbr>チャットで、<wbr>「＋」から<wbr>表紙の<wbr>画像を<wbr>選び、<wbr>下の<wbr>プロンプトと<span class="nw">一緒に送ります。</span></p><div class="pc" id="c2"><h4><img class="gpt" src="img/digital-planner-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy"><span><span class="nw">手帳にする<wbr>プロンプト</span></span></h4><div class="px" id="x2"><pre id="p2"><span class="l">この画像を<wbr>表紙にして、<wbr>タブレットの<wbr>手帳アプリ<wbr>（Goodnotesなど）で<wbr>書き込める<wbr>デジタル手帳を、<wbr>PDFファイルで<wbr>作ってください。
+</span><span class="l">
+</span><span class="l">【入れる<wbr>ページ】
+</span><span class="l h">・表紙：1枚<wbr>（この画像。<wbr>絵の<wbr>形は<wbr>変えない）
+</span><span class="l h">・年間カレンダー：1枚<wbr>（2027年）
+</span><span class="l h">・月間カレンダー：12枚<wbr>（1月〜12月）
+</span><span class="l h">・週間ページ：53枚<wbr>（日付入りで<wbr>1年分）
+</span><span class="l h">・メモページ：5枚
+</span><span class="l">
+</span><span class="l">【条件】
+</span><span class="l h">・全ページを、<wbr>表紙と<wbr>同じ<wbr>向き、<wbr>同じ大きさにする
+</span><span class="l h">・中の<wbr>言葉は<wbr>英語、<wbr>カレンダーは<wbr>日曜始まり
+</span><span class="l h">・色は、<wbr>表紙の<wbr>色から<wbr><span class="nw">2〜3色</span>だけ<wbr>使う。<wbr>表紙の<wbr>柄は、<wbr>ページの<wbr>下のはしに<wbr>細く<wbr>入れる
+</span><span class="l h">・表紙以外の<wbr>全ページの<wbr>右はしに、<wbr>JAN〜DECの<wbr>タブを<wbr>つける
+</span><span class="l h">・上の<wbr>ほうに、<wbr>YEAR（年間）と<wbr><span class="nw">NOTES（メモ）</span>の<wbr>タブを<wbr>つける
+</span><span class="l h">・タブを<wbr>押すと、<wbr>そのページに<wbr>移動する<wbr>リンクにする
+</span><span class="l h">・月間カレンダーの<wbr>日付を<wbr>押すと、<wbr>その週の<wbr>ページに<wbr>移動する<wbr>リンクにする
+</span><span class="l h">・書き込みやすいように、<wbr>余白を<wbr>広めに<wbr>とる
+</span><span class="l">
+</span><span class="l">【渡す前に<wbr>確かめること】
+</span><span class="l h">・2027年1月1日が、<wbr>金曜日に<wbr>なっている
+</span><span class="l h">・すべての<wbr>タブと<wbr>日付が、<wbr>正しい<wbr>ページに<wbr>移動する
+</span><span class="l h">・文字が<wbr>欠けたり、<wbr><span class="nw">□になったり</span>していない
+</span><span class="l">
+</span><span class="l">まちがいが<wbr>あれば<wbr>直してから、<wbr>PDFを<wbr>ダウンロードできるように<wbr>してください。
+</span><span class="l">ファイル名は<wbr> <span class="nw">planner-2027.pdf</span>、<wbr>大きさは<wbr>20MBまでに<wbr>してください。</span></pre></div><div class="pb"><button type="button" class="more" aria-expanded="false" aria-controls="x2">全文を見る</button><button type="button" class="cp" data-copy="p2">コピーする</button></div></div><h3><span class="nw">表紙も<wbr>ふくめて、</span><span class="nw">全部で<wbr>72枚</span></h3><ul class="kinds"><li><img src="img/digital-planner-guide/p-cover.webp" width="660" height="880" alt="" loading="lazy"><b>表紙</b><span>1枚</span></li><li><img src="img/digital-planner-guide/p-year.webp" width="660" height="880" alt="" loading="lazy"><b>年間</b><span>1枚</span></li><li><img src="img/digital-planner-guide/p01.webp" width="660" height="880" alt="" loading="lazy"><b>月間</b><span>12枚</span></li><li><img src="img/digital-planner-guide/p-week.webp" width="660" height="880" alt="" loading="lazy"><b>週間</b><span>53枚</span></li><li><img src="img/digital-planner-guide/p-notes.webp" width="660" height="880" alt="" loading="lazy"><b>メモ</b><span>5枚</span></li></ul><h3><span class="nw">PDFを<wbr>開いて、</span><span class="nw">3つ<wbr>確かめる</span></h3><ol class="chk"><li><p><b>2027年1月1日が、<wbr>金曜日</b>になっている</p><div class="cal"><img src="img/digital-planner-guide/c-jan.webp" width="1000" height="300" alt="1月のカレンダー。1日が、FRI（金曜日）の列にある" loading="lazy"><i aria-hidden="true"></i></div></li><li><p><b>タブを<wbr>押すと、<wbr>その月に<wbr>移る</b></p></li><li><p><b>文字</b>が<wbr>欠けたり、<span class="nw">□になったりしていない</span></p></li></ol><details class="q"><summary>うまく<wbr>いかないとき</summary><div class="in"><dl class="fix"><dt>途中で<wbr>止まった</dt><dd>「続きを<span class="nw">作ってください」と送ります。</span></dd><dt>タブの<wbr>行き先が<wbr>ちがう</dt><dd>「MARを<wbr>押すと<wbr>4月に<wbr>移ります。<wbr>直してください」のように、<wbr>押した<wbr>所と<wbr>移った<wbr>先を<span class="nw">書いて送ります。</span></dd><dt>曜日が<wbr>ずれている</dt><dd>「2027年1月1日は<wbr>金曜日です。<wbr>すべての<wbr>カレンダーを<span class="nw">直してください」と送ります。</span></dd></dl></div></details><div class="pc" id="c3"><h4><img class="gpt" src="img/digital-planner-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy"><span><span class="nw">ページを<wbr>足す、</span><span class="nw">変える<wbr>プロンプト</span></span></h4><p class="pn">同じ<wbr>チャットに<wbr>送ります。<wbr>使いたいものだけ、<wbr>1つずつ<span class="nw">コピーできます。</span></p><ul class="sp"><li><p id="p3a">毎日の<wbr>習慣を<wbr>チェックする<wbr>表を、<wbr>各月の<wbr>ページの<wbr>あとに<wbr>1枚ずつ足してください。<wbr>タブの<wbr>行き先も<span class="nw">直してください。</span></p><button type="button" class="cp" data-copy="p3a" data-done="コピー済み">コピー</button></li><li><p id="p3b">カレンダーを<wbr>月曜始まりに<wbr>変えて、<span class="nw">作り直してください。</span></p><button type="button" class="cp" data-copy="p3b" data-done="コピー済み">コピー</button></li><li><p id="p3c">1年の<wbr>目標を<wbr>書く<wbr>ページを、<wbr>年間カレンダーの<wbr>前に<wbr>1枚足してください。<wbr>タブの<wbr>行き先も<span class="nw">直してください。</span></p><button type="button" class="cp" data-copy="p3c" data-done="コピー済み">コピー</button></li></ul></div></section>
+
+<section class="st" id="s3"><div class="band"><img src="img/digital-planner-guide/band3.webp" width="1080" height="190" alt="" loading="lazy"><b>STEP 3</b><span><svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="15" rx="2"/><path d="M2.5 25.5h27"/></svg>パソコン</span></div><h2><span class="nw">Etsyに、</span><span class="nw">デジタル商品として<wbr>出す</span></h2><h3><span class="nw">はじめての<wbr>人は、</span><span class="nw">お店を開く</span></h3><p>僕が<wbr>つまずいた<wbr>所です。<wbr>手順と、<wbr>困ったときの<wbr>聞き方を<span class="nw">置いておきます。</span></p><details class="q"><summary>お店を開く<wbr>手順</summary><div class="in"><ol class="open"><li>パソコンで<a href="https://www.etsy.com/sell" target="_blank" rel="noopener"><b><wbr>etsy.com/sell</b></a>を<wbr>開いて、<span class="nw">アカウントを作る</span></li><li>国<wbr><span class="nw">（日本）と</span><wbr>言葉、<wbr>値段を<wbr>つける<wbr>お金の種類、<wbr>お店の<span class="nw">名前を決める</span></li><li>売上の<wbr>受け取り方を<wbr>決める。<wbr>日本からは<b><wbr>Payoneer<wbr>（ペイオニア）</b>という<span class="nw">受け取りサービスを使う</span></li><li>手数料を<wbr>払う<wbr>カードを<wbr>登録する</li><li>身分証と<wbr>自分の<wbr>顔を<wbr>撮って、<span class="nw">本人確認をする</span></li><li>ログインのときに<wbr>番号も<wbr>入れる<span class="nw"><span class="nw">「2段階認証」を</span>オンにする</span></li><li>最後の<wbr>画面で<b><wbr>設立手数料</b>が<wbr>出たら、<wbr>金額を<wbr>見てから<wbr>払う。<wbr>出ない人もいる。<span class="nw">払うと戻らない</span></li></ol><p class="small">順番や<wbr>言葉は、<wbr>変わることが<wbr>あります。<wbr>お店を<wbr>開いた<wbr>あとは、<wbr>スマホの<wbr>アプリ<wbr><span class="nw">「Etsy Seller」で</span>も見られます。</p></div></details><div class="pc" id="c6"><h4><img class="gpt" src="img/digital-planner-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy"><span><span class="nw">Etsyで<wbr>困ったときの<wbr>聞き方</span></span></h4><p class="pn">色のついた所を、<wbr>自分の<wbr>画面に<wbr>合わせて<wbr>書きかえて<wbr>送ります。<wbr>カード番号、<wbr>暗証番号、<wbr>本人確認の<wbr>書類は<span class="nw">送らないでください。</span></p><div class="px" id="x6"><pre id="p6"><span class="l">【今やっていること】<mark>例：お店を開く<wbr>手続き</mark>
+</span><span class="l">【画面に<wbr>出ている<wbr>言葉】<mark>例：Choose your payment method</mark>
+</span><span class="l">【分からないこと】<mark>例：どれを<wbr>選べばいいか</mark>
+</span><span class="l">
+</span><span class="l">海外の<wbr>ネットショップ<wbr>「Etsy」の<wbr>登録や<wbr>出品で、<wbr>分からない<wbr>所が<wbr>あります。
+</span><span class="l">日本に<wbr>住んでいて、<wbr>英語は<wbr>得意ではありません。
+</span><span class="l">
+</span><span class="l h">・はじめに、<wbr>画面の<wbr>言葉の<wbr>意味を<wbr>日本語で<wbr>教えてください
+</span><span class="l h">・次に、<wbr>押す所と<wbr>入れるものを、<wbr>1つずつ<wbr>順番に<wbr>教えてください
+</span><span class="l h">・Etsyの<wbr>公式ヘルプで<wbr>今の<wbr>内容を<wbr>確かめて、<wbr>そのページの<wbr>リンクも<wbr>つけてください
+</span><span class="l h">・はっきりしないことは<wbr>「分からない」と<wbr>書いてください</span></pre></div><div class="pb"><button type="button" class="more" aria-expanded="false" aria-controls="x6">全文を見る</button><button type="button" class="cp" data-copy="p6">コピーする</button></div></div><h3><span class="nw">商品ページの</span><span class="nw">文章を<wbr>作る</span></h3><div class="pc" id="c4"><h4><img class="gpt" src="img/digital-planner-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy"><span><span class="nw">商品ページの<wbr>プロンプト</span></span></h4><p class="pn">STEP 2と<wbr>同じ<wbr>チャットに<wbr>送ります。<wbr>色のついた所は、<wbr>自分で<wbr>試した<wbr>アプリの<span class="nw">名前にします。</span></p><div class="px" id="x4"><pre id="p4"><span class="l">【使える<wbr>アプリ】<mark>Goodnotes</mark>
+</span><span class="l">
+</span><span class="l">このデジタル手帳を、<wbr>Etsyで<wbr>販売します。
+</span><span class="l">買う<wbr>前に<wbr>中身が<wbr>分かる、<wbr>英語の<wbr>商品ページを<wbr>作ってください。
+</span><span class="l">
+</span><span class="l">【作るもの】
+</span><span class="l n">1. 商品名<wbr>（140文字以内。<wbr>2027年の<wbr>デジタル手帳だと<wbr>分かる<wbr>言葉を、<wbr>前のほうに）
+</span><span class="l n">2. タグ13個<wbr>（1つ<wbr>20文字以内。<wbr>空白も<wbr>数える。<wbr>手帳を<wbr>探す人が、<wbr>英語で<wbr>入力しそうな<wbr>言葉に）
+</span><span class="l n">3. 紹介文<wbr>（柄の<wbr>特徴、<wbr>入っている<wbr>ページと<wbr>枚数、<wbr>使える<wbr>アプリ、<wbr>届くのは<wbr>PDFだけで、<wbr>紙の<wbr>手帳は<wbr>届かないこと）
+</span><span class="l n">4. 紹介文の<wbr>最後に、<wbr>絵と<wbr>PDFを<wbr>AI<wbr>（ChatGPT）で<wbr>作ったことを<wbr>一文で<wbr>入れる
+</span><span class="l n">5. 値段の<wbr>案を<wbr>3つ<wbr>（米ドル）と、<wbr>その理由
+</span><span class="l">
+</span><span class="l">【守ること】
+</span><span class="l h">・手帳に<wbr>入っていないことは<wbr>書かない
+</span><span class="l h">・「best」<wbr>「No.1」のような、<wbr>言いすぎの<wbr>言葉は<wbr>使わない
+</span><span class="l h">・ほかの<wbr>ブランドや<wbr>作家の<wbr>名前は<wbr>使わない<wbr>（使える<wbr>アプリの<wbr>名前は、<wbr>紹介文にだけ<wbr>書く）
+</span><span class="l">
+</span><span class="l">それぞれの<wbr>下に、<wbr>日本語訳も<wbr>つけてください。</span></pre></div><div class="pb"><button type="button" class="more" aria-expanded="false" aria-controls="x4">全文を見る</button><button type="button" class="cp" data-copy="p4">コピーする</button></div></div><h3>出品する</h3><ol class="list"><li>Etsyで<b><wbr>「出品を<wbr>追加」</b>を<wbr>押して、<b><wbr>「デジタル」</b>を選ぶ</li><li>画像と<wbr>文章を<wbr>入れて、<wbr>値段を<wbr>決める<small>中の<wbr>ページの<wbr>画像は、<wbr>PDFを<wbr>開いた<wbr>画面の<wbr>スクリーンショットで<span class="nw">大丈夫です。</span></small></li><li>手帳の<wbr>PDFを<wbr>添付して、<b><wbr>「公開」</b>を押す<small>添付できるのは<wbr>5つまで。<span class="nw">1つ20MBまでです。</span></small></li></ol><div class="slot"><p class="sl">どれを、<wbr>どこに<wbr>入れる？</p><ul><li><span class="pics"><img src="img/digital-planner-guide/p-cover.webp" width="660" height="880" alt="" loading="lazy"><img src="img/digital-planner-guide/p01.webp" width="660" height="880" alt="" loading="lazy"><img src="img/digital-planner-guide/p-week.webp" width="660" height="880" alt="" loading="lazy"></span><i aria-hidden="true"></i><div><b>画像</b>表紙と、<wbr>中の<wbr>ページ</div></li><li><span class="lines"><u></u><u></u><u></u><u></u></span><i aria-hidden="true"></i><div><b>文章</b>商品名、<wbr>紹介文、<wbr>タグ</div></li><li><span class="pdf"><b>PDF</b><small>planner-2027</small></span><i aria-hidden="true"></i><div><b>ファイル</b>買った<wbr>人が<wbr>受け取る手帳</div></li></ul><p class="small">説明図です。<wbr>Etsyの<wbr>画面とは、<wbr>見た目が<span class="nw">ちがいます。</span></p></div><div class="rule"><h3><span class="nw">Etsyの<wbr>決まりで、</span><span class="nw">守ること</span></h3><ul class="dot"><li><b>AI<wbr><span class="nw">（ChatGPT）を</span><wbr>使った</b>ことを、<span class="nw">紹介文に書く</span></li><li><span class="nw">「手作り」と</span>は<wbr>書かない</li><li>表紙だけでなく、<wbr>中の<wbr>ページの<span class="nw">画像ものせる</span></li></ul><p class="small">AIを<wbr>使ったか<wbr>聞く<wbr>欄が<wbr>出たら、<wbr><span class="nw">「使った」を</span><wbr>選びます。<wbr>決まりは<wbr>変わるので、<wbr>出す前に<a href="https://www.etsy.com/legal/creativity/" target="_blank" rel="noopener"><wbr>Etsyの<wbr>決まりの<wbr>ページ</a>も<span class="nw">見てください。</span></p></div></section>
+
+<section>
+<h2><span class="nw">見つけてもらうための、</span><span class="nw">3つの<wbr>コツ</span></h2>
+<ol class="tips"><li><h3><span class="nw">年末年始は、</span><span class="nw">2027年版を<wbr>出す</span></h3><p>新しい<wbr>年の<wbr>手帳を、<wbr>探す人が<span class="nw">増える時期です。</span></p></li>
+<li><h3><span class="nw">小さな<wbr>画像でも、</span><span class="nw">日本と<wbr>分かる<wbr>柄にする</span></h3><p>商品を<wbr>探す<wbr>画面では、<wbr>画像が<wbr>小さく<wbr>並びます。<wbr>桜や<wbr>富士山なら、<wbr>日本の<wbr>手帳だと<span class="nw">伝わります。</span></p></li>
+<li><h3><span class="nw">中身は<wbr>そのまま、</span><span class="nw">柄ちがいを<wbr>増やす</span></h3><p>変えるのは、<wbr>表紙と<wbr>色だけです。<wbr>品数が<wbr>増えると、<wbr>見つけてもらう<span class="nw">きっかけも増えます。</span></p><ul class="var"><li><span><img src="img/digital-planner-guide/t-sakura.webp" width="240" height="320" alt="桜の表紙" loading="lazy"><img src="img/digital-planner-guide/v-sakura.webp" width="330" height="440" alt="桜の1月のページ" loading="lazy"></span>桜</li><li><span><img src="img/digital-planner-guide/t-asanoha.webp" width="240" height="320" alt="麻の葉の表紙" loading="lazy"><img src="img/digital-planner-guide/v-asanoha.webp" width="330" height="440" alt="麻の葉の1月のページ" loading="lazy"></span>麻の葉</li><li><span><img src="img/digital-planner-guide/t-hitsuji.webp" width="240" height="320" alt="ひつじ年の表紙" loading="lazy"><img src="img/digital-planner-guide/v-hitsuji.webp" width="330" height="440" alt="ひつじ年の1月のページ" loading="lazy"></span>ひつじ年</li></ul>
+<div class="pc" id="c5"><h4><img class="gpt" src="img/digital-planner-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy"><span><span class="nw">柄ちがいの<wbr>プロンプト</span></span></h4><p class="pn">STEP 2の<wbr>チャットに<wbr>送ります。<wbr>色のついた所は、<wbr>好きな<wbr>柄に<span class="nw">書きかえられます。</span></p><ul class="sp"><li><p id="p5a">同じ中身のまま、<wbr>表紙と<wbr>色を<wbr>「<mark>満開の<wbr>桜</mark>」の<wbr>デザインに<span class="nw">変えてください。</span></p><button type="button" class="cp" data-copy="p5a" data-done="コピー済み">コピー</button></li><li><p id="p5b">同じ中身のまま、<wbr>表紙と<wbr>色を<wbr>「<mark>麻の<wbr>葉</mark>」の<wbr>和柄に<span class="nw">変えてください。</span></p><button type="button" class="cp" data-copy="p5b" data-done="コピー済み">コピー</button></li><li><p id="p5c">同じ中身のまま、<wbr>2027年の<wbr>干支<wbr>「<mark>未<wbr>（ひつじ）</mark>」で、<wbr>お正月らしい<wbr>表紙と<wbr>色に<span class="nw">変えてください。</span></p><button type="button" class="cp" data-copy="p5c" data-done="コピー済み">コピー</button></li><li class="say">表紙の<wbr>画像だけが<wbr>出てきたら、<wbr>その画像を<wbr>添えて、<span class="nw">続けて送ります</span></li><li><p id="p5d">この画像を<wbr>表紙にして、<wbr>同じ中身の<wbr>PDFを<wbr>作ってください。<wbr>日付と<wbr>タブの<wbr>行き先も、<wbr>もう一度<span class="nw">確かめてください。</span></p><button type="button" class="cp" data-copy="p5d" data-done="コピー済み">コピー</button></li></ul></div><p class="small">出す前に、<wbr>1つずつ<wbr>PDFを<wbr>開いて<wbr>確かめます。<wbr>自動で<wbr>作って、<wbr>確かめずに<wbr>たくさん出すことは、<wbr>Etsyの<wbr>決まりで<span class="nw">止められています。</span></p></li></ol>
+</section>
+
+<section id="qa">
+<h2><span class="nw">よくある<wbr>質問</span></h2>
+<details class="q"><summary>iPadがないと、<wbr>作れない？</summary><div class="in"><p>作るのも<wbr>出品するのも、<wbr>iPadなしで<wbr>できます。<wbr>PDFは<wbr>スマホや<wbr>パソコンでも<wbr>開けるので、<wbr>タブの<wbr>行き先も<span class="nw">確かめられます。</span></p><p>ペンの<wbr>書き心地まで<wbr>試したいときは、<span class="nw">タブレットが必要です。</span></p></div></details>
+<details class="q"><summary>Etsyの<wbr>手数料は、<wbr>いくら？</summary><div class="in"><p>10ドルで<wbr>売れたときの<wbr>一例です。</p><table class="fee"><tbody><tr><th scope="row">出品<wbr>（1件。<wbr>4か月ごと）</th><td>0.20ドル</td></tr><tr><th scope="row">売れたとき<wbr>（売上の<wbr>6.5%）</th><td>0.65ドル</td></tr><tr><th scope="row">支払いの<wbr>処理<span class="nw">（6%＋0.30ドル）</span></th><td>0.90ドル</td></tr><tr class="sum"><th scope="row">残り</th><td>8.25ドル</td></tr></tbody></table><p>このほかに、<wbr>日本円に<wbr>替えるときや、<wbr>Payoneerで<wbr>受け取るときに<wbr>手数料が<wbr>かかることが<wbr>あります。<wbr>お店を開くときに、<wbr>設立手数料が<wbr>かかる<span class="nw">人もいます。</span></p><p>Etsyが<wbr>ほかの<wbr>サイトに<wbr>出した<wbr>広告から<wbr>売れると、<wbr>売上の<wbr>15%も<wbr>引かれます。<wbr>この広告は、<wbr>設定で<wbr>止められます<wbr>（1年の<wbr>売上が<wbr>1万ドルになる前の<span class="nw">お店の場合）。</span></p><p class="small">金額は<wbr>変わることが<wbr>あります。<wbr>出す前に<a href="https://www.etsy.com/jp/legal/fees/" target="_blank" rel="noopener"><wbr>Etsyの<wbr>手数料の<wbr>ページ</a>で<span class="nw">確かめてください。</span></p></div></details>
+<details class="q"><summary>英語は、<wbr>どうすればいい？</summary><div class="in"><p>商品ページの<wbr>英語は、<wbr>STEP 3の<wbr>プロンプトで<wbr>作れます。<wbr>お客さんから<wbr>英語で<wbr>質問が<wbr>来たら、<wbr>ChatGPTに<wbr>貼って、<wbr>意味と<wbr>返事の<span class="nw">文を聞きます。</span></p><p>Etsyの<wbr>画面で<wbr>止まったときは、<wbr><span class="nw">「Etsyで<wbr>困ったときの<wbr>聞き方」を</span><span class="nw">使ってください。</span></p></div></details>
+<details class="q"><summary>AIで<wbr>作った<wbr>手帳は、<span class="nw">売ってもいい？</span></summary><div class="in"><p>Etsyでは、<wbr>売ってよいことになっています。<wbr>ただし、<wbr>AIを<wbr>使ったことを、<wbr>商品の<wbr>紹介文に<wbr>書く<span class="nw">決まりです。</span></p><p>実在の<wbr>作家や<wbr>キャラクターに<wbr>似た絵は、<wbr>出さないでください。<wbr>迷う絵は、<wbr>作り直すのが<wbr>安全です。<wbr>くわしくは<wbr>専門家に<span class="nw">確認してください。</span></p></div></details>
+<details class="q"><summary>買った<wbr>人は、<wbr>どの<wbr>アプリで<wbr>開く？</summary><div class="in"><p>PDFを<wbr>読み込める<wbr>手帳アプリです。<b><wbr>Goodnotes<wbr>（グッドノート）</b><wbr>や<b class="nw"><wbr>Notability<wbr>（ノタビリティ）</b>などがあります。</p><p>Goodnotesで<wbr>タブを<wbr>押しても<wbr>動かないときは、<wbr><span class="nw">「閲覧モード」に</span><wbr>切りかえます。<wbr>書き込むときは、<span class="nw">元に戻します。</span></p><p>アプリに<wbr>よって<wbr>動き方が<wbr>ちがうので、<wbr>紹介文には、<wbr>自分で<wbr>試した<wbr>アプリの<wbr>名前だけを<span class="nw">書いてください。</span></p></div></details>
+</section>
+
+<section>
+<h2><span class="nw">副業にするなら、</span><span class="nw">先に<wbr>確認すること</span></h2>
+<h3 class="bar">会社のきまり</h3>
+<p>就業規則で<wbr>副業が<wbr>どうなっているか、<wbr>届け出がいるかを<span class="nw">見ておきます。</span></p>
+<h3 class="bar">確定申告</h3>
+<p>会社員の<wbr>場合、<wbr>副業の<wbr>所得が<wbr>年間20万円を<wbr>超えたら<wbr>確定申告、が<wbr>目安です。<wbr>海外のお店の<span class="nw">売上も入ります。</span></p>
+<p>所得は、<wbr>もらったお金から、<wbr>かかった<wbr>費用を<wbr>引いた額です。<wbr>20万円以下でも、<wbr>住民税の<wbr>申告が<wbr>必要な<span class="nw">場合があります。</span></p>
+<p class="small">くわしくは、<wbr>税務署などの<wbr>窓口や、<wbr>専門家に<span class="nw">確認してください。</span></p>
+</section>
+
+<section class="end">
+<h2><span class="nw">まずは、<wbr>表紙を<wbr>1枚</span></h2>
+<p>好きな<wbr>柄を<wbr>1つ<wbr>選んで、<wbr>ChatGPTに<span class="nw">送ってみてください。</span></p>
+<a class="big" href="#s1">柄を選びに行く</a>
+</section>
+
+<!--lg--><aside class="lg lg-end"><p class="lg-q">ほかの始め方も知りたい方へ</p><a class="lg-a" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener"><img src="img/line-gift/guide.webp" width="1200" height="675" alt="ここで特別なご案内です。公式LINEで5大特典を無料プレゼント。5大特典を受け取る" decoding="async"></a><div class="lg-list"><div class="lg-i"><span class="lg-n">1</span><span>いま一番始めやすい<wbr>AIマネタイズ手法</span></div><div class="lg-i"><span class="lg-n">2</span><span>ChatGPT収益化<wbr>プロンプト3選</span></div><div class="lg-i"><span class="lg-n">3</span><span>AIマネタイズ<wbr>神テンプレート</span></div><div class="lg-i"><span class="lg-n">4</span><span>マネタイズのための<wbr>生成AIツール3選</span></div><div class="lg-i"><span class="lg-n">5</span><span>AI×SNSで収益を生む<wbr>リアル事例</span></div></div><a class="lg-a" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener"><img src="img/line-gift/button.webp" width="1200" height="480" alt="気になる方は受け取ってください。ここをタップで受け取る" decoding="async"></a></aside><!--/lg-->
+<div class="last"><p>成果や収益を保証するものではありません</p><p>税金や会社のきまりは、状況によって異なります</p></div>
+</main>
+<script>
+(function(){
+  function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+
+  // 押せる見本：右の月、YEAR、NOTES、下の5つのボタンで、ページの画像が切りかわる
+  var demo=document.getElementById('demo');
+  if(demo){
+    var pg=demo.querySelector('.pgs'),pv=demo.querySelector('.pv'),dir=pv.getAttribute('src').replace(/p01\.webp$/,''),mini=demo.querySelector('.mini'),cov=demo.querySelector('.cov'),btn=all('[data-go]',demo),hint=demo.querySelector('.mt button:nth-child(2)'),want='';
+    var name={'p-cover':'表紙','p-year':'年間のページ','p-week':'週間のページ','p-notes':'メモのページ'};
+    var show=function(k){
+      var im=new Image();want=k;
+      im.onload=function(){
+        if(want!==k)return;
+        pv.src=im.src;pg.dataset.now=k;
+        pv.alt='見本の手帳の、'+(name[k]||'2027年'+(+k.slice(1))+'月のページ');
+        mini.hidden=k!=='p-year';cov.hidden=k!=='p-cover';
+        btn.forEach(function(b){
+          var g=b.dataset.go,on=g===k;
+          if(b.parentNode.className==='chips')on=on||(g==='p01'&&/^p\d/.test(k));
+          if(b.parentNode.className==='mt'&&k==='p-week')on=g==='p01';
+          if(b.parentNode.className!=='mini'&&b!==cov)b.classList.toggle('on',on);
+        });
+      };
+      im.src=dir+k+'.webp';
+    };
+    demo.addEventListener('click',function(e){
+      var b=e.target.closest('[data-go]');
+      if(b){hint.classList.remove('hint');show(b.dataset.go)}
+    });
+    all('.mt button',demo)[0].classList.add('on');
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        if(!es[0].isIntersecting)return;
+        io.disconnect();hint.classList.add('hint');
+        btn.forEach(function(b){new Image().src=dir+b.dataset.go+'.webp'});
+      },{threshold:.35});
+      io.observe(pg);
+    }
+  }
+
+  // STEP1：柄を押すと、プロンプトの【テーマ】が入れかわる
+  var th=all('.th button'),mk=document.querySelector('#p1 mark');
+  th.forEach(function(b){
+    b.addEventListener('click',function(){
+      th.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      mk.textContent=b.dataset.t;
+      mk.classList.remove('new');void mk.offsetWidth;mk.classList.add('new');
+    });
+  });
+
+  // プロンプト：はじめは数行だけ見せる
+  all('.px').forEach(function(x){
+    var b=x.parentNode.querySelector('.more');
+    x.classList.add('clip');
+    b.addEventListener('click',function(){
+      var shut=x.classList.toggle('clip');
+      b.textContent=shut?'全文を見る':'閉じる';b.setAttribute('aria-expanded',shut?'false':'true');
+      if(shut&&x.parentNode.getBoundingClientRect().top<0){
+        var r=document.documentElement.style;r.scrollBehavior='auto';x.parentNode.scrollIntoView();r.scrollBehavior='';
+      }
+    });
+  });
+
+  // コピー
+  all('button[data-copy]').forEach(function(b){
+    var label=b.textContent,t;
+    b.setAttribute('aria-live','polite');
+    b.addEventListener('click',function(){
+      var text=document.getElementById(b.dataset.copy).textContent;
+      function done(ok){
+        b.innerHTML=ok?(b.dataset.done||'コピーしました'):'長押しで<wbr>コピー';b.classList.toggle('done',ok);
+        if(!ok){var x=document.getElementById(b.dataset.copy).parentNode;if(x.classList.contains('clip'))x.parentNode.querySelector('.more').click()}   // 長押しで選べるように、全文を開く
+        clearTimeout(t);t=setTimeout(function(){b.textContent=label;b.classList.remove('done')},2500);
+      }
+      function old(){
+        var a=document.createElement('textarea'),ok=false;a.value=text;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+        document.body.appendChild(a);a.select();a.setSelectionRange(0,text.length);try{ok=document.execCommand('copy')}catch(e){}a.remove();done(ok);
+      }
+      if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true)},old);else old();
+    });
+  });
+})();
+</script>
+</body>
+</html>
