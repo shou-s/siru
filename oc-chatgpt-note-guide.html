@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>しょう式 ChatGPT×note自動化 副業マニュアル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&family=Klee+One:wght@600&family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
+<style>
+/* 赤青えんぴつの決まり：赤＝自分でやること、青＝ChatGPTにまかせること。押すボタンは、自分でやることなので赤 */
+:root{
+  --desk:#F8E69B; --card:#fff; --ink:#1A1F2B; --sub:#525B6B; --line:#DCE1EA; --soft:#F2F5FA;
+  --red:#C92E17; --red-d:#8C1C0B; --red-p:#FDEDE8; --blue:#1C4A9C; --blue-d:#12336F; --blue-p:#E8EFFB;
+  --pad:#FFF1A8; --rule:rgba(66,116,184,.36); --mark:#FFE873;
+  --body:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+  --head:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+  --hand:"Klee One","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;
+  --lab:"Jost","Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--desk);font-family:var(--body);font-size:16px;line-height:1.8}
+main{max-width:560px;margin:0 auto;padding:12px 12px 36px}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+p{margin:0 0 12px}
+ul,ol,dl{list-style:none;margin:0;padding:0}
+dd,figure{margin:0}
+i,u{font-style:normal;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation;cursor:pointer}
+p,li,dt,dd,td,th,summary,h1,h2,h3,h4,h5,a,b,button,span,label,div{line-break:strict;word-break:keep-all;overflow-wrap:anywhere}
+p,li,dd,summary{text-wrap:pretty}
+a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+.nw{display:inline-block;text-indent:0}
+h1,h2,h3,h4{font-family:var(--head);font-weight:900;font-feature-settings:"palt";letter-spacing:.03em;text-wrap:balance;margin:0}
+h1{font-size:29px;line-height:1.55;margin-bottom:14px}
+h2{font-size:24px;line-height:1.45;margin-bottom:14px}
+h3{font-size:18.5px;line-height:1.5;margin:32px 0 8px}
+.small{font-size:13px;line-height:1.7;color:var(--sub)}
+.tc{text-align:center}
+section{background:var(--card);border-radius:4px;padding:28px 18px 26px;margin-top:14px;scroll-margin-top:12px;box-shadow:0 1px 2px rgba(110,84,0,.22)}
+section>:last-child{margin-bottom:0}
+.cover{display:block;width:100%;border-radius:4px}
+.wait{aspect-ratio:1;display:grid;place-content:center;gap:4px;text-align:center;border:2px dashed #B49A3C;background:#FFF8DA;padding:20px}
+.wait span{font-size:14px;color:var(--sub)}
+.gpt{width:24px;height:24px;mix-blend-mode:multiply}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* えんぴつの線 */
+u.r,u.b{padding-bottom:4px;background:no-repeat 0 100%/100% 8px}
+u.r{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.500C24 3 58 3.200 99 4.600' fill='none' stroke='%23D8432B' stroke-width='3.400' stroke-linecap='round'/%3E%3C/svg%3E")}
+u.b{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 4.400C30 5.600 64 3 99 4.800' fill='none' stroke='%232F64BF' stroke-width='3.400' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+.hero{margin:18px -18px 12px}
+.who{margin-bottom:18px}
+.who li{position:relative;padding:12px 0 12px 34px;border-bottom:1px solid var(--line);line-height:1.7}
+.who li::before{content:"";position:absolute;left:2px;top:13px;width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M2.500 11.500C5 13.500 7 16 8.600 19 11 12.500 15 6.500 20.500 2.500' fill='none' stroke='%23C92E17' stroke-width='3.200' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.jump{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jump a{display:grid;place-items:center;min-height:52px;padding:6px;border:1.5px solid var(--ink);border-radius:4px;font-size:14.5px;font-weight:700;line-height:1.4;text-align:center;text-decoration:none}
+
+/* 黄色いメモ帳：1行34px。中の文字は、どれも34pxの倍数の高さにして、罫線に合わせる */
+.pad{overflow:hidden;border-radius:5px;background:var(--pad);box-shadow:0 1px 2px rgba(110,84,0,.3),0 8px 18px -8px rgba(110,84,0,.45)}
+.bind{display:block;height:24px;background:linear-gradient(#2A57A6,#1B3F86 80%,#15336D)}
+.ru{padding:10px 14px 24px 42px;font:600 17px/34px var(--hand);background:linear-gradient(90deg,transparent 27px,rgba(214,66,46,.5) 27px 28px,transparent 28px 31px,rgba(214,66,46,.5) 31px 32px,transparent 32px),linear-gradient(transparent 29px,var(--rule) 29px 30px,transparent 30px) 0 10px/100% 34px}
+.me{padding:0}
+.prof{display:flex;gap:14px;align-items:center;padding:14px 16px;color:#fff;background:linear-gradient(#2A57A6,#1B3F86 85%,#15336D)}
+.prof img{width:66px;height:66px;border-radius:50%;flex:none;border:2px solid #FFF1A8}
+.prof b{display:block;font:900 17px/1.5 var(--head);color:#FFE98A}
+.prof span{display:block;font-size:14px;line-height:1.6}
+.me h2{font-size:23px;line-height:32px;margin:0}
+.me dt,.ru label{color:var(--red)}
+.me dt{margin-top:0}
+.me .ru{line-height:32px;padding-bottom:26px;background-image:linear-gradient(90deg,transparent 27px,rgba(214,66,46,.5) 27px 28px,transparent 28px 31px,rgba(214,66,46,.5) 31px 32px,transparent 32px),linear-gradient(transparent 27px,var(--rule) 27px 28px,transparent 28px);background-size:auto,100% 32px}
+.me dl{padding:32px 0}
+.me dd .nw{display:block}
+.me p{margin:0}
+.mp a{color:var(--blue);text-decoration-color:rgba(28,74,156,.45);text-decoration-thickness:1.5px;text-underline-offset:5px}
+.mp li{display:grid;grid-template-columns:7em 1fr}
+.mp span{color:var(--red)}
+.mp a::before{content:"→";display:inline-block;margin-right:8px}
+.ru label{display:block}
+.ru textarea{display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;outline:0;background:none;resize:none;overflow:hidden;line-height:34px;-webkit-appearance:none;appearance:none}
+.ru textarea::placeholder{color:#7D7347;opacity:1}
+.ru textarea:focus{background:rgba(255,255,255,.55)}
+.in-ok{min-height:0;margin:8px 0 6px;font-size:14px;font-weight:700;color:var(--blue)}
+.in-ok:empty{display:none}
+#memo~.in-ok+.small{margin-top:10px}
+
+/* 売上のしくみ */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:18px}
+.flow li{position:relative;display:grid;place-content:center;min-height:62px;border-radius:4px;background:var(--soft);font-size:13.5px;font-weight:700;line-height:1.5;text-align:center}
+.flow li:last-child{background:var(--mark)}
+.flow li+li::before{content:"";position:absolute;left:-12px;top:50%;width:8px;height:8px;margin-top:-4px;border:solid var(--ink);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.flow .nw{display:block}
+.mat{margin:0 -18px 16px;padding:26px 0 30px;background:linear-gradient(120deg,#2453A8,#1A4390)}
+.rc{position:relative;width:272px;margin:0 auto;padding:18px 20px 12px;background:#FDFDFB;filter:drop-shadow(0 5px 7px rgba(6,18,46,.42))}
+.rc::before,.rc::after{content:"";position:absolute;left:0;right:0;height:7px;background:linear-gradient(135deg,#FDFDFB 5px,transparent 0) 0 0/10px 10px,linear-gradient(225deg,#FDFDFB 5px,transparent 0) 0 0/10px 10px}
+.rc::after{top:100%}
+.rc::before{bottom:100%;transform:scaleY(-1)}
+.rh{margin:0;padding-bottom:12px;border-bottom:2px dashed #A9AFBA;font-weight:700;font-size:15px;line-height:1.5;text-align:center}
+.rc dl{padding-top:8px}
+.rc dl div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;font-size:14px;line-height:1.45}
+.rc .nw{display:block}
+.rc dd{font:600 17px/1.4 var(--lab);white-space:nowrap}
+.rc .sum{margin-top:8px;padding-top:12px;border-top:2px dashed #A9AFBA;font-weight:700;font-size:15px}
+.rc .sum dd{font-size:27px;font-weight:700}
+
+.ro{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:15px;line-height:1.5;text-align:center}
+.ro tr>:first-child{width:27%;text-align:left}
+.ro thead th{padding:7px 2px;color:#fff;font-size:15px}
+.ro thead .r{background:var(--red);border-radius:19px 0 0 0}
+.ro thead .b{background:var(--blue);border-radius:0 19px 0 0}
+.ro tbody th,.ro tbody td{padding:13px 4px;border-bottom:1px solid var(--line)}
+.ro tbody th{padding-left:0;font-size:16px}
+.ro tbody th b{display:inline-block;width:27px;height:27px;margin-right:8px;border-radius:50%;background:var(--ink);color:#fff;font:700 16px/27px var(--lab);text-align:center}
+.ro td .nw{display:block}
+.ro tbody td:nth-child(2){background:var(--red-p)}
+.ro tbody td:nth-child(3){background:var(--blue-p)}
+.need{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.need li{padding:13px 4px 11px;border-radius:4px;background:var(--soft);font-size:14px;font-weight:700;line-height:1.5;text-align:center}
+.need svg,.need .gpt{width:32px;height:32px;margin:0 auto 7px}
+.need .nw{display:block}
+
+/* STEPの見出し：赤青えんぴつ */
+.st{padding-top:24px;margin-top:22px}
+.no{margin:0 0 2px;font:700 25px/1.3 var(--lab);letter-spacing:.05em}
+.st h2{font-size:26px;margin-bottom:12px}
+.pen{margin:0 -16px 26px}
+.pen>div{position:relative}
+.pen img{width:100%}
+.pen.rev img{transform:scaleX(-1)}
+.pen b{position:absolute;top:26.5%;height:27.500%;display:grid;place-items:center;left:14%;width:34%;color:#fff;font-size:15px;line-height:1;letter-spacing:.06em;text-shadow:0 1px 1px rgba(0,0,0,.28)}
+.pen b+b{left:50.500%}
+.pen.rev b{left:15.500%}
+.pen.rev b+b{left:52%}
+.pen ul{display:grid;grid-template-columns:1fr 1fr;padding:0 5%}
+.pen li{font-weight:700;font-size:17px;line-height:1.5;text-align:center}
+.pen li.r{color:var(--red)}
+.pen li.b{color:var(--blue)}
+
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
+.btns>*{display:grid;place-items:center;min-height:54px;padding:6px 4px;border:1.5px solid var(--red);border-radius:4px;background:#fff;color:var(--red-d);font-size:14.5px;font-weight:700;line-height:1.4;text-align:center;text-decoration:none}
+.btns .done{background:var(--ink);border-color:var(--ink);color:#fff}
+.fig{background:var(--soft);border-radius:4px;padding:14px 12px 12px;margin:14px 0}
+.fig>.small{margin:10px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two>li{display:grid;grid-template-rows:auto 1fr auto;gap:8px;text-align:center;font-weight:700;font-size:14px;line-height:1.5}
+.win{display:flex;flex-direction:column;border:1.5px solid var(--ink);border-radius:7px;background:#fff;overflow:hidden;padding:0 9px 11px}
+.win::before{content:"";flex:none;height:14px;margin:0 -9px 11px;border-bottom:1.5px solid var(--ink);background:radial-gradient(circle,#A3AAB8 2.3px,transparent 2.6px) 6px 50%/9px 100% no-repeat,radial-gradient(circle,#A3AAB8 2.3px,transparent 2.6px) 15px 50%/9px 100% no-repeat,#E6EAF1}
+.tabs{display:flex;justify-content:center;gap:3px;height:42px;font:600 14px/28px var(--lab)}
+.tabs span{flex:1;border-radius:6px;background:#E6EAF1;height:28px}
+.tabs .on{background:var(--ink);color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--red)}
+.inp{display:flex;align-items:center;justify-content:space-between;height:27px;border:1.5px solid #BCC4D1;border-radius:99px;font-size:10px;font-weight:400;padding:0 3px 0 9px;color:var(--sub);white-space:nowrap}
+.win .inp{margin-top:auto}
+.inp>*{flex:none}
+.inp em{padding:1px 7px;border-radius:99px;background:var(--ink);color:#fff;font-style:normal;font-weight:700;font-size:9.5px;line-height:1.7}
+.sl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);height:42px;font-size:12px;line-height:1.3}
+.sl>i{position:absolute;left:16.500%;right:16.500%;top:8px;height:3px;background:#BCC4D1}
+.sl b{position:relative;font-weight:400;color:var(--sub)}
+.sl b::before{content:"";display:block;width:9px;height:9px;margin:5px auto 5px;border-radius:50%;background:#A3AAB8}
+.sl .on{font-weight:700;color:var(--ink)}
+.sl .on::before{width:17px;height:17px;margin:1px auto 1px;background:var(--red);box-shadow:0 0 0 2px #fff}
+.to{display:grid;place-content:center;min-height:52px;padding:6px 2px;border-radius:4px;background:var(--red);color:#fff}
+
+/* テーマ選び */
+.th{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.th button{min-height:44px;padding:8px 13px;border:1.5px solid #AEB7C6;border-radius:99px;background:#fff;font-size:14.5px;font-weight:700;line-height:1.4}
+.th [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.own{display:block;font-size:14px;font-weight:700;line-height:1.6}
+.own input{display:block;width:100%;height:48px;margin-top:4px;padding:0 13px;border:1.5px solid #AEB7C6;border-radius:4px;background:#fff;font-size:16px;font-weight:400;-webkit-appearance:none;appearance:none}
+.own input::placeholder{color:#6B7484;opacity:1}
+.own input:focus{outline:2px solid var(--red);outline-offset:0;border-color:var(--red)}
+
+/* プロンプトの箱 */
+.pc{border:1.5px solid var(--ink);border-radius:5px;margin:18px 0;scroll-margin-top:16px;overflow:clip}
+.pc h4{display:flex;gap:9px;align-items:center;font-size:17px;line-height:1.45;padding:14px 14px 0}
+.pc .gpt{flex:none}
+.pn{font-size:14px;line-height:1.7;margin:4px 14px 0}
+.px{position:relative;margin:10px 14px 0;background:var(--soft);border-radius:4px}
+pre{margin:0;padding:12px 13px;font:15px/1.8 var(--body);white-space:pre-wrap;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:2px 3px;margin-left:-3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+pre mark:empty::before{content:"上のメモが入ります";color:#6E6535;font-size:13px}
+.l{display:block}
+.h{padding-left:1em;text-indent:-1em}
+.n{padding-left:1.25em;text-indent:-1.25em}
+.clip{max-height:212px;overflow:hidden}
+.clip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(rgba(242,245,250,0),var(--soft) 92%)}
+.pb{display:grid;grid-template-columns:1fr 1.35fr;gap:8px;padding:11px 14px 16px}
+.more{padding:11px 4px;border:1.5px solid #AEB7C6;border-radius:4px;background:#fff;font-size:14.5px;font-weight:700;line-height:1.5}
+.cp,.big{padding:12px 4px;border:0;border-radius:4px;background:var(--red);color:#fff;font-weight:700;line-height:1.5;box-shadow:0 3px 0 var(--red-d);text-align:center;text-decoration:none}
+.cp:active,.big:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red-d)}
+.cp.done{background:var(--ink);box-shadow:0 3px 0 #000}
+.big{display:block;font-size:17px;padding:14px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2F7BE0;outline-offset:2px}
+
+/* 返ってくる答えの見本 */
+.res{border:1.5px solid var(--blue);border-radius:5px;overflow:hidden;margin:12px 0 10px}
+.rt{margin:0;padding:8px 14px;background:var(--blue);color:#fff;font-weight:700;font-size:15px}
+.res ol{counter-reset:n;padding:2px 14px}
+.res ol li{counter-increment:n;display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;padding:11px 0;font-size:14.5px;line-height:1.55}
+.res ol li+li{border-top:1px solid var(--line)}
+.res ol li::before{content:counter(n);font:700 18px/1 var(--lab);color:var(--blue)}
+.res ol b{font:600 16px/1 var(--lab);color:var(--blue);white-space:nowrap}
+.res ol b::before{content:"";display:inline-block;width:15px;height:14px;margin-right:5px;vertical-align:-1.5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 14'%3E%3Cpath d='M7.500 12.700C3.800 9.800 1.200 7.600 1.200 4.700A3.200 3.200 0 0 1 7.500 3.400 3.200 3.200 0 0 1 13.800 4.700C13.800 7.600 11.200 9.800 7.500 12.700z' fill='none' stroke='%231C4A9C' stroke-width='1.700' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.kt{position:relative;padding:15px 14px 13px;background:var(--blue-p)}
+.kt::before{content:"";position:absolute;left:19px;top:-1px;border:solid transparent;border-width:9px 8px 0;border-top-color:#fff}
+.kt p{margin:0 0 4px;font-weight:700}
+.kt dl{display:grid;grid-template-columns:5.2em 1fr;gap:5px 6px;font-size:14.5px;line-height:1.6}
+.kt dt{color:var(--blue);font-weight:700}
+
+/* 見本の記事 */
+.tt{counter-reset:n;display:grid;gap:2px;margin:12px 0 4px}
+.tt li{counter-increment:n;display:grid;grid-template-columns:16px 1fr;gap:9px;padding:7px 14px;font-size:15px;line-height:1.6;color:var(--sub)}
+.tt li::before{content:counter(n);font:700 17px/24px var(--lab)}
+.tt .on{align-items:center;width:fit-content;margin:0 -10px 2px;padding:13px 34px 14px 24px;color:var(--ink);font-weight:700;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M17 4.500C40 .8 84 .6 95 9 103 18 97 33 74 36.800 48 40.600 9 39.500 3 27 -1.500 14.500 14 5 47 3.200 54 2.900 60 3 66 3.600' fill='none' stroke='%23D8432B' stroke-width='2.800' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 50%/100% 100%}
+.art{margin:14px 0 12px;border:1px solid #C9D0DC;border-radius:8px;overflow:hidden;box-shadow:0 6px 18px -6px rgba(26,31,43,.28)}
+.ab{padding:2px 16px 18px}
+.ac{padding:0 16px 18px;background:var(--blue-p)}
+.art .at{margin:4px 0 8px;font-weight:700;font-size:22px;line-height:1.42}
+.aw{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--sub);line-height:1.5}
+.aw b{padding:2px 10px;border:1.5px solid var(--ink);border-radius:4px;color:var(--ink);font-size:14px}
+.tg{display:table;margin:16px 0 4px;padding:2px 8px;border-radius:3px;font-size:12px;font-weight:700;line-height:1.6}
+.tg.r{background:var(--red-p);color:var(--red-d)}
+.tg.b{background:var(--blue-p);color:var(--blue-d)}
+.ac .tg.r{background:#fff}
+.art p{margin-bottom:0;line-height:1.75}
+.toc{margin-top:6px;padding:10px 14px;border-radius:4px;background:var(--soft);line-height:1.8}
+.toc ol{counter-reset:n}
+.toc li{counter-increment:n}
+.toc li::before{content:counter(n) ". "}
+.ln{position:relative;margin:0 -16px!important;padding:12px 0 2px;border-top:3px dashed var(--blue);text-align:center;color:var(--blue);font-weight:700;font-size:15px}
+h5{margin:6px 0 2px;font-size:17px;line-height:1.55}
+.yk{display:inline-block;margin:0;font-weight:700;line-height:1.5}
+.ht{margin-top:16px!important;font-size:13px;line-height:1.9;color:var(--blue-d);text-wrap:balance}
+.ht span{white-space:nowrap}.ht span:not(:last-child){margin-right:8px}
+.bub{width:fit-content;max-width:92%;margin:12px 0 14px auto;padding:12px 16px;border-radius:18px 18px 4px 18px;background:var(--red-p);line-height:1.7}
+
+/* 投稿の画面 */
+.pub{max-width:290px;margin:0 auto;padding:12px 16px 10px;border:1.5px solid var(--ink);border-radius:8px;background:#fff}
+.pub>p{margin:0;font-weight:700;text-align:center;font-size:15px}
+.pub li{display:flex;align-items:center;justify-content:space-between;min-height:42px;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.5}
+.pub li b{color:var(--blue)}
+.tgl{width:40px;height:23px;border-radius:99px;background:radial-gradient(circle at 28px 50%,#fff 8.500px,transparent 9.200px),var(--blue)}
+.pub .go{position:relative;margin:9px auto 0;width:252px;max-width:100%;padding:17px 40px 19px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M17 4.500C40 .8 84 .6 95 9 103 18 97 33 74 36.800 48 40.600 9 39.500 3 27 -1.500 14.500 14 5 47 3.200 54 2.900 60 3 66 3.600' fill='none' stroke='%23D8432B' stroke-width='2.800' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 50%/100% 100%}
+.pub .go span{display:block;border-radius:5px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;line-height:40px;text-align:center}
+.ok{border-radius:4px;background:var(--red-p);padding:14px 15px 13px;margin:16px 0}
+.ok>b{display:block;font-size:16px;line-height:1.5;color:var(--red-d)}
+.ok .dot{margin-top:6px}
+.dot li{position:relative;padding:4px 0 4px 28px;font-size:15px;line-height:1.7}
+.dot li::before{content:"";position:absolute;left:1px;top:9px;width:16px;height:16px;border:2px solid var(--red);border-radius:3px;background:#fff}
+.nm{counter-reset:n}
+.nm li{counter-increment:n;position:relative;padding:4px 0 4px 30px}
+.nm li::before{content:counter(n);position:absolute;left:0;top:6px;width:21px;height:21px;border-radius:50%;background:var(--red);color:#fff;font:700 13px/21px var(--lab);text-align:center}
+
+/* 押して開くもの */
+summary{cursor:pointer;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+.q{border:1.5px solid var(--line);border-radius:4px;margin:10px 0}
+.q summary{padding:13px 44px 13px 14px;font-weight:700;line-height:1.6}
+.q summary::before,.q summary::after{content:"";position:absolute;right:16px;top:50%;width:15px;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--red);transition:transform .2s}
+.q summary::after{transform:rotate(90deg)}
+.q[open] summary::after{transform:none}
+.in{padding:0 14px 15px}
+.in>:last-child{margin-bottom:0}
+.in p,.in li{font-size:15px;line-height:1.75}
+
+/* 3つのひと工夫 */
+.tips{counter-reset:n}
+.tips>li{counter-increment:n;padding-top:24px;border-top:1px solid var(--line)}
+.tips>li+li{margin-top:26px}
+.tips>li:first-child{padding-top:0;border:0}
+.tips h3{position:relative;margin-top:0;padding-left:30px}
+.tips h3::before{content:counter(n);position:absolute;left:0;top:0;font:700 29px/27px var(--lab);color:var(--red)}
+.tips>li>:last-child{margin-bottom:0}
+.ba{margin:14px 0 12px;border-radius:4px;overflow:hidden;background:var(--soft)}
+.ba p{display:grid;grid-template-columns:32px 1fr;gap:8px;align-items:center;margin:0;padding:12px 14px;color:var(--sub);line-height:1.6}
+.ba span:first-child{font-size:13px;font-weight:700}
+.ba .on{background:var(--pad);color:var(--ink);font-size:16.5px}
+.ba .on>span:first-child{color:var(--red)}
+.cut{margin-top:14px}
+.cv{height:404px;overflow:hidden;padding:14px 16px 0;border:1px solid #C9D0DC;border-bottom:0;border-radius:8px 8px 0 0;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
+.ct{margin:0 0 6px;font-weight:700;font-size:18px;line-height:1.45}
+.bk{margin:0 -16px;padding:7px 16px;font-size:14px;line-height:1.7;transition:background-color .35s}
+.bk b{display:block;font-size:15px}
+.bk span{display:block}
+.bk i{display:block;height:7px;margin:7px 0;border-radius:4px;background:#CBD2DE}
+.ln~.bk{background:var(--blue-p)}
+.ln~.bk i{background:#AFC4E8}
+.cut .ln{padding-bottom:4px;background:var(--blue-p)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{min-height:56px;padding:6px 2px;border:1.5px solid #AEB7C6;border-radius:4px;background:#fff;font-size:13.5px;font-weight:700;line-height:1.45}
+.seg [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.seg .nw{display:block}
+.say{min-height:58px;margin-top:10px}
+.say p{margin:0;font-size:15px;line-height:1.75}
+.stk{margin:16px 0 14px;padding-right:24px}
+.stk li{position:relative;padding:13px 14px;border:1px solid #C9D0DC;border-radius:6px;background:#fff;font-weight:700;font-size:15px;line-height:1.55;box-shadow:0 3px 9px -3px rgba(26,31,43,.25)}
+.stk li+li{margin-top:-3px;margin-left:12px;margin-right:-12px}
+.stk li+li+li{margin-left:24px;margin-right:-24px}
+
+.bar{border-left:5px solid var(--red);padding-left:11px;margin-top:22px}
+.last{font-size:13px;line-height:1.9;color:#4A4431;text-align:center;margin-top:24px}
+.last p{margin:0}
+
+@media(max-width:374px){.two{gap:8px}.win{padding:0 6px 10px}.win::before{margin:0 -6px 11px}.inp{font-size:9px;padding-left:7px}.inp em{padding:1px 6px;font-size:9px}.ba .on{font-size:15.5px}.ba p{padding:12px 10px;gap:4px}}
+@media(max-width:359px){
+  h1{font-size:25px}h2,.me h2{font-size:21px}.st h2{font-size:23px}
+  .btns>*{font-size:13.5px}
+  .flow{gap:12px}.flow li{font-size:12.5px}.flow li+li::before{left:-10px;width:7px;height:7px}
+  .ro{font-size:14px}.ro tbody th{font-size:15px}.ro tbody th b{margin-right:5px}
+  .need li{font-size:13px}
+  .pen li{font-size:15.5px}.pen b{font-size:13px}
+  .two{gap:8px}.two>li{font-size:13px}.win{padding:0 6px 9px}.win::before{margin:0 -6px 9px}.inp{font-size:8.5px;padding-left:6px}.inp em{padding:1px 5px;font-size:8.5px}
+  .ru{padding-left:38px;padding-right:10px;font-size:16px}
+  .art .at{font-size:20px}
+  .seg button{font-size:12.5px}
+  .tt .on{padding:14px 26px 15px 30px;margin:0 -14px 2px -16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+<style id="lg-css">
+.lg{box-sizing:border-box;width:100%;max-width:560px;margin:28px auto!important;padding:0 14px;text-align:center;color:#1b2648;font-size:16px;line-height:1.8}
+.lg .lg-a{display:block;margin:0;padding:0;border:0;background:none;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.lg .lg-a img{display:block;width:100%;max-width:100%;height:auto;margin:0;padding:0;border:0;border-radius:14px;box-shadow:0 6px 20px rgba(90,70,20,.2)}
+.lg .lg-tap{margin:10px 0 0;font-size:14px;line-height:1.6;font-weight:700;color:#5d5540}
+.lg .lg-list{box-sizing:border-box;margin:18px 0;padding:6px 16px;background:#fff;border:2px solid #dcc387;border-radius:14px;text-align:left}
+.lg .lg-i{display:flex;gap:12px;align-items:center;margin:0;padding:11px 0;border-bottom:1px dashed #e4d6b2;font-size:15px;line-height:1.5;font-weight:700;color:#1b2648;word-break:keep-all;letter-spacing:0}
+.lg .lg-i:last-child{border-bottom:0}
+.lg .lg-n{flex:none;width:30px;height:30px;border-radius:50%;background:#9a6d17;color:#fff;font-size:14px;line-height:30px;text-align:center}
+.lg .lg-q{display:inline-block;margin:0 0 14px;padding:4px 18px;border-radius:12px;background:#fffdf6;font-size:18px;line-height:1.6;font-weight:800;color:#1b2648}
+.lg .lg-tap{display:inline-block;padding:2px 12px;border-radius:999px;background:#fffdf6}
+</style>
+</head>
+<body>
+<main>
+<header><img class="cover" src="img/chatgpt-note-guide/cover.webp" width="1080" height="1080" alt="しょう式 ChatGPT×note自動化 副業マニュアル。記事作成から投稿まで3ステップ"></header>
+<!--lg--><aside class="lg lg-top"><a class="lg-a" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener"><img src="img/line-gift/top.webp" width="1200" height="480" alt="電気工事士がゼロから始めたAIマネタイズの教科書。5大特典を無料プレゼント。特典を受け取る" decoding="async"></a><p class="lg-tap">タップで受け取れます</p></aside><!--/lg-->
+
+<section class="first">
+<h1><span class="nw">体験メモを<u class="r"><wbr>3行</u>書いて、</span><span class="nw">記事は<u class="b"><wbr>ChatGPT</u>に</span><span class="nw">まかせます。</span></h1>
+<p>noteは、<wbr>書いた<wbr>記事に<wbr>値段を<wbr>つけて<wbr>売れる<wbr>サービスです。<wbr>人気記事を<wbr>調べる、<wbr>記事を<wbr>書く、<wbr>投稿の準備をする。<wbr>この3つを、<span class="nw">ChatGPTに頼みます。</span></p>
+<p>自分で<wbr>やるのは、<wbr>テーマ選びと、<wbr>3行のメモと、<wbr>公開する<wbr>前の<wbr>確認です。<wbr>コピーして<wbr>使える<wbr>プロンプト<wbr><span class="nw">（AIへの<wbr>お願いの<wbr>文）は、</span><span class="nw">3つあります。</span></p>
+<figure class="hero"><img src="img/chatgpt-note-guide/hero.webp" width="1080" height="1026" alt="黄色いメモ帳に書いた3行の体験メモと、そのメモから作ったnoteの記事が出ているスマホ"></figure>
+<p class="small">メモも<wbr>記事も、<wbr>このページの<wbr>説明用に<span class="nw">作った見本です。</span></p>
+</section>
+
+<section>
+<h2><span class="nw">こんな<wbr>人向けです</span></h2>
+<ul class="who"><li>noteを<wbr>始めたいけど、<wbr>何を<span class="nw">書けばいいか分からない</span></li><li>書く<wbr>時間が<wbr>取れなくて、<span class="nw">1本目が終わらない</span></li><li>有料の<wbr>設定や<wbr>投稿の<wbr>やり方が、<span class="nw">よく分からない</span></li></ul>
+<nav class="jump" aria-label="このページの中身"><a href="#s1"><span class="nw">3ステップで</span><span class="nw">作る</span></a><a href="#tips"><span class="nw">読まれる</span><span class="nw">ひと工夫</span></a><a href="#check"><span class="nw">始める<wbr>前の</span><span class="nw">確認</span></a><a href="#qa">よくある質問</a></nav>
+</section>
+
+<section class="pad me"><div class="prof"><img src="img/chatgpt-note-guide/shou.webp" width="480" height="480" alt="しょう" loading="lazy"><div><b>僕の場合</b><span>電気工事士として<wbr>働きながら、<wbr>AIの<wbr>副業に<wbr>取り組んでいます</span></div></div><div class="ru">
+<h2><span class="nw">書く<wbr>時間が、</span><span class="nw">取れませんでした</span></h2>
+<dl><dt>きっかけ</dt><dd><span class="nw">お金が<wbr>かからず、</span><span class="nw">始める<wbr>ハードルも<wbr>低かった</span></dd><dt>つまずいたこと</dt><dd><span class="nw">記事を<wbr>考えること</span><span class="nw">書く<wbr>時間が<wbr>取れないこと</span></dd><dt>思ったこと</dt><dd><span class="nw">AIで<wbr>自動化できたら、</span><span class="nw">本業の<wbr>合間で<wbr>できるな</span></dd></dl>
+<p>僕が<wbr>つまずいた<wbr>2つを、<wbr>ChatGPTに<wbr>まかせる<wbr>形にしたのが、<wbr>このページの<span class="nw">3ステップです。</span></p>
+<ul class="mp"><li><span>記事を考える</span><a href="#s1">STEP 1へ</a></li><li><span>書く時間</span><a href="#s2">STEP 2へ</a></li></ul>
+</div></section>
+
+<section>
+<h2><span class="nw">売れた<wbr>分から、</span><span class="nw">手数料が<wbr>引かれます</span></h2>
+<ol class="flow"><li><span class="nw">記事を</span><span class="nw">書く</span></li><li><span class="nw">有料で</span><span class="nw">出す</span></li><li><span class="nw">読む<wbr>人が</span><span class="nw">買う</span></li><li><span class="nw">売上が</span><span class="nw">入る</span></li></ol>
+<div class="mat"><div class="rc"><p class="rh"><span class="nw">1,000円の<wbr>記事が</span><span class="nw">1本売れたとき</span></p><dl><div><dt>記事の値段</dt><dd>1,000円</dd></div><div><dt><span class="nw">カード払いの</span><span class="nw">手数料<wbr>（5%）</span></dt><dd>−50円</dd></div><div><dt><span class="nw">noteの<wbr>手数料</span><span class="nw">（残りの<wbr>10%）</span></dt><dd>−95円</dd></div><div class="sum"><dt>自分の売上</dt><dd>855円</dd></div></dl></div></div>
+<p>登録と<wbr>投稿は<wbr>無料です。<wbr>ほかに<wbr>かかるのは、<wbr>売上を<wbr>振り込んで<wbr>もらうときの<span class="nw">270円です。</span></p>
+<p class="small">カード払いの<wbr>一例です。<wbr>手数料は、<wbr>買う<wbr>人の<wbr>払い方で<wbr>変わります。<wbr>振り込みを<wbr>申し込めるのは、<wbr>売上が<wbr>合計1,000円に<wbr>なってからです<span class="nw">（2026年12月の時点）。</span></p>
+</section>
+
+<section>
+<h2><span class="nw">投稿まで、<wbr>3ステップ</span></h2>
+<table class="ro"><thead><tr><td></td><th scope="col" class="r">自分</th><th scope="col" class="b">ChatGPT</th></tr></thead><tbody>
+<tr><th scope="row"><b>1</b><span class="nw">探す</span></th><td><span class="nw">テーマを</span><span class="nw">選ぶ</span></td><td><span class="nw">人気記事を</span><span class="nw">調べる</span></td></tr>
+<tr><th scope="row"><b>2</b><span class="nw">書く</span></th><td><span class="nw">メモを</span><span class="nw">3行書く</span></td><td><span class="nw">記事を<wbr>書く</span></td></tr>
+<tr><th scope="row"><b>3</b><span class="nw">出す</span></th><td><span class="nw">確かめて、</span><span class="nw">公開する</span></td><td><span class="nw">noteに</span><span class="nw">入力する</span></td></tr></tbody></table>
+<h3>用意するもの</h3>
+<ul class="need"><li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="15" rx="2"/><path d="M2.5 25.5h27"/></svg><span class="nw">パソコン</span></li><li><img class="gpt" src="img/chatgpt-note-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy"><span class="nw">ChatGPTの</span><span class="nw">アプリ</span></li><li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="13" r="4.2"/><path d="M8.500 25a8.500 8.500 0 0 1 15 0"/></svg><span class="nw">noteの</span><span class="nw">アカウント</span></li></ul>
+</section>
+
+<section class="st" id="s1"><p class="no">STEP 1</p><h2><span class="nw">人気記事を、</span><span class="nw">調べて<wbr>もらう</span></h2><div class="pen"><div><img src="img/chatgpt-note-guide/pencil.webp" width="1152" height="240" alt=""><b>自分</b><b>ChatGPT</b></div><ul><li class="r"><span class="nw">テーマを</span><span class="nw">選ぶ</span></li><li class="b"><span class="nw">noteを</span><span class="nw">調べる</span></li></ul></div><h3><span class="nw">パソコンで、</span><span class="nw">ChatGPTの<wbr>アプリを<wbr>開く</span></h3><p>noteを<wbr>開いて<wbr>調べて<wbr>もらうので、<wbr>パソコン用の<span class="nw">アプリを使います。</span></p><div class="btns"><a href="https://chatgpt.com/download" target="_blank" rel="noopener"><span class="nw">パソコン用の</span><span class="nw">アプリを<wbr>入手</span></a><button type="button" data-copy="url" data-done="コピーしました"><span class="nw">このページの</span><span class="nw">URLを<wbr>コピー</span></button></div><span id="url" hidden>https://shou-s.github.io/siru/oc-chatgpt-note-guide.html</span><p class="small">スマホで<wbr>読んでいるときは、<wbr>URLを<wbr>自分あてに<wbr>送って、<span class="nw">パソコンでも開きます。</span></p><h3><span class="nw">ChatGPTが、<wbr>noteを</span><span class="nw">開けるようにする</span></h3><div class="fig"><ul class="two"><li><span><span class="nw"><span class="nw">「Work」が</span></span><span class="nw">出る<wbr>人</span></span><div class="win"><div class="tabs"><span>Chat</span><span class="on">Work</span></div><div class="inp">メッセージを入力</div></div><span class="to"><span class="nw"><span class="nw">「Work」を</span></span><span class="nw">選ぶ</span></span></li><li><span><span class="nw">出ない<wbr>人</span><span class="nw">（僕の画面）</span></span><div class="win"><div class="sl"><i></i><b>即時</b><b class="on">中</b><b>高</b></div><div class="inp">メッセージ<em>モデル名</em></div></div><span class="to"><span class="nw">モデル名を<wbr>押して、</span><span class="nw">「中」以上を<wbr>選ぶ</span></span></li></ul><p class="small">説明図です。<wbr>モデル名は、<wbr>入力欄に<wbr>出ている<wbr>AIの<wbr>名前です。<wbr><span class="nw">「中」は、</span><wbr>「中程度」などと<span class="nw">出ることもあります。</span></p></div><details class="q"><summary>どちらも<wbr>見つからないとき</summary><div class="in"><p>アプリの<wbr>名前が<wbr>「ChatGPT Classic」なら、<wbr>前の<wbr>アプリです。<wbr>上の<wbr>ボタンから、<wbr>新しい<wbr>アプリを<wbr>入れます。<wbr>Classicは、<wbr>2027年1月30日に<span class="nw">終わる予定です。</span></p></div></details><h3><span class="nw">テーマを<wbr>1つ<wbr>選ぶ</span></h3><p>迷ったら、<wbr>自分が<wbr>やったことのある<wbr>テーマに<wbr>します。<wbr>STEP 2で、<wbr>その体験を<span class="nw">書くからです。</span></p><div class="th" role="group" aria-label="テーマを選ぶ"><button type="button" aria-pressed="true">AI時短</button><button type="button" aria-pressed="false">Threads運用</button><button type="button" aria-pressed="false">インスタ運用</button><button type="button" aria-pressed="false">動画チャンネル運用</button><button type="button" aria-pressed="false">在宅ワーク</button><button type="button" aria-pressed="false">Canva・動画編集</button><button type="button" aria-pressed="false">子育て・家庭学習</button><button type="button" aria-pressed="false">資格・受験勉強</button><button type="button" aria-pressed="false">転職・キャリア</button><button type="button" aria-pressed="false">恋愛・婚活</button></div><label class="own"><span>自分で決めたテーマ</span><input id="own" type="text" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="例：釣り、DIY、猫のお世話"></label><div class="pc" id="c1"><h4><img class="gpt" src="img/chatgpt-note-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy"><span><span class="nw">人気記事を<wbr>探す</span><span class="nw">プロンプト</span></span></h4><p class="pn">選んだ<wbr>テーマが、<wbr>色の<wbr>ついた<wbr>所に<wbr>入ります。<wbr>ChatGPTに<span class="nw">貼って、送ります。</span></p><div class="px"><pre id="p1"><span class="l">noteで、<wbr>下の<wbr>テーマの<wbr>人気記事を<wbr>探してください。
+</span><span class="l">
+</span><span class="l">【テーマ】
+</span><span class="l"><mark>AI時短</mark>
+</span><span class="l">
+</span><span class="l">【手順】
+</span><span class="l n">1. note.comで、<wbr>テーマを<wbr>検索する
+</span><span class="l n">2. 並び順を<wbr>「人気」にする
+</span><span class="l n">3. スキ<wbr>（いいね）が<wbr>100以上の<wbr>記事を<wbr>3本選び、<wbr>タイトル・URL・スキの<wbr>数を<wbr>一覧にする
+</span><span class="l n">4. いちばんスキが<wbr>多い<wbr>記事を<wbr>読んで、<wbr>「タイトルの<wbr>付け方」<wbr>「見出しの<wbr>流れ」<wbr>「無料部分の<wbr>終わらせ方」を<wbr>まとめる
+</span><span class="l">
+</span><span class="l">【条件】
+</span><span class="l h">・無料で<wbr>読める<wbr>部分だけを<wbr>使う
+</span><span class="l h">・記事の<wbr>本文は、<wbr>そのまま<wbr>貼らない
+</span><span class="l h">・スキや<wbr>コメント、<wbr>フォローは<wbr>しない</span></pre></div><div class="pb"><button type="button" class="more" aria-expanded="false" aria-controls="p1">全文を見る</button><button type="button" class="cp" data-copy="p1">プロンプトを<wbr>コピー</button></div></div><p>noteの<wbr>ログイン画面が<wbr>出たら、<wbr>自分で<wbr>ログインします。<wbr>パスワードは、<wbr>チャットに<span class="nw">書きません。</span></p><h3><span class="nw">こんな<wbr>答えが</span><span class="nw">返ってきます</span></h3><div class="res"><p class="rt">スキが100以上の記事</p><ol><li><span>メール返信を<wbr>3分にする<wbr>方法</span><b>312</b></li><li><span>会議メモを<wbr>AIで<wbr>作った<wbr>話</span><b>248</b></li><li><span>献立を<wbr>5分で<wbr>決める<wbr>コツ</span><b>156</b></li></ol><div class="kt"><p>1番の<wbr>記事の<wbr>「型」</p><dl><dt>タイトル</dt><dd>〇〇を<wbr>〇分にする<wbr>方法</dd><dt>見出し</dt><dd><span class="nw">困っていたこと<wbr>&nbsp;→&nbsp;</span><span class="nw">やり方&nbsp;→&nbsp;</span><span class="nw">つまずいた<wbr>所</span></dd><dt>無料部分</dt><dd>目次を<wbr>見せて<wbr>終わる</dd></dl></div></div><p class="small">架空の<wbr>記事で<wbr>作った<wbr>見本です。<wbr>STEP 2で<wbr>使うのは<wbr>「型」だけで、<wbr>文章は<span class="nw">写しません。</span></p></section>
+
+<section class="st" id="s2"><p class="no">STEP 2</p><h2><span class="nw">記事を、</span><span class="nw">書いて<wbr>もらう</span></h2><div class="pen"><div><img src="img/chatgpt-note-guide/pencil.webp" width="1152" height="240" alt="" loading="lazy"><b>自分</b><b>ChatGPT</b></div><ul><li class="r"><span class="nw">メモを</span><span class="nw">3行書く</span></li><li class="b"><span class="nw">記事を<wbr>書く</span></li></ul></div><h3><span class="nw">体験メモを、</span><span class="nw">3行書く</span></h3><div class="pad" id="memo"><i class="bind"></i><div class="ru"><label for="m1">やったこと</label><textarea id="m1" rows="2" maxlength="200" autocomplete="off" placeholder="例：レシートの写真を送って、家計簿の表にした"></textarea><label for="m2">結果</label><textarea id="m2" rows="1" maxlength="200" autocomplete="off" placeholder="例：毎日30分 → 5分"></textarea><label for="m3">つまずいたこと</label><textarea id="m3" rows="2" maxlength="200" autocomplete="off" placeholder="例：字がうすいレシートは、金額を読みまちがえた"></textarea></div></div><p class="in-ok" id="in-ok" aria-live="polite"></p><p class="small">書いたことは、<wbr>どこにも<wbr>送られません。<wbr>スマホで<wbr>書いたら、<wbr>下の<wbr>プロンプトを<wbr>コピーして、<wbr>自分あてに<wbr>送ります。<wbr>パソコンで、<span class="nw">そのまま貼れます。</span></p><div class="pc" id="c2"><h4><img class="gpt" src="img/chatgpt-note-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy"><span><span class="nw">note記事を<wbr>書く</span><span class="nw">プロンプト</span></span></h4><p class="pn">STEP 1と<wbr>同じチャットに<wbr>貼って、<wbr>送ります。<wbr>上で<wbr>書いた<wbr>メモは、<wbr>いちばん下に<wbr>入ります。<wbr>読者を<wbr>変えたいときは、<wbr>貼ってから<span class="nw">書きかえます。</span></p><div class="px"><pre id="p2"><span class="l">あなたは、<wbr>noteで<wbr>有料記事を<wbr>販売している<wbr>ライターです。
+</span><span class="l">さっき<wbr>調べた<wbr>人気記事を<wbr>「構成の<wbr>見本」にして、
+</span><span class="l">【私の<wbr>体験メモ】の<wbr>内容で<wbr>note記事を<wbr>書いてください。
+</span><span class="l">
+</span><span class="l">【やること】
+</span><span class="l n">1. 人気記事の<wbr>「タイトルの<wbr>付け方」<wbr>「見出しの<wbr>流れ」<wbr>「無料部分の<wbr>終わらせ方」を<wbr>確認する
+</span><span class="l n">2. <wbr>その型に<wbr>合わせて、<wbr>私の<wbr>体験で<wbr>新しい<wbr>記事を<wbr>書く
+</span><span class="l n">3. 人気記事の<wbr>文章・例・数字は<wbr>使わない<wbr>（言い回しも<wbr>真似しない）
+</span><span class="l">
+</span><span class="l">【守ること】
+</span><span class="l h">・体験メモにない<wbr>数字や<wbr>エピソードは<wbr>作らない。<wbr>足りないところは<wbr>【要確認：何が<wbr>必要か】と<wbr>書いて<wbr>残す
+</span><span class="l h">・「〜と<wbr>言われています」<wbr>「一般的には」のような、<wbr>ぼかした<wbr>書き方は<wbr>しない
+</span><span class="l h">・「かもしれません」<wbr>「人に<wbr>よりますが」のような、<wbr>逃げの<wbr>言葉は<wbr>使わない
+</span><span class="l h">・結果は<wbr>「私の<wbr>場合」として<wbr>書き、<wbr>同じ<wbr>結果になるとは<wbr>約束しない
+</span><span class="l h">・読者は、<mark><wbr>副業を<wbr>始めたい<wbr>会社員</mark>。<wbr>専門用語は<wbr>使わない
+</span><span class="l">
+</span><span class="l">【出力】
+</span><span class="l h">・タイトル案を<wbr>3つ<wbr>（数字と、<wbr>読んで<wbr>得られることを<wbr>入れる）
+</span><span class="l h">・本文<wbr>（見出しつき、<wbr>3,000字前後）
+</span><span class="l h">・無料部分と<wbr>有料部分の<wbr>境目に<wbr>「――ここから有料――」と<wbr>入れる
+</span><span class="l h">・おすすめの<wbr>価格と、<wbr>ハッシュタグを5つ
+</span><span class="l">
+</span><span class="l">【私の<wbr>体験メモ】
+</span><span class="l h">・やったこと<wbr>：<mark></mark>
+</span><span class="l h">・結果<wbr>：<mark></mark>
+</span><span class="l h">・つまずいたこと<wbr>：<mark></mark></span></pre></div><div class="pb"><button type="button" class="more" aria-expanded="false" aria-controls="p2">全文を見る</button><button type="button" class="cp" data-copy="p2">プロンプトを<wbr>コピー</button></div></div><h3><span class="nw">3行のメモから、</span><span class="nw">できた<wbr>記事</span></h3><ol class="tt"><li class="on"><span>家計簿づけを<wbr>毎日5分にした方法</span></li><li><span>毎日30分の<wbr>家計簿を、<wbr>5分に<span class="nw">減らした手順</span></span></li><li><span>レシートを<wbr>撮って、<wbr>5分で<span class="nw">家計簿を作る方法</span></span></li></ol><p class="small tc">タイトル案は<wbr>3つ出ます。<wbr>1つ目を<span class="nw">選びました。</span></p><article class="art" aria-label="見本の記事"><img src="img/chatgpt-note-guide/eye.webp" width="960" height="502" alt="レシート3枚と、家計簿の表が出ているスマホ" loading="lazy"><div class="ab"><i class="tg b">型：数字と、得られること</i><p class="at"><span class="nw">家計簿づけを</span><span class="nw">毎日5分にした方法</span></p><div class="aw"><span>みほん</span><b>500円</b></div><i class="tg r">メモの「結果」</i><p>家計簿づけに、<wbr>毎日30分かかっていました。<span class="nw">いまは、5分です。</span></p><i class="tg b">型：目次を見せて、無料部分を終わる</i><div class="toc"><b>この記事で分かること</b><ol><li>レシートの<wbr>撮り方</li><li>ChatGPTへの<wbr>頼み方</li><li>読みまちがいの<wbr>見つけ方</li></ol></div></div><div class="ac"><p class="ln"><span>ここから有料</span></p><i class="tg r">メモの「やったこと」</i><h5>1. レシートの撮り方</h5><p>レシートを、<wbr>スマホで<wbr>撮ります。<mark class="yk"><wbr>【要確認：1枚ずつか、<span class="nw">まとめてか】</span></mark></p><h5>2. ChatGPTへの頼み方</h5><p>撮った<wbr>写真を<wbr>送って、<wbr>「家計簿の<span class="nw">表にして」と頼みます。</span></p><i class="tg r">メモの「つまずいたこと」</i><h5>3. 読みまちがいの見つけ方</h5><p>字がうすい<wbr>レシートは、<wbr>金額を<wbr>読みまちがえました。<wbr>うすいものだけ、<wbr>表の<wbr>金額と<span class="nw">見くらべます。</span></p><p class="ht"><span>#AI時短</span> <span>#ChatGPT</span> <span>#家計簿</span> <span>#レシート</span> <span>#時短</span></p></div></article><p class="small">説明用に<wbr>作った<wbr>見本で、<wbr>本文は<wbr>短くしてあります。<wbr>ChatGPTで<wbr>作ると、<wbr>文章は<span class="nw">変わります。</span></p><h3><span class="nw">【要確認】に<wbr>答える</span></h3><p>【要確認】は、<wbr>メモに<wbr>書いていない<wbr>所に<wbr>付く<wbr>印です。<wbr>選んだ<wbr>タイトルと<wbr>一緒に、<span class="nw">同じチャットで送ります。</span></p><div class="bub">タイトルは<wbr>1つ目にします。<wbr>レシートは、<wbr>1枚ずつ<wbr>撮りました。<wbr>【要確認】の<wbr>所を<span class="nw">書きかえてください。</span></div><p>直して<wbr>もらったら、<wbr>最後まで<wbr>読みます。<wbr>していないことが<wbr>書かれていたら、<wbr>そこも<wbr>直して<span class="nw">もらいます。</span></p></section>
+
+<section class="st" id="s3"><p class="no">STEP 3</p><h2><span class="nw">投稿の準備を、</span><span class="nw">頼む</span></h2><div class="pen rev"><div><img src="img/chatgpt-note-guide/pencil.webp" width="1152" height="240" alt="" loading="lazy"><b>ChatGPT</b><b>自分</b></div><ul><li class="b"><span class="nw">noteに</span><span class="nw">入力する</span></li><li class="r"><span class="nw">確かめて、</span><span class="nw">公開する</span></li></ul></div><div class="pc" id="c3"><h4><img class="gpt" src="img/chatgpt-note-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy"><span><span class="nw">投稿の準備を<wbr>頼む</span><span class="nw">プロンプト</span></span></h4><p class="pn">同じチャットに<wbr>貼って、<wbr>送ります。<wbr>価格を<wbr>変えたいときは、<wbr>貼ってから、<wbr>色の<wbr>ついた<wbr>所を<span class="nw">書きかえます。</span></p><div class="px"><pre id="p3"><span class="l">さっき<wbr>作った<wbr>note記事を、<wbr>noteに<wbr>投稿する<wbr>準備をしてください。
+</span><span class="l">
+</span><span class="l">【手順】
+</span><span class="l n">1. note.comを<wbr>開く<wbr>（ログインが<wbr>必要なら、<wbr>私に<wbr>交代してください）
+</span><span class="l n">2. <wbr>「投稿」<wbr>→<wbr>「テキスト」で<wbr>新しい<wbr>記事を<wbr>作る
+</span><span class="l n">3. タイトルと<wbr>本文を<wbr>入力し、<wbr>見出しを<wbr>設定する
+</span><span class="l n">4. 公開設定で<wbr>「有料」を<wbr>選び、<wbr>価格を<wbr>【<mark>500</mark>】円にする
+</span><span class="l n">5. <wbr>「――ここから有料――」の<wbr>位置に、<wbr>有料エリアの<wbr>線を<wbr>合わせる
+</span><span class="l n">6. ハッシュタグを<wbr>入れる
+</span><span class="l">
+</span><span class="l">【条件】
+</span><span class="l h">・「投稿する」<wbr>「公開する」の<wbr>ボタンは<wbr>押さない。<wbr>その手前で<wbr>止めて、<wbr>私に<wbr>確認する
+</span><span class="l h">・それ以外の<wbr>設定は<wbr>変えない</span></pre></div><div class="pb"><button type="button" class="more" aria-expanded="false" aria-controls="p3">全文を見る</button><button type="button" class="cp" data-copy="p3">プロンプトを<wbr>コピー</button></div></div><h3><span class="nw">公開ボタンは、</span><span class="nw">自分で<wbr>押す</span></h3><div class="fig"><div class="pub"><p>公開設定</p><ul><li><span>有料</span><i class="tgl"></i></li><li><span>価格</span><b>500円</b></li><li><span>有料エリア</span><b>目次のあとから</b></li></ul><div class="go"><span>投稿する</span></div></div><p class="small">説明図です。<wbr>実際の<wbr>画面とは、<wbr>見た目が<span class="nw">ちがいます。</span></p></div><div class="ok"><b>公開する<wbr>前に、<wbr>見る<wbr>所</b><ul class="dot"><li>【要確認】が<wbr>残っていない</li><li>数字と<wbr>体験が、<span class="nw">自分のものと合っている</span></li><li>人気記事と、<wbr>文章や<wbr>例が<wbr>似ていない</li><li>価格と、<wbr>有料の<wbr>線の<span class="nw">位置が合っている</span></li></ul></div><p>はじめて<wbr>有料記事を<wbr>出すときは、<wbr>noteに<wbr>本人情報を<wbr>登録します。<wbr>あとから<wbr>自分では<wbr>直せないので、<wbr>まちが<wbr>いがないかを<span class="nw">見てから進めます。</span></p><h3><span class="nw">途中で<wbr>止まったら、</span><span class="nw">自分で<wbr>貼る</span></h3><p>ChatGPTが<wbr>noteを<wbr>動かしていると、<wbr>途中で<wbr>止まることが<wbr>あります。<wbr>そのときは、<wbr>記事を<wbr>コピーして<wbr>自分で<wbr>貼れば、<span class="nw">投稿できます。</span></p><details class="q"><summary>自分で<wbr>貼る<wbr>手順</summary><div class="in"><ol class="nm"><li>ChatGPTが<wbr>書いた<span class="nw">記事をコピーする</span></li><li>いつもの<wbr>ブラウザで<wbr>noteを<wbr>開く</li><li>「投稿」から<wbr><span class="nw">「テキスト」を</span><span class="nw">選んで、貼る</span></li><li><span class="nw">「有料」に</span><wbr>切り替えて、<span class="nw">価格を入れる</span></li><li><span class="nw">「有料エリア設定」で、</span><wbr>線の<span class="nw">位置を決める</span></li><li>見る<wbr>所を<wbr>確かめて、<span class="nw"><span class="nw">「投稿する」を</span>押す</span></li></ol><p>有料の<wbr>設定が<wbr>押せないときは、<wbr>noteの<wbr>設定で、<wbr>電話番号の<wbr>認証が<span class="nw">すんでいるかを見ます。</span></p></div></details><p class="small">ネット上で<wbr>動く<wbr>AI用の<wbr>ブラウザ<wbr><span class="nw">（クラウドブラウザ）は、</span><wbr>noteの<wbr>おすすめの<wbr>環境に<wbr>入っていません<wbr>（2026年12月の<wbr>時点）。<wbr>パソコン用の<span class="nw">アプリで進めます。</span></p></section>
+
+<section id="tips">
+<h2><span class="nw">読まれる<wbr>記事にする、</span><span class="nw">3つの<wbr>ひと工夫</span></h2>
+<ol class="tips"><li><h3><span class="nw">タイトルに、</span><span class="nw">数字と<wbr>結果を<wbr>入れる</span></h3><p>何が<wbr>手に<wbr>入る<wbr>記事なのかが、<wbr>ひと目で<span class="nw">伝わります。</span></p><div class="ba"><p><span>前</span>家計簿を<wbr>AIで<wbr>作ってみた<wbr>話</p><p class="on"><span>後</span><b>家計簿づけを<u class="r"><wbr>毎日5分</u>にした方法</b></p></div><p class="small">数字は、<wbr>体験メモにあるものだけを使います。</p></li>
+<li><h3><span class="nw">無料部分で、</span><span class="nw">目次を<wbr>見せる</span></h3><p>買う<wbr>前に、<wbr>何が<wbr>分かる<wbr>記事なのかが<wbr>伝わります。<wbr>ボタンを<wbr>押して、<wbr>有料の<wbr>線の<wbr>位置を<span class="nw">くらべてみてください。</span></p><div class="cut" id="cut"><div class="cv"><p class="ct"><span class="nw">家計簿づけを</span><span class="nw">毎日5分にした方法</span></p><div class="bk">家計簿づけに、<wbr>毎日30分かかっていました。<span class="nw">いまは、5分です。</span></div><div class="bk"><b>この記事で分かること</b><span>1. レシートの撮り方</span><span>2. ChatGPTへの頼み方</span><span>3. 読みまちがいの見つけ方</span></div><p class="ln" id="ln"><span>ここから有料</span></p><div class="bk"><b>1. レシートの撮り方</b><i style="width:100%"></i><i style="width:92%"></i><i style="width:60%"></i></div><div class="bk"><b>2. ChatGPTへの頼み方</b><i style="width:96%"></i><i style="width:100%"></i><i style="width:44%"></i></div><div class="bk"><b>3. 読みまちがいの見つけ方</b><i style="width:100%"></i><i style="width:72%"></i></div></div><div class="seg" role="group" aria-label="有料の線の位置"><button type="button" data-c="1" aria-pressed="false"><span class="nw">出だしの</span><span class="nw">あと</span></button><button type="button" data-c="2" aria-pressed="true"><span class="nw">目次の</span><span class="nw">あと</span></button><button type="button" data-c="3" aria-pressed="false"><span class="nw">1つ目の</span><span class="nw">やり方の<wbr>あと</span></button></div><div class="say" aria-live="polite"><p hidden>何が<wbr>分かる<wbr>記事なのか、<wbr>読む<wbr>人に<wbr>伝わる<wbr>前に、<span class="nw">有料になります。</span></p><p>何が<wbr>分かるかを<wbr>見てから、<wbr>買うか<wbr>どうかを<wbr>選べます。<wbr>このページの<span class="nw">おすすめです。</span></p><p hidden>中身の<wbr>よさは<wbr>伝わりますが、<wbr>お金を<wbr>払って<wbr>読む<span class="nw">所が減ります。</span></p></div></div></li>
+<li><h3><span class="nw">同じ<wbr>テーマで、</span><span class="nw">続けて<wbr>出す</span></h3><p>1本読んだ<wbr>人が、<wbr>ほかの<wbr>記事も<wbr>見つけやすくなります。<wbr>急が<wbr>ずに、<span class="nw">1本ずつ出します。</span></p><ul class="stk"><li>家計簿づけを<wbr>毎日5分にした方法</li><li>買い物メモを、<wbr>ChatGPTと<wbr>作る<wbr>方法</li><li>1週間の<wbr>献立を、<wbr>10分で<wbr>決める<wbr>方法</li></ul><p class="small">3つとも、<wbr>説明用に<wbr>作った<span class="nw">タイトルです。</span></p></li></ol>
+</section>
+
+<section id="check">
+<h2><span class="nw">始める<wbr>前に、</span><span class="nw">確かめること</span></h2>
+<h3 class="bar">noteの決まり</h3>
+<p>機械的に<wbr>大量の<wbr>記事を<wbr>投稿すると、<wbr>noteの<wbr>アカウントが<wbr>止まることが<wbr>あります。<wbr>1本ずつ、<wbr>自分で<wbr>読んでから<span class="nw">公開します。</span></p>
+<p>人の<wbr>記事を<wbr>写すことと、<wbr>売上を<wbr>見せて<wbr>買うように<wbr>あおることは、<a href="https://terms.help-note.com/hc/ja/articles/44943817565465" target="_blank" rel="noopener"><wbr>noteの<wbr>規約</a>で<span class="nw">禁止されています。</span></p>
+<p class="small">続けて<wbr>売る<wbr>人は、<wbr><span class="nw">「特定商取引法」の</span><wbr>表示がいることが<wbr>あります。<a href="https://www.help-note.com/hc/ja/articles/360008947533" target="_blank" rel="noopener"><wbr>noteの<wbr>説明</a>を<wbr>見て、<wbr>くわしくは<wbr>専門家に<span class="nw">確認してください。</span></p>
+<h3 class="bar">会社のきまり</h3>
+<p>就業規則で<wbr>副業が<wbr>どうなっているか、<wbr>届け出がいるかを<span class="nw">見ておきます。</span></p>
+<h3 class="bar">確定申告</h3>
+<p>会社員の<wbr>場合、<wbr>副業の<wbr>所得が<wbr>年間20万円を<wbr>超えたら<wbr>確定申告、<wbr>が<wbr>目安です。<wbr>所得は、<wbr>売上から、<wbr>かかった<wbr>費用を<span class="nw">引いた額です。</span></p>
+<p class="small">20万円以下でも、<wbr>住民税の<wbr>申告が<wbr>必要な<wbr>場合が<wbr>あります。<wbr>くわしくは、<wbr>税務署などの<wbr>窓口や、<wbr>専門家に<span class="nw">確認してください。</span></p>
+</section>
+
+<section id="qa">
+<h2><span class="nw">よくある<wbr>質問</span></h2>
+<details class="q"><summary>文章を<wbr>書くのが<wbr>苦手でも<wbr>大丈夫？</summary><div class="in"><p>記事を<wbr>書くのは<wbr>ChatGPTです。<wbr>自分で<wbr>書くのは、<wbr>3行のメモと、<span class="nw">【要確認】の答えです。</span></p></div></details>
+<details class="q"><summary>お金は<wbr>かかる？</summary><div class="in"><p>noteの<wbr>登録と<wbr>投稿は<wbr>無料です。<wbr>売れたときに<wbr>手数料が<wbr>引かれ、<wbr>振り込みのときに<span class="nw">270円かかります。</span></p><p>ChatGPTは、<wbr>無料プランでも<wbr>記事を<wbr>書けます。<wbr>noteを<wbr>動かす作業も、<wbr>パソコン用の<wbr>アプリなら<wbr>無料プランで<wbr>使えますが、<wbr>使える量は<wbr>少なめです。<wbr>僕は<wbr>Plusを<span class="nw">使っています。</span></p></div></details>
+<details class="q"><summary>AIで<wbr>書いた<wbr>記事を<wbr>売っても<wbr>いい？</summary><div class="in"><p>noteにも、<wbr>AIで<wbr>書くのを<wbr>手伝う<wbr>機能が<wbr>あります。<wbr>人の<wbr>文章は<wbr>写さず、<wbr>自分の<wbr>体験で<wbr>書いて、<wbr>最後まで<wbr>読んでから<span class="nw">公開します。</span></p></div></details>
+<details class="q"><summary>スマホだけでも<wbr>できる？</summary><div class="in"><p>このページの<wbr>手順は、<wbr>パソコンで<wbr>進めます。<wbr>noteを<wbr>調べるのも、<wbr>noteに<wbr>入力するのも、<wbr>パソコン用の<wbr>アプリを<wbr>使うからです。<wbr>体験メモは、<wbr>スマホで<wbr>先に<span class="nw">書いておけます。</span></p></div></details>
+</section>
+
+<section class="end">
+<h2><span class="nw">まずは、<wbr>3行のメモから</span></h2>
+<p>やったこと、<wbr>結果、<wbr>つまずいたこと。<wbr>パソコンを<wbr>開く<wbr>前に、<wbr>メモだけ先に<span class="nw">書いておくこともできます。</span></p>
+<a class="big" href="#memo">メモを書きに行く</a>
+</section>
+
+<!--lg--><aside class="lg lg-end"><p class="lg-q">ほかの始め方も知りたい方へ</p><a class="lg-a" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener"><img src="img/line-gift/guide.webp" width="1200" height="675" alt="ここで特別なご案内です。公式LINEで5大特典を無料プレゼント。5大特典を受け取る" decoding="async"></a><div class="lg-list"><div class="lg-i"><span class="lg-n">1</span><span>いま一番始めやすい<wbr>AIマネタイズ手法</span></div><div class="lg-i"><span class="lg-n">2</span><span>ChatGPT収益化<wbr>プロンプト3選</span></div><div class="lg-i"><span class="lg-n">3</span><span>AIマネタイズ<wbr>神テンプレート</span></div><div class="lg-i"><span class="lg-n">4</span><span>マネタイズのための<wbr>生成AIツール3選</span></div><div class="lg-i"><span class="lg-n">5</span><span>AI×SNSで収益を生む<wbr>リアル事例</span></div></div><a class="lg-a" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener"><img src="img/line-gift/button.webp" width="1200" height="480" alt="気になる方は受け取ってください。ここをタップで受け取る" decoding="async"></a></aside><!--/lg-->
+<div class="last"><p>成果や収益を保証するものではありません</p><p>税金や会社のきまりは、状況によって異なります</p></div>
+</main>
+<script>
+(function(){
+  function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  function id(x){return document.getElementById(x)}
+  function keep(k,v){try{if(v===undefined)return sessionStorage.getItem('cng-'+k)||'';sessionStorage.setItem('cng-'+k,v)}catch(e){return ''}}   // 読みこみ直しても消えないように。タブを閉じると消える
+
+  // テーマ選び：選んだものが、1つ目のプロンプトに入る
+  var tm=document.querySelector('#p1 mark'),chips=all('.th button'),own=id('own');
+  function theme(){
+    var v=own.value.trim(),on=chips.filter(function(b){return b.getAttribute('aria-pressed')==='true'})[0];
+    if(v)chips.forEach(function(b){b.setAttribute('aria-pressed','false')});
+    else if(!on){on=chips[0];on.setAttribute('aria-pressed','true')}
+    tm.textContent=v||on.textContent;
+  }
+  chips.forEach(function(b){b.addEventListener('click',function(){chips.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});own.value='';theme()})});
+  own.addEventListener('input',theme);
+
+  // 3行のメモ：書いたことが、2つ目のプロンプトの最後に入る
+  var slots=all('#p2 mark').slice(-3),msg=id('in-ok');
+  [1,2,3].forEach(function(n){
+    var t=id('m'+n),min=Math.max(t.offsetHeight||34,Math.round(t.scrollHeight/34)*34);t.style.height=min+'px';   // 例の文が3行になる細い画面でも、下に隠れないように
+    function put(){
+      var v=t.value.replace(/\s*\n\s*/g,' ').trim();slots[n-1].textContent=v;keep(n,t.value);
+      t.style.height='auto';t.style.height=Math.max(min,Math.round(t.scrollHeight/34)*34)+'px';
+      var c=slots.filter(function(s){return s.textContent}).length,m=c?(c===3?'3つとも、下のプロンプトに入りました':'下のプロンプトに入りました（あと'+(3-c)+'つ）'):'';
+      if(msg.textContent!==m)msg.textContent=m;
+    }
+    t.value=keep(n);t.addEventListener('input',put);if(t.value)put();
+  });
+
+  // 有料の線：ボタンで位置を変えて、くらべる
+  var ln=id('ln'),bk=all('#cut .bk'),seg=all('.seg button'),say=all('.say p');
+  seg.forEach(function(b,i){b.addEventListener('click',function(){
+    bk[i].parentNode.insertBefore(ln,bk[i].nextSibling);
+    seg.forEach(function(x,k){x.setAttribute('aria-pressed',k===i?'true':'false');say[k].hidden=k!==i});
+  })});
+
+  // プロンプト：はじめは数行だけ見せる
+  all('.px').forEach(function(x){
+    var b=x.parentNode.querySelector('.more');
+    x.classList.add('clip');
+    b.addEventListener('click',function(){
+      var shut=x.classList.toggle('clip');
+      b.textContent=shut?'全文を見る':'閉じる';b.setAttribute('aria-expanded',shut?'false':'true');
+      if(shut&&x.parentNode.getBoundingClientRect().top<0){
+        var r=document.documentElement.style;r.scrollBehavior='auto';x.parentNode.scrollIntoView();r.scrollBehavior='';
+      }
+    });
+  });
+
+  // コピー
+  all('button[data-copy]').forEach(function(b){
+    var label=b.innerHTML,t;
+    b.setAttribute('aria-live','polite');
+    b.addEventListener('click',function(){
+      var text=id(b.dataset.copy).textContent;
+      function done(ok){
+        b.innerHTML=ok?(b.dataset.done||'コピーしました'):'長押しで<wbr>コピー';b.classList.toggle('done',ok);
+        if(!ok){var x=id(b.dataset.copy);if(x.hidden){x.hidden=false;b.innerHTML=label}else if(x.parentNode.classList.contains('clip'))x.parentNode.parentNode.querySelector('.more').click()}   // 長押しで選べるように、全文を出す
+        clearTimeout(t);t=setTimeout(function(){b.innerHTML=label;b.classList.remove('done')},2500);
+      }
+      function old(){
+        var a=document.createElement('textarea'),ok=false;a.value=text;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+        document.body.appendChild(a);a.select();a.setSelectionRange(0,text.length);try{ok=document.execCommand('copy')}catch(e){}a.remove();done(ok);
+      }
+      if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true)},old);else old();
+    });
+  });
+})();
+</script>
+</body>
+</html>
