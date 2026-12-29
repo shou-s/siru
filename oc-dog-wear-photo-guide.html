@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>しょう式 ChatGPTで作る 犬服の着用写真 副業マニュアル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@900&text=0123456789&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Noto+Sans+JP:wght@400;700&family=Zen+Maru+Gothic:wght@900&display=swap" rel="stylesheet">
+<style>
+/* 見本の服と同じ色でそろえる：しまの布（青と生成り）、革のラベル（STEP）、だいだいの縫い目、星のワッペン（番号）、下げ札（コピーする文） */
+:root{
+  --cloth:#26345B; --thread:#E6E6E3; --navy:#13294D; --ink:#1B2230; --sub:#565E6D; --card:#FFFDF8; --ecru:#F6EEDD; --rule:#E3D9C4;
+  --leather:#7B4A29; --stitch:#EA7527; --act:#B4470B; --act-d:#752C04; --gold:#F5B92F; --mark:#FFE391; --sky:#E8F0FA;
+  --body:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+  --head:"M PLUS Rounded 1c","Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;
+  --slab:"Alfa Slab One","Rockwell","Georgia",serif;
+  --st:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='4'%3E%3Crect x='3' y='.6' width='11' height='2.800' rx='1.400' fill='%23EA7527'/%3E%3C/svg%3E");
+  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20.0 5.2 26.0 12.7 35.0 16.1 29.7 24.2 29.3 33.8 20.0 31.2 10.7 33.8 10.3 24.2 5.0 16.1 14.0 12.7z' fill='%23F5B92F' stroke='%23F5B92F' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M20.0 4.4 26.4 12.2 35.8 15.9 30.4 24.4 29.8 34.4 20.0 31.9 10.2 34.4 9.6 24.4 4.2 15.9 13.6 12.2z' fill='none' stroke='%23FFFBEF' stroke-width='1.200' stroke-dasharray='2.600 2.400' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:linear-gradient(90deg,var(--cloth) 12px,transparent 12px calc(100% - 12px),var(--cloth) calc(100% - 12px)),var(--cloth) repeating-linear-gradient(90deg,transparent 0 13px,var(--thread) 13px 14.5px,transparent 14.5px 15px);font-family:var(--body);font-size:16px;line-height:1.8}
+main{max-width:560px;margin:0 auto;padding:12px 12px 36px}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+p{margin:0 0 12px}
+ul,ol,dl{list-style:none;margin:0;padding:0}
+dd,figure{margin:0}
+i,u{font-style:normal;text-decoration:none}
+button,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation;cursor:pointer}
+p,li,dt,dd,summary,h1,h2,h3,h4,a,b,button,span,label,div,figcaption{line-break:strict;word-break:keep-all;overflow-wrap:anywhere}
+p,li,dd{text-wrap:pretty}
+a{color:inherit;text-decoration-color:var(--stitch);text-decoration-thickness:2px;text-underline-offset:4px}
+.nw{display:inline-block;text-indent:0}
+h1,h2,h3,h4{font-family:var(--head);font-weight:900;font-feature-settings:"palt";letter-spacing:.03em;text-wrap:balance;margin:0;color:var(--navy)}
+h1{font-size:28px;line-height:1.5;margin-bottom:14px}
+h2{font-size:24px;line-height:1.45;margin-bottom:16px}
+h3{position:relative;font-size:19px;line-height:1.5;margin:34px 0 10px;padding-bottom:9px;background:var(--st) repeat-x -3px 100%}
+.small{font-size:13px;line-height:1.7;color:var(--sub)}
+section{background:var(--card);border-radius:7px;padding:28px 18px 26px;margin-top:14px;scroll-margin-top:12px;box-shadow:0 2px 5px rgba(8,22,50,.42)}
+section>:last-child{margin-bottom:0}
+.cover{display:block;width:100%;border-radius:7px;box-shadow:0 2px 5px rgba(8,22,50,.42)}
+.wait{aspect-ratio:1;display:grid;place-content:center;gap:4px;text-align:center;border:3px dashed var(--stitch);background:var(--ecru);padding:20px}
+.wait span{font-size:14px;color:var(--sub)}
+.gpt{width:24px;height:24px;mix-blend-mode:multiply}
+.ic{width:25px;height:25px;fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sr{display:inline-grid;place-items:center;width:42px;height:42px;flex:none;padding-top:3px;background:var(--star) 50%/100% no-repeat;font:400 16px/1 var(--slab);color:#4A2508}
+
+/* はじめの図：2枚から1枚ができる */
+.hero{position:relative;display:grid;grid-template-columns:calc((100% - 54px)/3) 1fr;grid-template-rows:1fr 1fr;gap:24px 30px;margin:36px 0 14px}
+.hero>div{position:relative}
+.hero .big{grid-column:2;grid-row:1/3;align-self:center}
+.hero img{width:100%;border-radius:5px;box-shadow:0 0 0 3px #fff,0 3px 9px rgba(20,30,50,.38)}
+.hero b{position:absolute;left:-6px;top:-20px;padding:3px 8px;border-radius:4px;background:var(--leather);color:#FFF3DD;font-size:12px;line-height:1.5}
+.hero .big b{left:-7px;top:-24px;padding:4px 11px;background:var(--navy);color:#fff;font-size:14px}
+.ar{position:absolute;left:calc((100% - 54px)/3 + 7px);top:50%;width:0;margin-top:-13px;border:solid transparent;border-width:13px 0 13px 15px;border-left-color:var(--stitch)}
+.who li{position:relative;padding:12px 0 12px 38px;line-height:1.7;background:var(--st) repeat-x 0 100%}
+.who li:last-child{background:none;padding-bottom:0}
+.who li::before{content:"";position:absolute;left:0;top:11px;width:27px;height:27px;background:var(--star) 50%/100% no-repeat}
+
+/* 僕の場合 */
+.me{padding-top:0;overflow:hidden;background:var(--ecru)}
+.prof{display:flex;gap:14px;align-items:center;margin:0 -18px 22px;padding:15px 18px 17px;background:var(--navy) var(--st) repeat-x 0 calc(100% - 5px);color:#fff}
+.prof img{width:74px;height:74px;border-radius:50%;flex:none;border:3px solid var(--gold)}
+.prof b{display:block;font:900 18px/1.5 var(--head);color:#FFD778;letter-spacing:.04em}
+.prof span{display:block;font-size:14px;line-height:1.6}
+.ask{margin:0 0 20px}
+.ask p{position:relative;margin:0;padding:16px 18px;border-radius:16px;background:#fff;font-weight:700;font-size:17.5px;line-height:1.7;box-shadow:0 1px 3px rgba(80,55,20,.28)}
+.ask p::after{content:"";position:absolute;left:26px;top:100%;margin-top:-1px;border:solid transparent;border-width:13px 13px 0 0;border-top-color:#fff}
+.ask>span{display:block;padding:14px 0 0 8px;font-size:13px;line-height:1.6;color:#5E5340}
+.now{padding:13px 16px 14px;border-radius:7px;background:var(--navy);color:#fff}
+.now b{color:#FFD778;font-size:14px;line-height:1.6}
+.now p{margin:0;font-weight:700}
+
+/* 4ステップの一覧 */
+.ov{margin:0 0 16px}
+.ov li+li{background:var(--st) repeat-x 0 0}
+.ov a{display:grid;grid-template-columns:42px 1fr 66px;gap:12px;align-items:center;padding:11px 0;text-decoration:none;font-weight:700;font-size:17px;line-height:1.5}
+.ov li:first-child a{padding-top:0}
+.ov img,.gi{width:66px;height:66px;border-radius:5px}
+.gi{display:grid;place-items:center;background:var(--ecru)}
+.ov .gi .gpt{width:38px;height:38px}
+
+/* STEPの見出し：布にぬいつけた、革のラベル */
+.st{padding-top:0;margin-top:24px;overflow:hidden}
+.lb{position:relative;margin:0 -18px 24px}
+.lb img{width:100%}
+.lb>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.lb p{margin:0;font:400 min(4.300vw,24px)/1.2 var(--slab);letter-spacing:.07em;color:#FFDFA8;text-shadow:0 1px 1px rgba(52,24,6,.7)}
+.lb h2{margin:0;font-size:min(5.700vw,32px);line-height:1.4;color:#fff;text-shadow:0 1px 2px rgba(52,24,6,.75)}
+.st>h3:nth-child(2){margin-top:0}
+
+/* 写真2枚 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;scroll-margin-top:16px}
+.two img{width:100%;border-radius:5px;box-shadow:0 2px 7px rgba(20,30,50,.32);-webkit-touch-callout:default}
+.tag{display:flex;align-items:center;gap:5px;margin:0 0 7px;font-weight:700;line-height:1.4}
+.tag .sr{width:34px;height:34px;font-size:13px}
+.ck{padding-top:10px}
+.ck li,.ck2 li{position:relative;padding:2px 0 2px 24px;font-size:14.5px;line-height:1.6}
+.ck li::before,.ck2 li::before{content:"";position:absolute;left:1px;top:5px;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8.600 6.300 13 14 3.400' fill='none' stroke='%23B4470B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.nt{margin:16px 0;padding:13px 16px;border-radius:6px;background:var(--sky);font-size:15px;line-height:1.75}
+.nt b{display:block;color:var(--navy);line-height:1.6}
+.nt p{margin:2px 0 0}
+
+/* 練習用の写真を作った文（開け閉め） */
+.mk{margin:14px 0 18px}
+.mk summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;padding:10px 18px 10px 16px;border:2px solid var(--navy);border-radius:7px;background:#fff;color:var(--navy);font-weight:700;font-size:16px;line-height:1.5;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.mk summary::-webkit-details-marker{display:none}
+.mk summary::after{content:"";flex:none;width:11px;height:11px;margin-top:-5px;border:solid var(--stitch);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.mk[open] summary::after{margin-top:6px;transform:rotate(225deg)}
+summary:focus-visible{outline:3px solid #2F7BE0;outline-offset:2px}
+
+/* 付け方の図 */
+.fig{margin:14px 0;padding:18px 14px 12px;border-radius:7px;background:var(--ecru)}
+.fig>.small{margin:12px 0 0}
+.chat{max-width:300px;margin:0 auto;padding:12px 13px 10px;border:2px solid var(--ink);border-radius:22px;background:#fff}
+.chat ul{display:flex;gap:12px}
+.chat li{position:relative;width:78px}
+.chat li img{width:100%;border-radius:10px}
+.chat li i,.say3 li::before{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--act);color:#fff;font:400 14px/1 var(--slab)}
+.chat li i{position:absolute;right:-8px;top:-8px;box-shadow:0 0 0 2px #fff}
+.chat p{margin:9px 2px 6px;font-size:13.5px;line-height:1.65}
+.bar{display:flex;justify-content:space-between;align-items:center}
+.plus,.go{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:21px;line-height:1}
+.plus{background:#fff;box-shadow:0 0 0 3px var(--stitch)}
+.go{background:var(--ink);color:#fff;font-size:18px}
+.say3{counter-reset:n;display:grid;gap:9px;max-width:300px;margin:16px auto 0}
+.say3 li{counter-increment:n;display:grid;grid-template-columns:27px 1fr;gap:10px;align-items:center;font-weight:700;font-size:15px;line-height:1.5}
+.say3 li::before{content:counter(n)}
+
+/* 服にあるものを選ぶ・書く */
+.th{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.th button{min-height:44px;padding:8px 14px;border:2px solid #B9B3A4;border-radius:7px;background:#fff;font-size:15px;font-weight:700;line-height:1.4}
+.th [aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.own{display:block;margin-bottom:18px;font-size:14px;font-weight:700;line-height:1.6}
+.own input{display:block;width:100%;height:48px;margin-top:5px;padding:0 13px;border:2px solid #B9B3A4;border-radius:7px;background:#fff;font-size:16px;font-weight:400;-webkit-appearance:none;appearance:none}
+.own input::placeholder{color:#6B7079;opacity:1}
+.own input:focus{outline:0;border-color:var(--act)}
+
+/* コピーする文：下げ札 */
+.pc{position:relative;margin:30px 0 16px;padding:40px 16px 18px;border-radius:9px;background:#FFF3D3;box-shadow:0 0 0 1.5px #D9BC82,0 4px 10px -3px rgba(90,60,10,.4);scroll-margin-top:30px}
+.pc::before{content:"";position:absolute;left:50%;top:12px;width:20px;height:20px;margin-left:-10px;border:4px solid #C08A3A;border-radius:50%;background:var(--card);box-shadow:inset 0 1px 2px rgba(60,35,0,.45),0 1px 1px rgba(60,35,0,.35)}
+.pc::after{content:"";position:absolute;left:50%;top:-16px;width:3px;height:36px;margin-left:-1.5px;border-radius:2px;background:var(--stitch)}
+.pc h4{display:flex;gap:9px;align-items:center;font-size:17.5px;line-height:1.45}
+.pc .gpt,.pc .ic{flex:none}
+.pn{margin:9px 0 0;font-size:14px;line-height:1.7}
+.px{margin-top:11px;background:#fff;border-radius:6px}
+pre{margin:0;padding:13px 14px;font:15.5px/1.85 var(--body);white-space:pre-wrap;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:2px 3px;margin:0 -1px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.l{display:block}
+#p3 .l+.l{margin-top:5px}
+.l.h{padding-left:1em;text-indent:-1em}
+.cp,.big:is(a),.open{display:block;width:100%;padding:13px 6px;border:0;border-radius:7px;background:var(--act);color:#fff;font-weight:700;font-size:16.5px;line-height:1.5;box-shadow:0 4px 0 var(--act-d);text-align:center;text-decoration:none}
+.cp{margin-top:13px}
+.cp:active,.big:is(a):active{transform:translateY(3px);box-shadow:0 1px 0 var(--act-d)}
+.cp.done{background:var(--navy);box-shadow:0 4px 0 #050D1C}
+.open{display:flex;align-items:center;justify-content:center;gap:9px;margin:16px 0 10px;padding:11px 6px;border:2px solid var(--navy);background:#fff;color:var(--navy);box-shadow:none}
+button:focus-visible,a:focus-visible{outline:3px solid #2F7BE0;outline-offset:2px}
+.full{margin:12px -18px 18px}
+.full img{width:100%}
+
+/* ちがいをさがす */
+.gm{margin:14px -18px 0;background:var(--ecru);padding:14px 0 16px}
+.gm figure+figure{margin-top:12px}
+.gm figcaption{width:fit-content;margin:0 0 7px 14px;padding:2px 11px;border-radius:4px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;line-height:1.7}
+.gm .ng{background:var(--act)}
+.ph{position:relative;overflow:hidden}
+.ph img{width:100%}
+.rg{position:absolute;margin:0;padding:0;border:0;background:none}
+.rg svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;overflow:visible;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.rg ellipse{fill:none;stroke:#F0290E;stroke-width:4;vector-effect:non-scaling-stroke}
+.rg.on svg{opacity:1}
+button.rg:focus-visible{outline-offset:-3px}
+.fd{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 14px 0}
+.fd li{display:grid;place-items:center;min-height:62px;padding:6px 2px;border:2px dashed #C9BC9D;border-radius:7px;font-weight:700;font-size:14.5px;line-height:1.45;text-align:center;color:#7A6E55}
+.fd span{display:none}
+.fd .nw{display:block}
+.fd .on{border-style:solid;border-color:var(--act);background:#fff;color:var(--act-d)}
+.fd .on b{display:none}
+.fd .on span{display:block}
+.gb{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;margin:12px 14px 0}
+.gb p{margin:0;font-weight:700;font-size:15px;line-height:1.6}
+.gb button{flex:none;min-height:44px;padding:8px 16px;border:2px solid var(--navy);border-radius:7px;background:#fff;color:var(--navy);font-weight:700;font-size:14.5px;line-height:1.4}
+.gb button[disabled]{display:none}
+.ck2{display:grid;gap:6px}
+.ck2 li{padding:9px 12px 9px 40px;border-radius:6px;background:var(--ecru);font-size:16px;font-weight:700}
+.ck2 li::before{left:13px;top:13px}
+
+/* お店のページの図 */
+.shop{margin:14px 0 0;padding:18px 16px 16px;border-radius:7px;background:var(--ecru)}
+.pg{max-width:264px;margin:0 auto;padding:0 12px 16px;border-radius:12px;background:#fff;box-shadow:0 2px 9px rgba(60,45,15,.32)}
+.sn{display:flex;align-items:center;gap:7px;margin:0 -12px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.4;color:var(--sub)}
+.sn i{width:15px;height:11px;background:linear-gradient(var(--sub) 0 0) 0 0/100% 2px no-repeat,linear-gradient(var(--sub) 0 0) 0 50%/100% 2px no-repeat,linear-gradient(var(--sub) 0 0) 0 100%/100% 2px no-repeat}
+.mn{position:relative;margin:0 -12px}
+.mn img{width:100%}
+.cap{display:block;padding:8px 12px 7px;border-bottom:1px solid var(--rule);font-weight:700;font-size:13px;line-height:1.6}
+.pin{position:absolute;right:-9px;top:-9px;display:grid;place-items:center;width:28px;height:28px;padding-top:2px;background:var(--star) 50%/100% no-repeat;font:400 11px/1 var(--slab);color:#5A2F0C;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.mn .p3{left:186px;right:auto;top:auto;bottom:5px}
+.tn{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 11px}
+.tn li{position:relative;aspect-ratio:1;border-radius:5px;background:#EFEBE2}
+.tn img{border-radius:5px}
+.tn .on{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--navy)}
+.pg .nm{margin:0 0 7px;font-weight:700;font-size:15px;line-height:1.5}
+.pg u{display:block;height:7px;margin-top:7px;border-radius:4px;background:#E6E1D5}
+.pg u:last-child{width:62%}
+.pl{counter-reset:n;display:grid;gap:7px;max-width:290px;margin:18px auto 0}
+.pl li{counter-increment:n;display:grid;grid-template-columns:32px 1fr;gap:8px;align-items:center;font-weight:700;font-size:15px;line-height:1.55}
+.pl li::before{content:counter(n);display:grid;place-items:center;width:32px;height:32px;padding-top:2px;background:var(--star) 50%/100% no-repeat;font:400 12.5px/1 var(--slab);color:#5A2F0C}
+
+.shop .small{max-width:290px;margin:12px auto 0}
+
+/* 仕事の見つけ方 */
+.mini{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:start;margin:4px 0 0;padding:14px 15px;border-radius:7px;background:var(--ecru)}
+.mini img{width:54px;height:54px;border-radius:50%;border:2.5px solid var(--gold)}
+.mini b{display:block;font:900 15px/1.5 var(--head);color:var(--act-d)}
+.mini p{margin:0;font-size:15px;line-height:1.7}
+.way{counter-reset:n}
+.way>li{counter-increment:n;padding:14px 0 4px}
+.way>li+li{margin-top:14px;padding-top:20px;background:var(--st) repeat-x 0 0}
+.way h4{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:18px;line-height:1.5}
+.way h4::before{content:counter(n);display:grid;place-items:center;flex:none;width:38px;height:38px;padding-top:3px;background:var(--star) 50%/100% no-repeat;font:400 14px/1 var(--slab);color:#5A2F0C}
+.job{margin:14px -18px 18px;padding:14px 0;background:var(--ecru)}
+.jh{width:fit-content;margin:0 0 7px 14px;padding:2px 11px;border-radius:4px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;line-height:1.7}
+.hl{position:absolute;border:2.5px solid #F0290E;border-radius:6px}
+.jn{margin:15px 18px 0;color:var(--navy);font-weight:700;font-size:17px;line-height:1.5}
+.dots{display:block;width:calc(100% - 36px);margin:10px 18px 7px}
+.dots path{fill:none;stroke:#9DB4D3;stroke-width:9.5;stroke-linecap:round}
+.dots .s{fill:var(--stitch);stroke:var(--stitch);stroke-width:2;stroke-linejoin:round}
+.job .small{margin:0 18px}
+
+#check h3{font-size:18px;margin-top:26px}
+.end{text-align:center;background:var(--card) var(--st) repeat-x 0 9px}
+.end p{text-align:left}
+.end .big{margin-top:18px}
+.last{width:fit-content;margin:24px auto 0;padding:8px 16px;border-radius:7px;background:var(--card);font-size:13px;line-height:1.9;text-align:center}
+.last p{margin:0}
+
+@media(max-width:359px){
+  h1{font-size:24.5px}h2{font-size:21.500px}h3{font-size:17.500px}
+  section{padding-left:15px;padding-right:15px}
+  .lb,.full,.gm,.prof,.job{margin-left:-15px;margin-right:-15px}
+  .hero{grid-template-columns:calc((100% - 48px)/3) 1fr;gap:22px 26px}.ar{left:calc((100% - 48px)/3 + 5px)}.hero b{font-size:11px;padding:2px 6px}.hero .big b{font-size:13px}
+  .two{gap:11px}.ck li{font-size:13.5px}
+  .ov a{font-size:16px;gap:9px}
+  .fd li{font-size:13px}.fd{gap:6px;margin:14px 10px 0}
+  .ask p{font-size:16.500px;padding:14px 15px}
+  .jn,.job .small{margin-left:15px;margin-right:15px}.dots{width:calc(100% - 30px);margin-left:15px;margin-right:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+<style id="lg-css">
+.lg{box-sizing:border-box;width:100%;max-width:560px;margin:28px auto!important;padding:0 14px;text-align:center;color:#1b2648;font-size:16px;line-height:1.8}
+.lg .lg-a{display:block;margin:0;padding:0;border:0;background:none;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.lg .lg-a img{display:block;width:100%;max-width:100%;height:auto;margin:0;padding:0;border:0;border-radius:14px;box-shadow:0 6px 20px rgba(90,70,20,.2)}
+.lg .lg-tap{margin:10px 0 0;font-size:14px;line-height:1.6;font-weight:700;color:#5d5540}
+.lg .lg-list{box-sizing:border-box;margin:18px 0;padding:6px 16px;background:#fff;border:2px solid #dcc387;border-radius:14px;text-align:left}
+.lg .lg-i{display:flex;gap:12px;align-items:center;margin:0;padding:11px 0;border-bottom:1px dashed #e4d6b2;font-size:15px;line-height:1.5;font-weight:700;color:#1b2648;word-break:keep-all;letter-spacing:0}
+.lg .lg-i:last-child{border-bottom:0}
+.lg .lg-n{flex:none;width:30px;height:30px;border-radius:50%;background:#9a6d17;color:#fff;font-size:14px;line-height:30px;text-align:center}
+.lg .lg-q{display:inline-block;margin:0 0 14px;padding:4px 18px;border-radius:12px;background:#fffdf6;font-size:18px;line-height:1.6;font-weight:800;color:#1b2648}
+.lg .lg-tap{display:inline-block;padding:2px 12px;border-radius:999px;background:#fffdf6}
+</style>
+</head>
+<body>
+<main>
+<header><img class="cover" src="img/dog-wear-photo-guide/cover.webp" width="1080" height="1080" alt="しょう式 ChatGPTで作る 犬服の着用写真 副業マニュアル。写真2枚から4ステップ"></header>
+<!--lg--><aside class="lg lg-top"><a class="lg-a" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener"><img src="img/line-gift/top.webp" width="1200" height="480" alt="電気工事士がゼロから始めたAIマネタイズの教科書。5大特典を無料プレゼント。特典を受け取る" decoding="async"></a><p class="lg-tap">タップで受け取れます</p></aside><!--/lg-->
+
+<section class="first">
+<h1><span class="nw">犬の<wbr>写真と、<wbr>服の<wbr>写真。</span><span class="nw">この2枚から、</span><span class="nw">着ている<wbr>写真を<wbr>作ります</span></h1>
+<p>犬の<wbr>服は、<wbr>着ているところが<wbr>見えると、<wbr>着たときの<wbr>感じが<wbr>すぐ<wbr>伝わります。<wbr>でも、<wbr>服が<wbr>増える<wbr>たびに<wbr>犬に<wbr>着せて<wbr>撮るのは、<span class="nw">お店には大変です。</span></p>
+<p>その写真を<wbr>ChatGPTで<wbr>作って、<wbr>お店に<wbr>届けるのが、<wbr>この副業です。<wbr>使うのは、<wbr>写真2枚と、<wbr>コピーできる<wbr>プロンプト<wbr>（AIへの<span class="nw">お願いの文）です。</span></p>
+<figure class="hero"><div><img src="img/dog-wear-photo-guide/t-dog.webp" width="400" height="400" alt="犬の写真"><b>1枚目</b></div><div><img src="img/dog-wear-photo-guide/t-flat.webp" width="400" height="400" alt="服の写真"><b>2枚目</b></div><div class="big"><img src="img/dog-wear-photo-guide/wear.webp" width="1080" height="1080" alt="紺色のしま柄の服を着た、柴犬の写真"><b>できた写真</b></div><i class="ar"></i></figure>
+<p class="small">3枚とも、<wbr>ChatGPTで<span class="nw">作った写真です。</span></p>
+</section>
+
+<section>
+<h2><span class="nw">こんな<wbr>人向けです</span></h2>
+<ul class="who"><li>犬を<wbr>飼っていて、<wbr>犬の<wbr>服を<span class="nw">見るのが好き</span></li><li>ネットショップを<wbr>手伝う<span class="nw">仕事に、興味がある</span></li><li>ChatGPTで、<wbr>画像を<span class="nw">作ってみたことがある</span></li></ul>
+</section>
+
+<section class="me">
+<div class="prof"><img src="img/dog-wear-photo-guide/shou.webp" width="480" height="480" alt="しょう" loading="lazy"><div><b>僕の場合</b><span>電気工事士として<wbr>働きながら、<wbr>AIの<wbr>副業に<wbr>取り組んでいます</span></div></div>
+<h2><span class="nw">きっかけは、</span><span class="nw">姉からの<wbr>頼みでした</span></h2>
+<div class="ask"><p>犬が<wbr>実際に<wbr>着ると、<wbr>どんな<wbr>感じになるか、<wbr>AIで<span class="nw">作ってほしい</span></p><span>姉<wbr>（ペットブランドの<wbr>ネットショップを<wbr>経営）</span></div>
+<p>そう<wbr>言われて<wbr>作ったのが、<span class="nw">始まりです。</span></p>
+<div class="now"><b>そのあと</b><p>僕が<wbr>作ってからは、<wbr>参考画像として、<wbr>お店の<wbr>サイトにも<span class="nw">載せています。</span></p></div>
+</section>
+
+<section>
+<h2><span class="nw">作って、<wbr>見せるまで</span><span class="nw">4ステップ</span></h2>
+<ol class="ov"><li><a href="#s1"><b class="sr">1</b><span><span class="nw">写真を</span><span class="nw">2枚用意する</span></span><img src="img/dog-wear-photo-guide/t-flat.webp" width="200" height="200" alt="" loading="lazy"></a></li><li><a href="#s2"><b class="sr">2</b><span><span class="nw">ChatGPTに</span><span class="nw">送る</span></span><i class="gi"><img class="gpt" src="img/dog-wear-photo-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy"></i></a></li><li><a href="#s3"><b class="sr">3</b><span><span class="nw">元の<wbr>服と</span><span class="nw">見くらべる</span></span><img src="img/dog-wear-photo-guide/t-ng.webp" width="200" height="200" alt="" loading="lazy"></a></li><li><a href="#s4"><b class="sr">4</b><span><span class="nw">保存して、</span><span class="nw">お店に<wbr>見せる</span></span><img src="img/dog-wear-photo-guide/t-wear.webp" width="200" height="200" alt="" loading="lazy"></a></li></ol>
+<p>使うのは、<wbr>写真2枚と<wbr>ChatGPTです。<span class="nw">スマホでもできます。</span></p>
+</section>
+
+<section class="st" id="s1"><div class="lb"><img src="img/dog-wear-photo-guide/label.webp" width="1200" height="340" alt=""><div><p>STEP 1</p><h2><span class="nw">写真を</span><span class="nw">2枚用意する</span></h2></div></div><ul class="two" id="two"><li><p class="tag"><b class="sr">1</b>犬の写真</p><img src="img/dog-wear-photo-guide/practice-dog.jpg" width="1200" height="1200" alt="柴犬が、床におすわりしている写真" loading="lazy"><ul class="ck"><li>顔が<wbr>見える</li><li>体が<wbr>見える</li></ul></li><li><p class="tag"><b class="sr">2</b>服の写真</p><img src="img/dog-wear-photo-guide/practice-wear.jpg" width="1200" height="1200" alt="紺地に白い細いしま、茶色い襟、3つのボタン、星のワッペンが付いた犬の服を、広げて真上から撮った写真" loading="lazy"><ul class="ck"><li>広げて、<wbr>真上から</li><li>柄と<wbr>襟が<wbr>見える</li></ul></li></ul><h3><span class="nw">はじめは、<wbr>この2枚で</span><span class="nw">練習できます</span></h3><p>写真を<wbr>長押しして、<wbr>保存します<wbr>（パソコンは<wbr>右クリック）。<wbr>犬の<wbr>服を<wbr>持っていなくても、<span class="nw">ためせます。</span></p><p class="small">LINEの<wbr>中で<wbr>保存できないときは、<wbr>Safariや<wbr>Chromeで、<span class="nw">このページを開きます。</span></p><h3><span class="nw">この2枚も、</span><span class="nw">ChatGPTで<wbr>作りました</span></h3><p>犬の<wbr>写真がないときは、<wbr>同じ<wbr>文で<wbr>作れます。<wbr>色の<wbr>ついた<wbr>所を、<wbr>作りたい<wbr>犬や<wbr>服に<span class="nw">書きかえます。</span></p><details class="mk" id="mk"><summary>作った文を見る</summary><div class="pc" id="c4"><h4><img class="gpt" src="img/dog-wear-photo-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy"><span><span class="nw">犬の<wbr>写真を<wbr>作る</span><span class="nw">プロンプト</span></span></h4><div class="px"><pre id="p4"><span class="l"><mark>柴犬</mark>の<wbr>写真を<wbr>1枚作って。<wbr>カメラで<wbr>撮ったような、<wbr>本物らしい<wbr>写真に。
+</span><span class="l h">・明る<wbr>い<wbr>部屋の<wbr>木の床に、<wbr>正面を<wbr>向いておすわり
+</span><span class="l h">・うれしそうな顔。<wbr>耳の先から<wbr>足の先まで、<wbr>全身が<wbr>入る
+</span><span class="l h">・服と<wbr>首輪は、<wbr>つけない
+</span><span class="l h">・うしろは、<wbr>うすい<wbr>ベージュの<wbr>壁。<wbr>窓からの、<wbr>やわらかい<wbr>光
+</span><span class="l h">・正方形。<wbr>文字は<wbr>入れない</span></pre></div><button type="button" class="cp" data-copy="p4">プロンプトをコピー</button></div><div class="pc" id="c5"><h4><img class="gpt" src="img/dog-wear-photo-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy"><span><span class="nw">服の<wbr>写真を<wbr>作る</span><span class="nw">プロンプト</span></span></h4><div class="px"><pre id="p5"><span class="l">犬の<wbr>服の<wbr>商品写真を<wbr>1枚作って。<wbr>カメラで<wbr>撮ったような、<wbr>本物らしい<wbr>写真に。
+</span><span class="l h">・<mark>青地に<wbr>白い<wbr>細いしまの<wbr>半そで<wbr>シャツ。<wbr>茶色い<wbr>革の<wbr>襟、<wbr>だいだい色の<wbr>縫い目、<wbr>金色の<wbr>ボタンが<wbr>3つ、<wbr>胸に<wbr>黄色い<wbr>星のワッペン</mark>
+</span><span class="l h">・うすい<wbr>グレーの<wbr>布の<wbr>上に、<wbr>平らに<wbr>広げて、<wbr>真上から<wbr>撮ったところ
+</span><span class="l h">・服の<wbr>全体が<wbr>入る。<wbr>襟が<wbr>上、<wbr>すそが<wbr>下
+</span><span class="l h">・正方形。<wbr>犬、<wbr>人、<wbr>ハンガー、<wbr>文字は<wbr>入れない</span></pre></div><p class="pn">練習用です。<wbr>仕事では、<wbr>お店の<wbr>服の<span class="nw">写真を使います。</span></p><button type="button" class="cp" data-copy="p5">プロンプトをコピー</button></div></details><p class="nt">人の<wbr>犬や、<wbr>お店の<wbr>服の<wbr>写真は、<wbr>使っていいかを<span class="nw">先に聞きます。</span></p></section>
+
+<section class="st" id="s2"><div class="lb"><img src="img/dog-wear-photo-guide/label.webp" width="1200" height="340" alt="" loading="lazy"><div><p>STEP 2</p><h2><span class="nw">ChatGPTに</span><span class="nw">送る</span></h2></div></div><h3><span class="nw">服にあるものを<wbr>選んで、</span><span class="nw">コピーする</span></h3><p>選んだものが、<wbr>下の<wbr>プロンプトに<wbr>入ります。<wbr>はじめは、<wbr>練習用の<wbr>服に<span class="nw">合わせてあります。</span></p><div class="th" role="group" aria-label="服にあるものを選ぶ"><button type="button" aria-pressed="true">柄</button><button type="button" aria-pressed="true">襟</button><button type="button" aria-pressed="true">ボタン</button><button type="button" aria-pressed="true">ワッペン</button><button type="button" aria-pressed="false">ポケット</button><button type="button" aria-pressed="false">リボン</button><button type="button" aria-pressed="false">フリル</button><button type="button" aria-pressed="false">フード</button><button type="button" aria-pressed="false">スカート</button><button type="button" aria-pressed="false">ロゴ</button></div><label class="own"><span>ほかにあれば</span><input id="own" type="text" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="例：背中の刺しゅう"></label><div class="pc" id="c1"><h4><img class="gpt" src="img/dog-wear-photo-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy"><span><span class="nw">着ている<wbr>写真を<wbr>作る</span><span class="nw">プロンプト</span></span></h4><div class="px"><pre id="p1"><span class="l">1枚目の<wbr>犬に、<wbr>2枚目の<wbr>服を<wbr>着せた<wbr>写真を<wbr>作って。<wbr>服の<mark><wbr>柄・襟・ボタン・ワッペン</mark>の<wbr>形は<wbr>そのまま。</span></pre></div><button type="button" class="cp" data-copy="p1">プロンプトをコピー</button></div><h3><span class="nw">犬、<wbr>服の<wbr>順番に<wbr>付けて、</span><span class="nw">送る</span></h3><div class="fig"><div class="chat"><ul><li><img src="img/dog-wear-photo-guide/t-dog.webp" width="200" height="200" alt="" loading="lazy"><i>1</i></li><li><img src="img/dog-wear-photo-guide/t-flat.webp" width="200" height="200" alt="" loading="lazy"><i>2</i></li></ul><p>1枚目の<wbr>犬に、<wbr>2枚目の<wbr>服を<wbr>着せた<wbr>写真を<wbr>作って。</p><div class="bar"><b class="plus">＋</b><b class="go">↑</b></div></div><ol class="say3"><li><span><span class="nw"><span class="nw">「＋」を</span><wbr>押して、</span><span class="nw">犬の<wbr>写真を<wbr>付ける</span></span></li><li><span><span class="nw">もう<wbr>一度<wbr><span class="nw">「＋」で、</span></span><span class="nw">服の<wbr>写真を<wbr>付ける</span></span></li><li><span><span class="nw">コピーした<wbr>文を<wbr>貼って、</span><span class="nw">送る</span></span></li></ol><p class="small">説明図です。<wbr>実際の<wbr>画面とは、<wbr>見た目が<span class="nw">ちがいます。</span></p></div><p>プロンプトに<wbr>「1枚目の<wbr>犬」<wbr><span class="nw">「2枚目の<wbr>服」と</span><wbr>書いてあるので、<wbr>付ける<wbr>順番を<span class="nw">そろえます。</span></p><a class="open" href="https://chatgpt.com/" target="_blank" rel="noopener"><img class="gpt" src="img/dog-wear-photo-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy">ChatGPTを開く</a><h3><span class="nw">着ている<wbr>写真が、</span><span class="nw">返ってきます</span></h3><figure class="full"><img src="img/dog-wear-photo-guide/wear.webp" width="1080" height="1080" alt="ChatGPTから返ってきた写真。紺色のしま柄の服を着た、柴犬" loading="lazy"></figure><p class="small">上の<wbr>プロンプトで、<wbr>ChatGPTが<wbr>作った<wbr>写真です。<wbr>仕上がりは、<wbr>作る<wbr>たびに<wbr>少し<span class="nw">変わります。</span></p><div class="nt"><b>無料プランの人へ</b><p>付けられる<wbr>写真は、<wbr>1日3枚までが<wbr>目安です<wbr>（2026年12月の<wbr>時点）。<wbr>1回に<wbr>2枚使うので、<wbr>直しは<wbr>同じチャットで、<span class="nw">文だけを送ります。</span></p></div></section>
+
+<section class="st" id="s3"><div class="lb"><img src="img/dog-wear-photo-guide/label.webp" width="1200" height="340" alt="" loading="lazy"><div><p>STEP 3</p><h2><span class="nw">元の<wbr>服と</span><span class="nw">見くらべる</span></h2></div></div><p>AIで<wbr>作ると、<wbr>柄や<wbr>形が<wbr>少し<wbr>変わることが<wbr>あります。<wbr>お客さんは<wbr>写真を<wbr>見て<wbr>服を<wbr>選ぶので、<wbr>ここは<span class="nw">自分の目で見ます。</span></p><h3><span class="nw">ちがう所を、<wbr>3つさがす</span></h3><p>説明用に、<wbr>わざと<wbr>ちがう所を<wbr>作りました。<wbr>下の<wbr>写真で、<wbr>元の<wbr>服と<wbr>ちがう所を<span class="nw">押してみてください。</span></p><div class="gm" id="gm"><figure><figcaption>元の服</figcaption><div class="ph"><img src="img/dog-wear-photo-guide/flat.webp" width="1080" height="810" alt="元の服。白い細いしま、3つのボタン、星のワッペン" loading="lazy"><i class="rg" data-n="0" style="left:27%;top:45%;width:16%;height:30%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="47" ry="47"/></svg></i><i class="rg" data-n="1" style="left:43.9%;top:31.5%;width:11.2%;height:58%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="47" ry="47"/></svg></i><i class="rg" data-n="2" style="left:55.2%;top:40.4%;width:12.8%;height:17%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="47" ry="47"/></svg></i></div></figure><figure><figcaption class="ng">うまくいかなかった例</figcaption><div class="ph" id="ng"><img src="img/dog-wear-photo-guide/ng.webp" width="1080" height="810" alt="服を着た犬の写真。しまの太さ、ボタンの数、ワッペンの形が、元の服とちがう" loading="lazy"><button type="button" class="rg" data-n="0" style="left:21%;top:36%;width:22%;height:27%" aria-label="しまの所"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="47" ry="47"/></svg></button><button type="button" class="rg" data-n="1" style="left:43.6%;top:35.5%;width:12.4%;height:36.8%" aria-label="ボタンの所"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="47" ry="47"/></svg></button><button type="button" class="rg" data-n="2" style="left:56%;top:38%;width:12.4%;height:16.5%" aria-label="ワッペンの所"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="47" ry="47"/></svg></button></div></figure><ul class="fd"><li data-n="0"><b>？</b><span><span class="nw">しまが、<wbr>太い</span></span></li><li data-n="1"><b>？</b><span><span class="nw">ボタンが、<wbr>2つ</span></span></li><li data-n="2"><b>？</b><span><span class="nw">ワッペンが、<wbr>丸い</span></span></li></ul><div class="gb"><p id="gsay" aria-live="polite">あと3つ</p><button type="button" id="ans">答えを見る</button></div></div><h3><span class="nw">自分の服で<wbr>見るのは、</span><span class="nw">この4つ</span></h3><ul class="ck2"><li>柄の<wbr>色と、<wbr>線の<wbr>太さ</li><li>襟の<wbr>形</li><li>ボタンや<wbr>飾りの、<wbr>数と<wbr>場所</li><li>服の<wbr>丈と、<wbr>袖の<wbr>長さ</li></ul><h3><span class="nw">ちがっていたら、</span><span class="nw">直して<wbr>もらう</span></h3><p>同じチャットで、<wbr>元の<wbr>服が<wbr>どうなっているかを<wbr>書いて<wbr>送ります。<wbr>写真は、<wbr>付け直さなくて<span class="nw">大丈夫です。</span></p><label class="own"><span>直してほしい所を、元の服のとおりに書く</span><input id="fix" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="例：赤いリボン、白い丸い襟"></label><div class="pc" id="c2"><h4><img class="gpt" src="img/dog-wear-photo-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy"><span><span class="nw">直して<wbr>もらう</span><span class="nw">プロンプト</span></span></h4><div class="px"><pre id="p2"><span class="l">服が<wbr>元の<wbr>写真と<wbr>違います。<wbr>2枚目の<wbr>服と<wbr>同じ<mark><wbr>紺地に<wbr>白い<wbr>細いしま、<wbr>3つの<wbr>ボタン、<wbr>星のワッペン</mark>に<wbr>直して。<wbr>犬の<wbr>顔と<wbr>毛色は<wbr>変えないで。</span></pre></div><p class="pn">何も<wbr>書かないときは、<wbr>上の<wbr>例の<span class="nw">3つが入ります。</span></p><button type="button" class="cp" data-copy="p2">プロンプトをコピー</button></div></section>
+
+<section class="st" id="s4"><div class="lb"><img src="img/dog-wear-photo-guide/label.webp" width="1200" height="340" alt="" loading="lazy"><div><p>STEP 4</p><h2><span class="nw">保存して、</span><span class="nw">お店に<wbr>見せる</span></h2></div></div><p>できた<wbr>写真を<wbr>長押し<wbr>（パソコンは<wbr>右クリック）<wbr>して、<wbr>保存します。<wbr>写真アプリで<wbr>開いて、<wbr>柄と<wbr>形を<wbr>もう<span class="nw">一度見ます。</span></p><p class="small">長押しで<wbr>出ないときは、<wbr>写真を<wbr>押して<wbr>開き、<wbr>下向きの<span class="nw">矢印を押します。</span></p><h3><span class="nw">お店の<wbr>ページでは、</span><span class="nw">こう<wbr>使えます</span></h3><div class="shop"><div class="pg"><p class="sn"><i></i>犬の服のお店</p><div class="mn"><img src="img/dog-wear-photo-guide/wear.webp" width="1080" height="1080" alt="商品ページの中の、服を着た犬の画像" loading="lazy"><span class="cap">AIで作った着用イメージです</span><i class="pin p3">3</i></div><ul class="tn"><li><img src="img/dog-wear-photo-guide/t-flat.webp" width="200" height="200" alt="" loading="lazy"><i class="pin">1</i></li><li class="on"><img src="img/dog-wear-photo-guide/t-wear.webp" width="200" height="200" alt="" loading="lazy"><i class="pin">2</i></li><li></li><li></li></ul><p class="nm">しま柄の犬の服</p><u></u><u></u></div><ol class="pl"><li>服だけの<wbr>写真は、<wbr>そのまま<wbr>載せる</li><li>着用画像は、<wbr>参考の<wbr>1枚として<wbr>足す</li><li>AIで<wbr>作ったことを<wbr>書く</li></ol><p class="small">説明用に<wbr>作った<wbr>図です。</p></div><h3><span class="nw">仕事の<wbr>見つけ方は、<wbr>3つ</span></h3><ol class="way"><li><h4><span class="nw">募集に<wbr>応募する</span></h4><p>ペット用品の<wbr>画像づくりは、<wbr>ココナラなどに<wbr>募集が<span class="nw">出ることがあります。</span></p><div class="job"><p class="jh">募集の一例</p><div class="ph"><img src="img/dog-wear-photo-guide/job.webp" width="876" height="618" alt="ココナラの募集の画面。Amazon商品画像の制作、ペット用品3商品・各7枚（継続あり）。予算は1万円〜3万円。募集は終了。応募人数157、契約人数1" loading="lazy"><i class="hl" style="left:26.7%;top:37.4%;width:26%;height:9.4%"></i><i class="hl" style="left:26.7%;top:86.8%;width:45.4%;height:9.4%"></i></div><p class="jn">応募157人の<wbr>うち、<wbr>契約は<wbr>1人</p><svg class="dots" viewBox="0 0 320 122" role="img" aria-label="応募157人のうち、契約は1人"><path d="M8.0 8.0h.01M23.2 8.0h.01M38.4 8.0h.01M53.6 8.0h.01M68.8 8.0h.01M84.0 8.0h.01M99.2 8.0h.01M114.4 8.0h.01M129.6 8.0h.01M144.8 8.0h.01M160.0 8.0h.01M175.2 8.0h.01M190.4 8.0h.01M205.6 8.0h.01M220.8 8.0h.01M236.0 8.0h.01M251.2 8.0h.01M266.4 8.0h.01M281.6 8.0h.01M296.8 8.0h.01M312.0 8.0h.01M8.0 23.2h.01M23.2 23.2h.01M38.4 23.2h.01M53.6 23.2h.01M68.8 23.2h.01M84.0 23.2h.01M99.2 23.2h.01M114.4 23.2h.01M129.6 23.2h.01M144.8 23.2h.01M160.0 23.2h.01M175.2 23.2h.01M190.4 23.2h.01M205.6 23.2h.01M220.8 23.2h.01M236.0 23.2h.01M251.2 23.2h.01M266.4 23.2h.01M281.6 23.2h.01M296.8 23.2h.01M312.0 23.2h.01M8.0 38.4h.01M23.2 38.4h.01M38.4 38.4h.01M53.6 38.4h.01M68.8 38.4h.01M84.0 38.4h.01M99.2 38.4h.01M114.4 38.4h.01M129.6 38.4h.01M144.8 38.4h.01M160.0 38.4h.01M175.2 38.4h.01M190.4 38.4h.01M205.6 38.4h.01M220.8 38.4h.01M236.0 38.4h.01M251.2 38.4h.01M266.4 38.4h.01M281.6 38.4h.01M296.8 38.4h.01M312.0 38.4h.01M8.0 53.6h.01M23.2 53.6h.01M38.4 53.6h.01M53.6 53.6h.01M68.8 53.6h.01M84.0 53.6h.01M99.2 53.6h.01M114.4 53.6h.01M129.6 53.6h.01M144.8 53.6h.01M160.0 53.6h.01M175.2 53.6h.01M190.4 53.6h.01M205.6 53.6h.01M220.8 53.6h.01M236.0 53.6h.01M251.2 53.6h.01M266.4 53.6h.01M281.6 53.6h.01M296.8 53.6h.01M312.0 53.6h.01M8.0 68.8h.01M23.2 68.8h.01M38.4 68.8h.01M68.8 68.8h.01M84.0 68.8h.01M99.2 68.8h.01M114.4 68.8h.01M129.6 68.8h.01M144.8 68.8h.01M160.0 68.8h.01M175.2 68.8h.01M190.4 68.8h.01M205.6 68.8h.01M220.8 68.8h.01M236.0 68.8h.01M251.2 68.8h.01M266.4 68.8h.01M281.6 68.8h.01M296.8 68.8h.01M312.0 68.8h.01M8.0 84.0h.01M23.2 84.0h.01M38.4 84.0h.01M53.6 84.0h.01M68.8 84.0h.01M84.0 84.0h.01M99.2 84.0h.01M114.4 84.0h.01M129.6 84.0h.01M144.8 84.0h.01M160.0 84.0h.01M175.2 84.0h.01M190.4 84.0h.01M205.6 84.0h.01M220.8 84.0h.01M236.0 84.0h.01M251.2 84.0h.01M266.4 84.0h.01M281.6 84.0h.01M296.8 84.0h.01M312.0 84.0h.01M8.0 99.2h.01M23.2 99.2h.01M38.4 99.2h.01M53.6 99.2h.01M68.8 99.2h.01M84.0 99.2h.01M99.2 99.2h.01M114.4 99.2h.01M129.6 99.2h.01M144.8 99.2h.01M160.0 99.2h.01M175.2 99.2h.01M190.4 99.2h.01M205.6 99.2h.01M220.8 99.2h.01M236.0 99.2h.01M251.2 99.2h.01M266.4 99.2h.01M281.6 99.2h.01M296.8 99.2h.01M312.0 99.2h.01M8.0 114.4h.01M23.2 114.4h.01M38.4 114.4h.01M53.6 114.4h.01M68.8 114.4h.01M84.0 114.4h.01M99.2 114.4h.01M114.4 114.4h.01M129.6 114.4h.01M144.8 114.4h.01"/><g transform="translate(53.6 68.8) scale(1.02)"><path class="s" d="M0-9.500 2.800-3.200 9.500-2.600 4.500 1.900 6 8.500 0 5 -6 8.500 -4.500 1.900 -9.500-2.600 -2.800-3.200z"/></g></svg><p class="small">2026年11月に、<wbr>ココナラに<wbr>出ていた<span class="nw">募集の画面です。</span></p></div><p>応募が<wbr>多い<wbr>募集でした。<wbr>できあがりが<wbr>伝わる<wbr>見本を、<wbr>先に<span class="nw">作っておきます。</span></p></li><li><h4><span class="nw">自分で<wbr>出品する</span></h4><p>服の<wbr>写真を<wbr>送って<wbr>もらい、<wbr>着用画像を<wbr>作って<span class="nw">返す形です。</span></p><p>ココナラでは、<wbr>AIで<wbr>作った<wbr>イラストは<wbr>出品できません。<wbr>写真は、<wbr>出品できる<wbr>例に<wbr>入っています<wbr>（2026年12月の<wbr>時点）。<wbr>出す前に、<a href="https://help.coconala.com/hc/ja/articles/9517379139097" target="_blank" rel="noopener"><wbr>ココナラの<wbr>決まり</a>を読みます。</p></li><li><h4><span class="nw">お店に<wbr>提案する</span></h4><p>下の<wbr>提案文に、<wbr>見本を<wbr>1枚そえて<wbr>送ります。<wbr>見本には、<wbr>自分の犬か、<wbr>使っていいと<wbr>言われた<wbr>写真、<wbr>または<wbr>ChatGPTで<wbr>作った<wbr>犬の<span class="nw">写真を使います。</span></p><div class="mini"><img src="img/dog-wear-photo-guide/shou.webp" width="480" height="480" alt="しょう" loading="lazy"><div><b>僕の場合</b><p>始まりは、<wbr>姉の<wbr>お店でした。<wbr>ペット用品を<wbr>売っている<wbr>知り合いが<wbr>いたら、<wbr>そこから<wbr>聞いてみる<span class="nw">方法もあります。</span></p></div></div></li></ol><div class="pc" id="c3"><h4><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><rect x="3.5" y="7" width="25" height="18.5" rx="2.5"/><path d="M4.500 9l11.500 9 11.500-9"/></svg><span><span class="nw">お店への</span><span class="nw">提案文</span></span></h4><div class="px"><pre id="p3"><span class="l">はじめまして。<mark><wbr>自分の名前</mark>と<wbr>申します。
+</span><span class="l">犬服の<wbr>商品写真に<wbr>ついて、<wbr>ご提案です。
+</span><span class="l">平置きの<wbr>商品写真と、<wbr>ワンちゃんの<wbr>写真から、<wbr>AIで<wbr>着用イメージの<wbr>画像を<wbr>お作りしています。
+</span><span class="l">撮影の<wbr>手間を<wbr>かけずに、<wbr>商品ページに<wbr>「着たら<wbr>どう<wbr>見えるか」を<wbr>載せられます。
+</span><span class="l">柄・襟・丈は、<wbr>元の<wbr>商品写真と<wbr>1枚ずつ<wbr>見比べてから<wbr>お渡しします。
+</span><span class="l">まずは<wbr>1商品・1枚から<wbr>お試しいただけます。</span></pre></div><p class="pn">色の<wbr>ついた<wbr>所は、<wbr>自分の名前に<span class="nw">書きかえます。</span></p><button type="button" class="cp" data-copy="p3">提案文をコピー</button></div></section>
+
+<section id="check">
+<h2><span class="nw">始める<wbr>前に、</span><span class="nw">確かめること</span></h2>
+<h3>写真を使う許可</h3>
+<p>犬の<wbr>写真は<wbr>飼い主に、<wbr>服の<wbr>写真は<wbr>お店に、<wbr>使っていいかを<wbr>聞きます。<wbr>ネットで<wbr>見つけた<wbr>写真は<span class="nw">使いません。</span></p>
+<h3><span class="nw">AIで<wbr>作ったことを</span><span class="nw">伝える</span></h3>
+<p>お店にも、<wbr>商品ページを<wbr>見る<wbr>人にも<wbr>分かるように<wbr>書きます。<wbr>実物とちがいすぎる<wbr>画像は、<wbr><span class="nw">「AIで<wbr>作った」と</span><wbr>書いてあっても、<wbr>問題になることがあります。</p>
+<h3><span class="nw">送らない<wbr>ほうが<wbr>いい</span><span class="nw">お店</span></h3>
+<p><span class="nw">「営業お断り」と</span><wbr>書いてある<wbr>お店には、<wbr>提案文を<span class="nw">送りません。</span></p>
+<h3>会社のきまり</h3>
+<p>就業規則で<wbr>副業が<wbr>どうなっているか、<wbr>届け出がいるかを<span class="nw">見ておきます。</span></p>
+<h3>確定申告</h3>
+<p>会社員の<wbr>場合、<wbr>副業の<wbr>所得が<wbr>年間20万円を<wbr>超えたら<wbr>確定申告、<wbr>が<wbr>目安です。<wbr>所得は、<wbr>売上から、<wbr>かかった<wbr>費用を<span class="nw">引いた額です。</span></p>
+<p class="small">20万円以下でも、<wbr>住民税の<wbr>申告が<wbr>必要な<wbr>場合が<wbr>あります。<wbr>画像の<wbr>見せ方も、<wbr>税金も、<wbr>くわしくは<wbr>専門家に<span class="nw">確認してください。</span></p>
+</section>
+
+<section class="end">
+<h2><span class="nw">まずは、<wbr>練習用の<wbr>2枚で</span><span class="nw">1枚作ってみる</span></h2>
+<p>STEP 1の<wbr>2枚を<wbr>保存して、<wbr>STEP 2の<wbr>プロンプトを<wbr>送ります。<wbr>1枚できたら、<wbr>自分の犬の<span class="nw">写真でもためせます。</span></p>
+<a class="big" href="#two">練習用の2枚を見る</a>
+</section>
+
+<!--lg--><aside class="lg lg-end"><p class="lg-q">ほかの始め方も知りたい方へ</p><a class="lg-a" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener"><img src="img/line-gift/guide.webp" width="1200" height="675" alt="ここで特別なご案内です。公式LINEで5大特典を無料プレゼント。5大特典を受け取る" decoding="async"></a><div class="lg-list"><div class="lg-i"><span class="lg-n">1</span><span>いま一番始めやすい<wbr>AIマネタイズ手法</span></div><div class="lg-i"><span class="lg-n">2</span><span>ChatGPT収益化<wbr>プロンプト3選</span></div><div class="lg-i"><span class="lg-n">3</span><span>AIマネタイズ<wbr>神テンプレート</span></div><div class="lg-i"><span class="lg-n">4</span><span>マネタイズのための<wbr>生成AIツール3選</span></div><div class="lg-i"><span class="lg-n">5</span><span>AI×SNSで収益を生む<wbr>リアル事例</span></div></div><a class="lg-a" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener"><img src="img/line-gift/button.webp" width="1200" height="480" alt="気になる方は受け取ってください。ここをタップで受け取る" decoding="async"></a></aside><!--/lg-->
+<div class="last"><p>成果や収益を保証するものではありません</p><p>税金や会社のきまりは、状況によって異なります</p></div>
+</main>
+<script>
+(function(){
+  function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  function id(x){return document.getElementById(x)}
+  function keep(k,v){try{if(v===undefined)return sessionStorage.getItem('dwp-'+k)||'';sessionStorage.setItem('dwp-'+k,v)}catch(e){return ''}}   // 読みこみ直しても消えないように。タブを閉じると消える
+
+  // 服にあるもの：選んだものが、1つ目のプロンプトに入る。1つも選ばないときは「柄」にする
+  var m1=document.querySelector('#p1 mark'),chips=all('.th button'),own=id('own');
+  function parts(){
+    var v=own.value.trim(),on=chips.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.textContent});
+    if(v)on.push(v);
+    if(!on.length)on=['柄'];
+    m1.textContent=on.join('・');keep('own',own.value);keep('on',chips.map(function(b){return b.getAttribute('aria-pressed')==='true'?1:0}).join(''));
+  }
+  var was=keep('on');
+  if(was.length===chips.length)chips.forEach(function(b,i){b.setAttribute('aria-pressed',was[i]==='1'?'true':'false')});
+  own.value=keep('own');
+  chips.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');parts()})});
+  own.addEventListener('input',parts);parts();
+
+  // 直してほしい所：書いたものが、2つ目のプロンプトに入る。消すと、例に戻る
+  var m2=document.querySelector('#p2 mark'),ex=m2.textContent,fix=id('fix');
+  function put(){m2.textContent=fix.value.trim()||ex;keep('fix',fix.value)}
+  fix.value=keep('fix');fix.addEventListener('input',put);put();
+
+  // ちがう所をさがす：押すと、両方の写真に丸がつく
+  var gm=id('gm'),say=id('gsay'),ans=id('ans');
+  function hit(n){
+    all('[data-n="'+n+'"]',gm).forEach(function(e){e.classList.add('on')});
+    var left=3-all('.fd .on',gm).length;
+    say.textContent=left?'あと'+left+'つ':'3つとも見つかりました';
+    ans.disabled=!left;
+  }
+  all('button.rg',gm).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();hit(b.dataset.n)})});
+  id('ng').addEventListener('click',function(){if(!ans.disabled)say.textContent='そこは、元の服と同じです'});
+  ans.addEventListener('click',function(){hit(0);hit(1);hit(2)});
+
+  // コピー
+  all('button[data-copy]').forEach(function(b){
+    var label=b.innerHTML,t;
+    b.setAttribute('aria-live','polite');
+    b.addEventListener('click',function(){
+      var text=id(b.dataset.copy).textContent;
+      function done(ok){
+        b.textContent=ok?'コピーしました':'上の文を、長押しでコピー';b.classList.toggle('done',ok);
+        clearTimeout(t);t=setTimeout(function(){b.innerHTML=label;b.classList.remove('done')},2500);
+      }
+      function old(){
+        var a=document.createElement('textarea'),ok=false;a.value=text;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+        document.body.appendChild(a);a.select();a.setSelectionRange(0,text.length);try{ok=document.execCommand('copy')}catch(e){}a.remove();done(ok);
+      }
+      if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true)},old);else old();
+    });
+  });
+})();
+</script>
+</body>
+</html>
