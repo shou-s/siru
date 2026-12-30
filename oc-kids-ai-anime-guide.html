@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>しょう式 ChatGPT×子ども向けAIアニメ動画 副業マニュアル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 見本のアニメと同じ世界でそろえる：上から下へ、夕やけから夜になる空／木の枠の舞台（STEP）／つるした星の灯り（進みぐあい）／ぽちっと押すボタン（コピー）／紙芝居のうら面（コピーする文） */
+:root{
+  --ink:#34203F; --sub:#6A5676; --plum:#4B2E63; --paper:#FFFBF3; --edge:#E5CFAF; --line:#EADCC9; --lav:#F1EAFD; --coral:#D6304A; --coral-d:#9C1B32; --mark:#FFE48F;
+  --k1:#FFCE4D; --k2:#FFA3BC; --k3:#74DDC1; --k4:#FFB06B;
+  --body:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif; --head:"Mochiy Pop One","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;
+  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z' fill='%23FFCE4D' stroke='%23E59A12' stroke-width='1.800'/%3E%3C/svg%3E");
+  --o:2.500px; --out:var(--o) 0 var(--plum),calc(var(--o)*-1) 0 var(--plum),0 var(--o) var(--plum),0 calc(var(--o)*-1) var(--plum),calc(var(--o)*.72) calc(var(--o)*.72) var(--plum),calc(var(--o)*-.72) calc(var(--o)*.72) var(--plum),calc(var(--o)*.72) calc(var(--o)*-.72) var(--plum),calc(var(--o)*-.72) calc(var(--o)*-.72) var(--plum);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:#2A2A66}
+body{margin:0;color:var(--ink);background:linear-gradient(180deg,#FFBE9C 0,#FA9DA4 9%,#E888B2 24%,#B874C4 44%,#7F5DBB 63%,#4C4598 82%,#2A2A66 100%);font-family:var(--body);font-size:16px;line-height:1.8}
+main{max-width:560px;margin:0 auto;padding:12px 12px 40px}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+p{margin:0 0 12px}
+ul,ol{list-style:none;margin:0;padding:0}
+figure{margin:0}
+i,u,s,em{font-style:normal;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation;cursor:pointer}
+p,li,td,th,summary,h1,h2,h3,h4,a,b,button,span,label,div{line-break:strict;word-break:keep-all;overflow-wrap:anywhere}
+p,li{text-wrap:pretty}
+a{color:inherit;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
+.nw{display:inline-block;text-indent:0}
+.kb{margin-left:-.45em}
+.kp{text-indent:-.45em}
+h1,h2,h3,h4{font-family:var(--head);font-weight:400;letter-spacing:.01em;font-feature-settings:"palt";text-wrap:balance;margin:0;color:var(--plum)}
+h1{font-size:29px;line-height:1.45;margin-bottom:14px;color:#fff;text-shadow:var(--out),0 5px 0 rgba(75,46,99,.28)}
+h2{font-size:23px;line-height:1.45;margin-bottom:14px}
+h3{position:relative;font-size:18px;line-height:1.5;margin:32px 0 10px;padding-left:31px}
+h3::before{content:"";position:absolute;left:0;top:1px;width:24px;height:24px;background:var(--star) 50%/100% no-repeat}
+.small{font-size:13px;line-height:1.7;color:var(--sub)}
+section{background:var(--paper);border-radius:12px;padding:26px 18px 24px;margin-top:20px;scroll-margin-top:14px;box-shadow:0 3px 0 var(--edge),0 12px 22px rgba(66,20,84,.24)}
+section>:last-child{margin-bottom:0}
+.cover{display:block;width:100%;border-radius:12px;box-shadow:0 10px 22px rgba(120,30,70,.28)}
+.wait{aspect-ratio:1;display:grid;place-content:center;gap:4px;text-align:center;border:3px dashed var(--coral);background:var(--paper);padding:20px}
+.wait span{font-size:14px;color:var(--sub)}
+.gpt{width:24px;height:24px;mix-blend-mode:multiply}
+
+/* はじめ：木の枠の舞台と、3つの場面 */
+.first{background:none;box-shadow:none;padding:22px 6px 4px;margin-top:8px}
+.first .small{color:#4E2A4A}
+.hero{display:grid;grid-template-columns:1fr 104px;gap:14px;align-items:start;margin:20px 0 14px}
+.stage,.lb{border:17px solid #DDA15E;border-image:url(img/kids-ai-anime-guide/frame.webp) 72 stretch;filter:drop-shadow(0 8px 12px rgba(90,25,70,.34))}
+.stage{position:relative;background:#7D6AC8 url(img/kids-ai-anime-guide/s1.webp) 50%/cover padding-box}
+.stage::after{content:"";position:absolute;inset:0;box-shadow:inset 0 5px 9px rgba(50,15,60,.42);pointer-events:none}
+.stage img{width:100%}
+.tl{position:relative;display:grid;grid-template-rows:2fr 3fr 3fr;height:100%;padding:12px 0 0}
+.tl::before{content:"";position:absolute;left:15px;top:0;bottom:30%;width:2px;background:#fff}
+.tl li{position:relative;line-height:1.5}
+.tl svg{width:32px;height:32px;fill:var(--k1);filter:drop-shadow(0 0 7px #FFE9A0)}
+.tl li:nth-child(2) svg{fill:var(--k2)}
+.tl li:nth-child(3) svg{fill:var(--k3)}
+.tl b{display:block;margin-top:4px;padding-left:26px;font:400 14px/1.4 var(--head);color:var(--plum)}
+.tl span{display:block;padding-left:26px;font-size:14px;font-weight:700}
+.tl .nw{display:inline-block;padding:0}
+.wl li{position:relative;padding:11px 0 11px 40px;line-height:1.7;border-top:2px dotted var(--edge)}
+.wl li:first-child{border:0}
+.wl li:last-child{padding-bottom:0}
+.wl li::before{content:"";position:absolute;left:2px;top:10px;width:28px;height:28px;background:var(--star) 50%/100% no-repeat}
+
+/* 僕の場合 */
+.me{padding-top:0;overflow:hidden}
+.prof{display:flex;gap:14px;align-items:center;margin:0 -18px 22px;padding:16px 18px;background:var(--plum);color:#fff}
+.prof img{width:76px;height:76px;border-radius:50%;flex:none;border:3px solid var(--k1)}
+.prof b{display:block;font:400 18px/1.5 var(--head);color:#FFDF85}
+.prof span{display:block;font-size:14px;line-height:1.6}
+.mn{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:18px;padding:16px 14px;border-radius:12px;background:var(--lav)}
+.mn .ck{width:104px;height:104px;flex:none}
+.ck .f{fill:#fff;stroke:var(--plum);stroke-width:5}
+.ck .w{fill:var(--k1)}
+.ck .t{stroke:var(--plum);stroke-width:3;stroke-linecap:round}
+.ck .h{stroke:var(--coral);stroke-width:5;stroke-linecap:round;fill:none}
+.ck .c{fill:var(--coral)}
+.mn p{margin:0;line-height:1.5}
+.mn span{display:block;font-size:14px;font-weight:700}
+.mn b{font:400 50px/1.1 var(--head);color:var(--coral)}
+.mn small{font-size:24px;margin-left:3px}
+
+/* 4ステップと、かかる時間 */
+.ov li+li{border-top:2px dotted var(--edge)}
+.ov a{display:grid;grid-template-columns:78px 1fr auto;gap:10px;align-items:center;padding:12px 0;text-decoration:none;font-weight:700;font-size:16px;line-height:1.5}
+.ov li:first-child a{padding-top:0}
+.lp{display:flex}
+.lp svg{width:20px;height:20px;margin-right:-1px;fill:#D9CDEA}
+.lp .c0{fill:#F7B21B}.lp .c1{fill:#F5789B}.lp .c2{fill:#35B898}.lp .c3{fill:#F58A34}
+.ov em{padding:4px 10px;border-radius:99px;font-size:13px;line-height:1.5;color:var(--ink)}
+.k1{background:var(--k1)}.k2{background:var(--k2)}.k3{background:var(--k3)}.k4{background:var(--k4)}
+.tm{margin-top:12px}
+.tm>div{display:flex;gap:3px}
+.tm i{height:16px}
+.tm i:first-child{border-radius:8px 0 0 8px}
+.tm i:last-child{border-radius:0 8px 8px 0}
+.tm p{margin:6px 0 0;text-align:right;font-weight:700;font-size:15px}
+.wy{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wy li{padding:14px 12px;border-radius:12px;background:var(--lav)}
+.wy svg{width:46px;height:46px;margin:0 auto 8px;fill:none;stroke:var(--plum);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wy .f{fill:var(--coral);stroke:none}
+.wy p{margin:0;font-size:14.5px;line-height:1.65}
+
+/* 使うもの */
+.tl3 li{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:13px 0;border-top:2px dotted var(--edge)}
+.tl3 li:first-child{border:0;padding-top:0}
+.tl3 h3{margin:0;padding:0;line-height:1.4}
+.tl3 h3::before{content:none}
+.tl3 small{font:700 12.5px/1.5 var(--body);letter-spacing:0;color:var(--sub)}
+.tl3 p{grid-row:2;margin:0;font-size:15px;line-height:1.6}
+.tl3 li>b{justify-self:center;grid-row:1;grid-column:2;padding:1px 10px;border-radius:99px;font-size:13px;line-height:1.7}
+.free{background:#DDF5EC;color:#0F5E49}
+.pay{background:#FFE1D3;color:#8E2A12}
+.tl3 a{grid-row:2;grid-column:2;display:grid;place-items:center;min-height:44px;padding:0 16px;border:2px solid var(--plum);border-radius:99px;font-weight:700;font-size:14px;text-decoration:none;color:var(--plum);background:#fff}
+.cost{margin:8px 0 16px;padding:16px 14px 14px;border-radius:12px;background:var(--lav)}
+.cost h3{margin-top:0}
+.cost>:last-child{margin-bottom:0}
+.film{margin:14px 0;padding:12px 12px 14px;border-radius:10px;background:var(--plum);color:#fff}
+.film>p{margin:0 0 4px;text-align:center;font-weight:700;font-size:14px;line-height:1.4}
+.film>p b{margin:0 4px;font:400 26px/1.1 var(--head);color:#FFDF85}
+.fr{display:grid;grid-template-columns:1fr 60px;gap:6px 8px;align-items:end;padding:10px 0 0}
+.fr+.fr{margin-top:12px;border-top:2px dotted #8A6CA6}
+.fr>div:first-child{grid-column:1/3;display:flex;justify-content:space-between;align-items:baseline;line-height:1.5}
+.fr strong{font-size:15px}
+.fr span{font-size:13px;color:#E6DAF3}
+.fx{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.fx i{aspect-ratio:9/15;border-radius:3px;background:url(img/kids-ai-anime-guide/s2.webp) 50% 100%/cover}
+.fx i:nth-child(3n+1){background-image:url(img/kids-ai-anime-guide/s1.webp)}
+.fx i:nth-child(3n){background-image:url(img/kids-ai-anime-guide/s3.webp)}
+.fr>b{text-align:right;font:400 27px/1 var(--head);color:#FFDF85;white-space:nowrap}
+.fr small{font-size:14px;margin-left:2px}
+
+/* STEPの見出し：木の枠の舞台。進むほど、星がともる */
+.st{padding-top:0;margin-top:38px}
+.lb{position:relative;margin:0 -22px 22px;border-width:12px;filter:drop-shadow(0 5px 7px rgba(66,20,84,.3))}
+.st>.lb{top:-10px;margin-bottom:12px}
+.lb img{width:100%}
+.lb::after{content:"";position:absolute;inset:0;box-shadow:inset 0 3px 7px rgba(50,15,60,.42);pointer-events:none}
+.lb>div{position:absolute;left:4.500%;bottom:9%;color:#fff}
+.lb p{margin:0 0 1px;font:400 min(4.300vw,23px)/1.3 var(--head);letter-spacing:.05em;color:#FFE48F;--o:2px;text-shadow:var(--out)}
+.lb h2{margin:0;font-size:min(5.900vw,33px);line-height:1.38;color:#fff;text-wrap:initial;text-shadow:var(--out)}
+.lb h2 .nw{display:block;white-space:nowrap}
+.st>.lb+h3{margin-top:6px}
+
+/* 検索の言葉と、見る所 */
+.wd{display:grid;gap:8px}
+.wd a{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px;border:2px solid #D8C8EA;border-radius:99px;background:#fff;font-weight:700;text-decoration:none;line-height:1.4}
+.wd svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--coral);stroke-width:3;stroke-linecap:round}
+.wd span{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
+.yt{padding:12px 12px 14px;border:2px solid var(--ink);border-radius:18px;background:#fff}
+.yt .q{margin:0 0 10px;padding:4px 14px;border-radius:99px;background:#EFEBF3;font-size:13px;line-height:1.7}
+.yt ul{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.yt li{position:relative}
+.yt img{width:100%;border-radius:8px}
+.yt li b{position:absolute;left:0;right:0;bottom:0;padding:22px 0 5px 8px;border-radius:0 0 8px 8px;background:linear-gradient(transparent,rgba(30,10,40,.78));color:#fff;font-size:13px;line-height:1.4}
+.yt s{position:absolute;right:5px;top:6px;padding:0 5px;border-radius:4px;background:rgba(30,10,40,.8);color:#fff;font-size:11.5px;font-weight:700;line-height:1.6}
+.pin{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--coral);color:#fff;font:400 14px/1 var(--head);box-shadow:0 0 0 2.500px #fff}
+.yt li .pin{position:absolute;left:62%;bottom:18px}
+.yt li .p3{left:auto;right:42px;bottom:auto;top:3px}
+.yt .ch{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-size:13px;font-weight:700;line-height:1.5}
+.yt .s{grid-template-columns:repeat(4,1fr)}
+.pl{counter-reset:n;margin:12px 0 8px}
+.pl li{position:relative;counter-increment:n;padding:3px 0 3px 35px;font-weight:700;line-height:1.7}
+.pl li::before{content:counter(n);position:absolute;left:1px;top:4px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--coral);color:#fff;font:400 14px/1 var(--head)}
+.mm{padding:12px 11px 14px;border-radius:12px;background:#FFF1C9;border:2px solid #F0CE72}
+.mm>div{display:grid;grid-template-columns:18px 1fr 90px;gap:6px;align-items:start}
+.mm>div:first-child>b{padding-top:21px}
+.mm>div+div{margin-top:8px}
+.mm>div>b{line-height:48px;font-size:18px}
+.mm label span{display:block;font-size:12.5px;font-weight:700;line-height:1.7}
+.mm>div+div label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mm input,.mm textarea{display:block;width:100%;height:48px;margin:0;padding:0 8px;border:2px solid #D9B75A;border-radius:8px;background:#fff;font-size:16px}
+.mm .v input{padding:0 6px}
+.mm textarea{padding:10px 8px;line-height:24px;resize:none;overflow:hidden}
+.mm input::placeholder,.mm textarea::placeholder{color:#7D7183;font-size:14px}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2B6FE0;outline-offset:2px}
+
+/* 共通点だけ借りる */
+.bw{margin:4px 0 14px;text-align:center}
+.bw ul{display:flex;justify-content:center;gap:8px}
+.bw li{width:66px}
+.bw img{border-radius:8px}
+.bw .w1{margin:6px 0 0;font-size:13px;line-height:1.5}
+.cm{position:relative;margin:20px 0 26px;padding:12px 10px 13px;border-radius:12px;background:#FFF1C9;border:2px solid #F0CE72;line-height:2.3}
+.cm::before,.cm::after{content:"";position:absolute;left:50%;width:22px;height:13px;margin-left:-11px;background:var(--coral);clip-path:polygon(0 0,100% 0,50% 100%)}
+.cm::before{top:-18px}
+.cm::after{bottom:-21px}
+.cm p{margin:0 0 4px;font:400 16px/1.5 var(--head);color:var(--plum)}
+.cm span{display:inline-block;margin:0 3px;padding:3px 12px;border-radius:99px;background:#fff;font-weight:700;font-size:14px;line-height:1.7}
+.nw1{display:flex;align-items:center;justify-content:center;gap:16px}
+.nw1 img{width:84px;border:4px solid #fff;box-shadow:0 0 0 3px var(--k1),0 5px 12px rgba(66,20,84,.25)}
+.nw1 p{margin:0;font:400 18px/1.5 var(--head);color:var(--plum);text-align:left}
+.nw1 small{display:block;font:700 13px/1.7 var(--body)}
+.nw1 .nw{display:block}
+
+/* コピーする文：紙芝居のうら面 */
+.pc{margin:12px 0 18px;padding:14px 14px 16px;border-radius:8px;background:#FFFDF8;border:1px solid var(--edge);box-shadow:0 2px 0 #EBD9BC,0 4px 0 #D7BE97,0 5px 0 #EBD9BC,0 13px 20px rgba(66,20,84,.2);scroll-margin-top:14px}
+.pc h4{display:flex;align-items:center;gap:8px;min-height:38px;margin-bottom:10px;font-size:17px;line-height:1.45}
+.pc h4 b{font:700 27px/1 var(--body);color:var(--coral)}
+.pc h4 span{flex:0 1 auto}
+.pc h4 img{width:46px;height:60px;margin-left:auto;object-fit:cover;object-position:50% 78%;border-radius:4px;box-shadow:0 0 0 2px #fff,0 1px 5px rgba(66,20,84,.4)}
+.px{--lh:28px;font-size:14.5px;line-height:var(--lh);background:repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),#E7DBEF calc(var(--lh) - 1px) var(--lh));border-top:1px solid #E7DBEF}
+pre{margin:0;font-family:var(--body);white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+pre .l{display:block;min-height:var(--lh)}
+pre .h{padding-left:1em;text-indent:-1em}
+pre .n{padding-left:1.300em;text-indent:-1.300em}
+.en pre{word-break:normal}
+mark{color:inherit;background:var(--mark);padding:2px 3px;border-radius:3px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fold .px{height:calc(var(--lh)*var(--n,9) + 1px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
+#c1{--n:15}
+.mo{display:none;width:100%;min-height:44px;margin:0 0 4px;border:0;background:none;color:var(--plum);font-weight:700;font-size:14.5px;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:5px}
+.js .mo{display:block}
+.pn{margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--sub)}
+
+/* ぽちっと押すボタン */
+.cp,.big{display:block;width:100%;margin-top:14px;padding:6px 6px 12px;border:0;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 2px #FFE09A,0 3px 0 #D5C3E3,0 9px 14px rgba(66,20,84,.2);text-decoration:none}
+.cp span,.big span{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:6px 14px;border-radius:19px;background:linear-gradient(#E8505F,var(--coral) 52%);box-shadow:0 7px 0 var(--coral-d),inset 0 2px 1px rgba(255,255,255,.5);color:#fff;font:400 17px/1.4 var(--head);transition:transform .1s,box-shadow .1s}
+.cp b,.big b{font-weight:400}
+.cp svg{width:26px;height:26px;fill:rgba(255,255,255,.38);transition:fill .2s}
+.cp:active span,.cp.done span,.big:active span{transform:translateY(6px);box-shadow:0 1px 0 var(--coral-d),inset 0 2px 1px rgba(255,255,255,.35)}
+.cp.done svg{fill:#FFDF5E;filter:drop-shadow(0 0 6px #FFF0A8)}
+.open{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;margin:14px 0 16px;padding:8px 16px;border:2.500px solid var(--plum);border-radius:99px;background:#fff;color:var(--plum);font-weight:700;text-decoration:none;line-height:1.5}
+.open::after{content:"";width:9px;height:9px;border:solid var(--coral);border-width:3px 3px 0 0;transform:rotate(45deg)}
+
+/* ネタを選ぶ */
+.idea{padding:13px 14px;border-radius:4px 18px 18px;background:#F1EEF5}
+.gh{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-weight:700;font-size:14px;line-height:1.5}
+.idea li{display:flex;gap:10px;padding:5px 10px;border-radius:8px;font-size:15px;line-height:1.6}
+.idea li b{width:14px;flex:none;text-align:center}
+.idea .on{background:var(--mark);font-weight:700}
+.idea .et{color:var(--sub)}
+.no{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 4px}
+.no button{height:48px;padding:0;border:2px solid #D8C8EA;border-radius:12px;background:#fff;font:400 17px/1 var(--head);color:var(--plum)}
+.no [aria-pressed=true]{background:var(--k1);border-color:#E59A12;box-shadow:0 0 10px #FFD65C}
+.mk{margin:18px 0 0}
+.mk summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:10px 18px 10px 16px;border:2px solid #D8C8EA;border-radius:12px;background:#fff;color:var(--plum);font-weight:700;line-height:1.5;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.mk summary::-webkit-details-marker{display:none}
+.mk summary::after{content:"";flex:none;width:11px;height:11px;margin-top:-5px;border:solid var(--coral);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.mk[open] summary{margin-bottom:14px}
+.mk[open] summary::after{margin-top:6px;transform:rotate(225deg)}
+
+/* Picsartで押す所 */
+.ps{counter-reset:n;margin:4px 0 8px}
+.ps>li{position:relative;counter-increment:n;display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;padding:12px 0}
+.ps>li+li{border-top:2px dotted var(--edge)}
+.ps>li::before{content:counter(n);position:absolute;left:-7px;top:5px;z-index:1;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--coral);color:#fff;font:400 15px/1 var(--head);box-shadow:0 0 0 2.500px var(--paper)}
+.ps h4{font-size:16.5px;line-height:1.5}
+.ps p{margin:3px 0 0;font-size:13.5px;line-height:1.65;color:var(--sub)}
+.ui{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:center;align-content:center;height:88px;padding:8px;border-radius:12px;background:#ECE6F6;font-size:12.5px;font-weight:700;line-height:1.4}
+.ui i{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#fff;color:#5B4A68}
+.ui .tab{padding:7px 10px}
+.ui .on{background:var(--plum);color:#fff}
+.ui .sel{gap:6px;padding:9px 9px;font-size:11.5px;white-space:nowrap}
+.ui .sel svg{width:12px;height:8px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}
+.ui .ra{font-size:10.5px;border-radius:6px}
+.ui .w{width:37px;height:23px}
+.ui .t{width:30px;height:50px}
+.u4 .tab{padding:6px 6px;font-size:12px}
+.u4 .w{width:31px;height:20px;font-size:9.500px}
+.u4{gap:9px;flex-wrap:nowrap}
+.u4 .tab{margin-left:5px;white-space:nowrap}
+.ui .tx{padding:8px 9px;font-weight:400;font-size:11.5px;line-height:1.5;justify-content:flex-start}
+.ui .cr{padding:3px 8px;background:none;color:var(--plum);border:2px solid var(--plum)}
+.ui .ge{padding:9px 13px;background:var(--plum);color:#fff}
+.u6{flex-direction:column}
+.hit::after{content:"";position:absolute;inset:-5px;border:3px solid var(--coral);border-radius:12px;animation:tap 2.200s ease-out infinite}
+@keyframes tap{0%,55%{transform:none;opacity:1}78%{transform:scale(1.10,1.16);opacity:.35}100%{transform:none;opacity:1}}
+.say p{position:relative;margin:6px 0 0 34px;padding:12px 15px;border-radius:18px 18px 4px;background:var(--plum);color:#fff;font-size:15px;line-height:1.65}
+
+/* 出す前に */
+.xo li{border-radius:12px;overflow:hidden}
+.xo li+li{margin-top:10px}
+.xo p{position:relative;margin:0;padding:9px 14px 9px 44px;font-size:15px;line-height:1.65}
+.xo .x{background:#ECE8F0;color:#5A4C64}
+.xo .o{padding:11px 14px 11px 44px;background:#D5F4E9;color:#0E4A3A;font-weight:700;font-size:16px}
+.xo p::before{content:"";position:absolute;left:14px;top:11px;width:20px;height:20px}
+.xo .x::before{background:linear-gradient(45deg,transparent 42%,#8C7C99 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#8C7C99 42% 58%,transparent 58%)}
+.xo .o::before{top:14px;border:4px solid #1D9576;border-radius:50%}
+.xo+p{margin-top:12px}
+.aud{margin:2px 0 14px;padding:13px 16px 15px;border:2px solid var(--ink);border-radius:16px;background:#fff}
+.aud p{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--sub)}
+.aud li{display:flex;gap:11px;align-items:center;padding:7px 0;line-height:1.5;color:var(--sub);font-size:15px}
+.aud .on{font-weight:700;color:var(--ink);font-size:16px}
+.aud i{flex:none;width:24px;height:24px;border:2.500px solid #8C7C99;border-radius:50%}
+.aud .on i{border:7px solid var(--coral)}
+
+/* 始める前に */
+#check{background:#F3F1FF;box-shadow:0 3px 0 #C6BFE6,0 12px 22px rgba(20,10,50,.35)}
+.cd{width:100%;margin:12px 0;border-collapse:separate;border-spacing:0;border-radius:12px;overflow:hidden;background:#fff;font-size:14.5px;line-height:1.5}
+.cd th,.cd td{padding:11px 6px;text-align:center;border-top:2px solid #E1DCF5}
+.cd thead th{border:0;background:var(--plum);color:#fff;font-size:13px}
+.cd thead td{border:0;background:var(--plum)}
+.cd tbody th{padding-left:12px;text-align:left;font-size:13.5px}
+.cd small{display:block;font-weight:400;font-size:12px}
+.cd td{white-space:nowrap}
+.cd td:last-child{background:#FFF1C9}
+.cd b{color:var(--coral-d)}
+
+/* 最後：星のともった、夜 */
+.end{background:none;box-shadow:none;padding:0 8px 10px;margin-top:14px;color:#fff;text-align:center}
+.end .ng{width:calc(100% + 40px);max-width:none;margin:-14px -20px -20px;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 5%,#000 78%,transparent)}
+.end h2{position:relative;color:#fff;font-size:26px;text-shadow:var(--out)}
+.end p{margin-bottom:18px;text-align:left}
+.big span{font-size:18px}
+.last{padding:20px 6px 0;color:#DCD6F5;font-size:13px;line-height:1.7;text-align:center}
+.last p{margin:0}
+@media (min-width:480px){.hero{grid-template-columns:1fr 150px;gap:20px}.lb p{font-size:23px}}
+@media (max-width:389px){.wy li{padding-left:9px;padding-right:9px}.wy p{font-size:13.8px}}
+@media (max-width:359px){.hero{grid-template-columns:1fr 88px;gap:9px}.tl b,.tl span{padding-left:16px;font-size:13px}.ps>li{grid-template-columns:112px 1fr;gap:11px}.ps h4{font-size:15.5px}.u4 .w{display:none}.ov a{grid-template-columns:70px 1fr auto;gap:7px}.lp svg{width:18px;height:18px}h1{font-size:25px}#c1{--n:20}.fr{grid-template-columns:1fr 50px}.fr>b{font-size:23px}.wy li{padding:12px 9px}.wy p{font-size:13.5px}.cd{font-size:13px}.cd th,.cd td{padding:10px 4px}.cd tbody th{padding-left:9px;font-size:12.5px}.cd thead th{font-size:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style id="lg-css">
+.lg{box-sizing:border-box;width:100%;max-width:560px;margin:28px auto!important;padding:0 14px;text-align:center;color:#1b2648;font-size:16px;line-height:1.8}
+.lg .lg-a{display:block;margin:0;padding:0;border:0;background:none;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.lg .lg-a img{display:block;width:100%;max-width:100%;height:auto;margin:0;padding:0;border:0;border-radius:14px;box-shadow:0 6px 20px rgba(90,70,20,.2)}
+.lg .lg-tap{margin:10px 0 0;font-size:14px;line-height:1.6;font-weight:700;color:#5d5540}
+.lg .lg-list{box-sizing:border-box;margin:18px 0;padding:6px 16px;background:#fff;border:2px solid #dcc387;border-radius:14px;text-align:left}
+.lg .lg-i{display:flex;gap:12px;align-items:center;margin:0;padding:11px 0;border-bottom:1px dashed #e4d6b2;font-size:15px;line-height:1.5;font-weight:700;color:#1b2648;word-break:keep-all;letter-spacing:0}
+.lg .lg-i:last-child{border-bottom:0}
+.lg .lg-n{flex:none;width:30px;height:30px;border-radius:50%;background:#9a6d17;color:#fff;font-size:14px;line-height:30px;text-align:center}
+.lg .lg-q{display:inline-block;margin:0 0 14px;padding:4px 18px;border-radius:12px;background:#fffdf6;font-size:18px;line-height:1.6;font-weight:800;color:#1b2648}
+.lg .lg-tap{display:inline-block;padding:2px 12px;border-radius:999px;background:#fffdf6}
+</style>
+</head>
+<body>
+<main>
+<header><img class="cover" src="img/kids-ai-anime-guide/cover.webp" width="1080" height="1080" alt="しょう式 ChatGPT×子ども向けAIアニメ動画 副業マニュアル。撮影なし・編集なしの4ステップ"></header>
+<!--lg--><aside class="lg lg-top"><a class="lg-a" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener"><img src="img/line-gift/top.webp" width="1200" height="480" alt="電気工事士がゼロから始めたAIマネタイズの教科書。5大特典を無料プレゼント。特典を受け取る" decoding="async"></a><p class="lg-tap">タップで受け取れます</p></aside><!--/lg-->
+
+<section class="first">
+<h1><span class="nw">コピペで<wbr>頼んで、</span><span class="nw">8秒の<wbr>アニメを<wbr>作る</span></h1>
+<p>子ども向けの<wbr>短い<wbr>アニメを<wbr>AIで<wbr>作って、<wbr>YouTubeに<wbr>出す副業です。<wbr>ネタも、<wbr>動画にするための<wbr>文も、<wbr>ChatGPTが考えます。</p>
+<figure class="hero"><div class="stage"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/kids-ai-anime-guide/s3.webp"><img decoding="async" fetchpriority="low" src="img/kids-ai-anime-guide/demo.webp" width="432" height="768" alt="ふくろうの子が登場して、赤いボタンに飛びのり、星の灯りが1つずつともって、最後にぜんぶ光る、8秒のアニメ"></picture></div><ol class="tl"><li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg><b>0〜2秒</b><span><span class="nw">ぴょんと<wbr>登場</span></span></li><li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg><b>2〜5秒</b><span><span class="nw">ボタンを</span><span class="nw">ぽちっ</span></span></li><li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg><b>5〜8秒</b><span><span class="nw">星が<wbr>ぜんぶ</span><span class="nw">光る</span></span></li></ol></figure>
+<p class="small">動きの<wbr>説明用に<wbr>作った<wbr>アニメです<wbr>（Picsartで<wbr>作った<span class="nw">動画ではありません）。</span></p>
+</section>
+
+<section class="who">
+<h2><span class="nw">こんな<wbr>人向けです</span></h2>
+<ul class="wl"><li>顔出しも、<wbr>撮影もしたくない</li><li>動画の<wbr>編集を、<wbr>やったことがない</li><li>絵が<wbr>描けないし、<wbr>ネタも<span class="nw">思いつかない</span></li></ul>
+</section>
+
+<section class="me">
+<div class="prof"><img src="img/kids-ai-anime-guide/shou.webp" width="480" height="480" alt="しょう" loading="lazy"><div><b>僕の場合</b><span>電気工事士として<wbr>働きながら、<wbr>AIの<wbr>副業に<wbr>取り組んでいます</span></div></div>
+<h2><span class="nw">つまずいたのは、</span><span class="nw">Picsartの<wbr>使い方でした</span></h2>
+<p>始めたのは、<wbr>YouTubeで<wbr>伸びている<wbr>ジャンルだったからです。</p>
+<p>同じ所で<wbr>つまずかないように、<wbr>STEP 3は、<wbr>押す所を<wbr>順番に<span class="nw">図にしました。</span></p>
+<div class="mn"><svg class="ck" viewBox="0 0 120 120" role="img" aria-label="15分"><circle cx="60" cy="60" r="54" class="f"/><path d="M60 60V13A47 47 0 0 1 107 60Z" class="w"/><path d="M60 11v9" transform="rotate(0 60 60)" class="t"/><path d="M60 11v5" transform="rotate(30 60 60)" class="t"/><path d="M60 11v5" transform="rotate(60 60 60)" class="t"/><path d="M60 11v9" transform="rotate(90 60 60)" class="t"/><path d="M60 11v5" transform="rotate(120 60 60)" class="t"/><path d="M60 11v5" transform="rotate(150 60 60)" class="t"/><path d="M60 11v9" transform="rotate(180 60 60)" class="t"/><path d="M60 11v5" transform="rotate(210 60 60)" class="t"/><path d="M60 11v5" transform="rotate(240 60 60)" class="t"/><path d="M60 11v9" transform="rotate(270 60 60)" class="t"/><path d="M60 11v5" transform="rotate(300 60 60)" class="t"/><path d="M60 11v5" transform="rotate(330 60 60)" class="t"/><path d="M60 60V26M60 60H92" class="h"/><circle cx="60" cy="60" r="5.500" class="c"/></svg><p><span>1本作るのに、かかった時間</span><b>15<small>分</small></b></p></div>
+</section>
+
+<section>
+<h2><span class="nw">見つけて、<wbr>出すまで</span><span class="nw">4ステップ</span></h2>
+<ol class="ov"><li><a href="#s1"><i class="lp" aria-hidden="true"><svg viewBox="0 0 40 40" class="on c0"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg><svg viewBox="0 0 40 40"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg><svg viewBox="0 0 40 40"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg><svg viewBox="0 0 40 40"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg></i><span><span class="nw">伸びている<wbr>動画を</span><span class="nw">3本メモする</span></span><em class="k1">5分</em></a></li><li><a href="#s2"><i class="lp" aria-hidden="true"><svg viewBox="0 0 40 40" class="on c0"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg><svg viewBox="0 0 40 40" class="on c1"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg><svg viewBox="0 0 40 40"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg><svg viewBox="0 0 40 40"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg></i><span><span class="nw">ChatGPTに、</span><span class="nw">ネタと<wbr>文を<wbr>頼む</span></span><em class="k2">3分</em></a></li><li><a href="#s3"><i class="lp" aria-hidden="true"><svg viewBox="0 0 40 40" class="on c0"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg><svg viewBox="0 0 40 40" class="on c1"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg><svg viewBox="0 0 40 40" class="on c2"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg><svg viewBox="0 0 40 40"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg></i><span><span class="nw">Picsartに<wbr>貼って</span><span class="nw">動画にする</span></span><em class="k3">数分待つ</em></a></li><li><a href="#s4"><i class="lp" aria-hidden="true"><svg viewBox="0 0 40 40" class="on c0"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg><svg viewBox="0 0 40 40" class="on c1"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg><svg viewBox="0 0 40 40" class="on c2"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg><svg viewBox="0 0 40 40" class="on c3"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg></i><span><span class="nw">YouTubeに、</span><span class="nw">子ども向けで<wbr>投稿</span></span><em class="k4">2分</em></a></li></ol><div class="tm"><div><i class="k1" style="flex:5"></i><i class="k2" style="flex:3"></i><i class="k3" style="flex:5"></i><i class="k4" style="flex:2"></i></div><p>ぜんぶで、<wbr>約15分<wbr>（目安）</p></div>
+<h3><span class="nw">子ども向けにする<wbr>理由</span></h3>
+<ul class="wy"><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M39 24a15 15 0 1 1-4.800-11"/><path d="M35.500 4.500v9.500h-9.500"/><path class="f" d="M20.500 17.500v13l10.500-6.500z"/></svg><p>気に入った<wbr>動画は、<wbr>何回も<span class="nw">見てもらえる</span></p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c-11 10-11 24 0 34M24 7c11 10 11 24 0 34"/></svg><p>セリフなしで、<wbr>海外の<wbr>子にも<wbr>伝わる</p></li></ul>
+</section>
+
+<section>
+<h2><span class="nw">使うのは、<wbr>3つ</span></h2>
+<ul class="tl3"><li><h3>ChatGPT</h3><b class="free">無料</b><p>ネタと<wbr>文を<wbr>考える</p><a href="https://chatgpt.com/" target="_blank" rel="noopener">開く</a></li><li><h3>Picsart<small>（AI Playground）</small></h3><b class="pay">有料</b><p>動画を<wbr>作る</p><a href="https://picsart.com/ai-playground/" target="_blank" rel="noopener">開く</a></li><li><h3>YouTube</h3><b class="free">無料</b><p>探す、<wbr>投稿する</p><a href="https://www.youtube.com/" target="_blank" rel="noopener">開く</a></li></ul>
+<div class="cost"><h3><span class="nw">Picsartの<wbr>料金</span></h3>
+<p>動画を<wbr>作るには、<wbr>Proプランに<wbr>入ります。<wbr>月1,699円からです。<wbr>1年分を<wbr>まとめて<wbr>払うときの、<wbr>1か月あたりの<wbr>金額です<wbr>（月払いは<span class="nw">2,429円）。</span></p>
+<div class="film"><p>毎月<b>500</b>クレジットで</p><div class="fr"><div><strong>Veo 3.1</strong><span>1本で 96クレジット</span></div><div class="fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><b>5<small>本</small></b></div><div class="fr"><div><strong>Veo 3.1 Fast</strong><span>1本で 24クレジット</span></div><div class="fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>20<small>本</small></b></div></div>
+<p>作れる<wbr>本数は、<wbr>選ぶ<wbr>AIで<wbr>変わります。<wbr>図は、<wbr>8秒の<wbr>動画の<wbr>例です。<wbr>残った<wbr>クレジットは、<wbr>翌月に<span class="nw">持ちこせません。</span></p>
+<p class="small">金額と<wbr>数は、<wbr>2026年12月の<wbr>時点です。<wbr>申し込む前に、<wbr>Picsartの<wbr>画面で<span class="nw">確かめます。</span></p></div>
+<p>スマホだけでも<wbr>できます。<wbr>長い<wbr>文の<wbr>コピペは、<wbr>パソコンの<span class="nw">ほうが楽です。</span></p>
+</section>
+
+<section class="st" id="s1"><div class="lb"><img src="img/kids-ai-anime-guide/step1.webp" width="1120" height="540" alt=""><div><p>STEP 1</p><h2><span class="nw">伸びている<wbr>動画を</span><span class="nw">3本メモする</span></h2></div></div><p>YouTubeで、<wbr>子ども向けの<wbr>人気動画を<wbr>見ます。<wbr>ここでは、<span class="nw">メモするだけです。</span></p><h3><span class="nw">この言葉で、<wbr>検索する</span></h3><ul class="wd"><li><a href="https://www.youtube.com/results?search_query=kids+animation+shorts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg><span>kids animation shorts</span></a></li><li><a href="https://www.youtube.com/results?search_query=nursery+rhymes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg><span>nursery rhymes</span></a></li><li><a href="https://www.youtube.com/results?search_query=%E5%AD%90%E3%81%A9%E3%82%82%E5%90%91%E3%81%91+%E3%82%A2%E3%83%8B%E3%83%A1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg><span>子ども向け アニメ</span></a></li></ul><h3><span class="nw">見るのは、<wbr>3つ</span></h3><div class="yt"><p class="q">子ども向け アニメ</p><ul><li><img src="img/kids-ai-anime-guide/bear1.webp" width="270" height="480" alt="" loading="lazy"><b>320万回</b><i class=pin>1</i><s>0:10</s><i class="pin p3">3</i></li><li><img src="img/kids-ai-anime-guide/train.webp" width="270" height="480" alt="" loading="lazy"><b>180万回</b></li><li><img src="img/kids-ai-anime-guide/cat.webp" width="270" height="480" alt="" loading="lazy"><b>95万回</b></li></ul><p class="ch"><i class="pin">2</i>くまの動画のチャンネル</p><ul class="s"><li><img src="img/kids-ai-anime-guide/bear1.webp" width="270" height="480" alt="" loading="lazy"></li><li><img src="img/kids-ai-anime-guide/bear2.webp" width="270" height="480" alt="" loading="lazy"></li><li><img src="img/kids-ai-anime-guide/bear3.webp" width="270" height="480" alt="" loading="lazy"></li><li><img src="img/kids-ai-anime-guide/bear4.webp" width="270" height="480" alt="" loading="lazy"></li></ul></div><ol class="pl"><li>再生数が<wbr>多い</li><li>同じ<wbr>キャラが、<wbr>続いている</li><li>10秒くらいで、<wbr>言葉がない</li></ol><p class="small">説明用に<wbr>作った<wbr>図です。<span class="nw">数字は例です。</span></p><h3><span class="nw">見つけたら、<wbr>メモする</span></h3><p>書いたメモは、<wbr>STEP 2の<span class="nw">プロンプトに入ります。</span></p><div class="mm" id="memo"><div><b>①</b><label><span>何が、何をしているか</span><textarea id="m0" rows="1" maxlength="40" autocomplete="off" enterkeyhint="next" placeholder="例：くまが歌う"></textarea></label><label class="v"><span>再生数</span><input type="text" id="v0" maxlength="12" autocomplete="off" enterkeyhint="next" placeholder="320万回"></label></div><div><b>②</b><label><span>何が、何をしているか</span><textarea id="m1" rows="1" maxlength="40" autocomplete="off" enterkeyhint="next" placeholder="例：色を言う列車"></textarea></label><label class="v"><span>再生数</span><input type="text" id="v1" maxlength="12" autocomplete="off" enterkeyhint="next" placeholder="180万回"></label></div><div><b>③</b><label><span>何が、何をしているか</span><textarea id="m2" rows="1" maxlength="40" autocomplete="off" enterkeyhint="next" placeholder="例：子ねこが眠る"></textarea></label><label class="v"><span>再生数</span><input type="text" id="v2" maxlength="12" autocomplete="off" enterkeyhint="next" placeholder="95万回"></label></div></div></section>
+
+<section class="st" id="s2"><div class="lb"><img src="img/kids-ai-anime-guide/step2.webp" width="1120" height="540" alt="" loading="lazy"><div><p>STEP 2</p><h2><span class="nw">ChatGPTに、</span><span class="nw">ネタと<wbr>文を<wbr>頼む</span></h2></div></div><h3><span class="nw">借りるのは、</span><span class="nw">共通点だけ</span></h3><div class="bw"><ul><li><img src="img/kids-ai-anime-guide/bear1.webp" width="270" height="480" alt="" loading="lazy"></li><li><img src="img/kids-ai-anime-guide/train.webp" width="270" height="480" alt="" loading="lazy"></li><li><img src="img/kids-ai-anime-guide/cat.webp" width="270" height="480" alt="" loading="lazy"></li></ul><p class="w1">伸びている動画</p><div class="cm"><p>共通点だけ、借りる</p><span>動物</span><span>音楽</span><span>最後に、気持ちいい動き</span></div><div class="nw1"><img src="img/kids-ai-anime-guide/s2.webp" width="270" height="480" alt="" loading="lazy"><p><small>新しいお話</small><span class="nw">ふくろうの</span><span class="nw">ほしスイッチ</span></p></div></div><p>キャラや<wbr>お話は、<wbr>まねしません。<wbr>共通点だけを<wbr>借りて、<wbr>新しい<span class="nw">お話にします。</span></p><h3><span class="nw">ChatGPTに、</span><span class="nw">①を<wbr>送る</span></h3><div class="pc long" id="c1"><h4><b>①</b><span><span class="nw">ネタを<wbr>10個もらう</span></span></h4><div class="px"><pre id="p1"><span class="l">あなたは、<wbr>子ども向けYouTubeショートを<wbr>何百本も<wbr>伸ばしてきた<wbr>動画プロデューサーです。
+</span><span class="l">2〜6歳の<wbr>子どもが<wbr>何回も<wbr>見たくなる<wbr>「AIアニメの<wbr>ショー<wbr>ト動画」の<wbr>ネタを<wbr>考えてください。
+</span><span class="l">
+</span><span class="l">【参考：伸びている<wbr>動画の<wbr>メモ】
+</span><span class="l"><mark>① くまが<wbr>歌って<wbr>踊る<wbr>｜320万回</mark>
+</span><span class="l"><mark>② 色の<wbr>名前を<wbr>言いながら<wbr>列車が<wbr>走る<wbr>｜180万回</mark>
+</span><span class="l"><mark>③ 子ねこが<wbr>あくびして<wbr>眠る<wbr>｜95万回</mark>
+</span><span class="l">
+</span><span class="l">【やってほしいこと】
+</span><span class="l n">1. 上の<wbr>動画が<wbr>伸びている<wbr>理由を、<wbr>共通点として<wbr>3つに<wbr>まとめる
+</span><span class="l">　<wbr>（キャラ・動き・色・音・長さ・オチの<wbr>目線で）
+</span><span class="l n">2. <wbr>その共通点を<wbr>使って、<wbr>新しい<wbr>ネタを<wbr>10個考える
+</span><span class="l n">3. 内容や<wbr>キャラは<wbr>そのまま<wbr>真似しない。<wbr>借りるのは<wbr>「伸びる<wbr>型」だけ
+</span><span class="l">
+</span><span class="l">【条件】
+</span><span class="l h">・8秒で<wbr>終わる<wbr>1シーン
+</span><span class="l h">・セリフなしでも<wbr>伝わる
+</span><span class="l h">・最初の<wbr>1秒で<wbr>目を<wbr>引く<wbr>色や<wbr>動きがある
+</span><span class="l h">・最後に<wbr>「もう<wbr>1回見たい」と<wbr>思う<wbr>気持ちいい動きがある
+</span><span class="l h">・有名キャラクターや<wbr>ブランドは<wbr>使わない。<wbr>完全オリジナルだけ
+</span><span class="l h">・こわい<wbr>場面、<wbr>危ないまね、<wbr>食べ物を<wbr>粗末にする<wbr>場面は<wbr>入れない
+</span><span class="l h">・同じ<wbr>キャラで<wbr>シリーズに<wbr>しやすい
+</span><span class="l">
+</span><span class="l">【出力】
+</span><span class="l n">1. 伸びている<wbr>共通点<wbr>（3つ・1<wbr>行ずつ）
+</span><span class="l n">2. ネタ10個の<wbr>表
+</span><span class="l">| No | タイトル | 登場キャラ<wbr>（見た<wbr>目を<wbr>一言）<wbr> | 8秒の<wbr>動き | <wbr>使った<wbr>共通点 |
+</span><span class="l">
+</span><span class="l">最後に、<wbr>一番<wbr>伸びそうな<wbr>ネタを<wbr>1つ<wbr>選んで、<wbr>理由を<wbr>1行で<wbr>教えてください。</span></pre></div><button type="button" class="mo" aria-expanded="false">全文を見る</button><p class="pn">色の<wbr>ついた<wbr>所は、<wbr>STEP 1のメモです。</p><button type="button" class="cp" data-copy="p1"><span><b>プロンプトをコピー</b><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg></span></button></div><a class="open" href="https://chatgpt.com/" target="_blank" rel="noopener"><img class="gpt" src="img/kids-ai-anime-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy">ChatGPTを開く</a><h3><span class="nw">ネタを、<wbr>1つ<wbr>選ぶ</span></h3><p>番号を<wbr>押すと、<wbr>②の<span class="nw">プロンプトに入ります。</span></p><div class="idea"><p class="gh"><img class="gpt" src="img/kids-ai-anime-guide/chatgpt.webp" width="180" height="180" alt="" loading="lazy">ネタ10個（例）</p><ol><li><b>1</b>くまの色あて列車</li><li><b>2</b>おやすみ子ねこ</li><li class="on"><b>3</b>ふくろうの ほしスイッチ</li><li class="et"><b>…</b>10まで続く</li></ol></div><div class="no" role="group" aria-label="ネタの番号を選ぶ"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="true">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">7</button><button type="button" aria-pressed="false">8</button><button type="button" aria-pressed="false">9</button><button type="button" aria-pressed="false">10</button></div><h3><span class="nw">同じチャットで、</span><span class="nw">②を<wbr>送る</span></h3><p>英語の文と、<wbr>日本語訳が<span class="nw">返ってきます。</span></p><div class="pc long" id="c2"><h4><b>②</b><span><span class="nw">動画の文を<wbr>もらう</span></span></h4><div class="px"><pre id="p2"><span class="l">表の<wbr>「No.<mark>3</mark>」を<wbr>動画に<wbr>します。
+</span><span class="l">動画を<wbr>作るAIに<wbr>そのまま<wbr>貼れる、<wbr>英語の<wbr>プロンプトを<wbr>作ってください。
+</span><span class="l">
+</span><span class="l">【条件】
+</span><span class="l h">・縦長 9:16、<wbr>8秒、<wbr>1シーン
+</span><span class="l h">・やわらかい<wbr>3Dアニメ風、<wbr>明る<wbr>い光、<wbr>パステルカラー
+</span><span class="l h">・キャラの<wbr>見た<wbr>目を<wbr>具体的に<wbr>（色・形・目・小物）
+</span><span class="l h">・カメラの<wbr>動きを<wbr>入れる<wbr>（ゆっくり<wbr>寄る、<wbr>など）
+</span><span class="l h">・0〜8秒の<wbr>動きを、<wbr>時間の<wbr>順番に<wbr>書く
+</span><span class="l h">・音楽と<wbr>効果音の<wbr>雰囲気を<wbr>1行
+</span><span class="l h">・文字、<wbr>ロゴ、<wbr>字幕、<wbr>実在の<wbr>キャラや<wbr>ブランドは<wbr>入れない
+</span><span class="l h">・最後に<wbr>「Negative:」と<wbr>して、<wbr>入れたくない<wbr>物を<wbr>並べる<wbr>（text, logo, watermark, scary, dark, distorted face, extra limbs）
+</span><span class="l">
+</span><span class="l">【出力】
+</span><span class="l n">1. 英語の<wbr>プロンプト<wbr>（1つの<wbr>枠に<wbr>まとめて、<wbr>コピーしやすく）
+</span><span class="l n">2. 日本語訳<wbr>（確認用）</span></pre></div><button type="button" class="mo" aria-expanded="false">全文を見る</button><button type="button" class="cp" data-copy="p2"><span><b>プロンプトをコピー</b><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg></span></button></div><details class="mk" id="mk"><summary><span class="nw">見本の<wbr>英語の文を<wbr>見る</span></summary><p class="kp"><span class="nw">「ふくろうの<wbr> ほしスイッチ」を、</span><wbr>②の<wbr>条件で<wbr>書いた<wbr>見本です。<wbr>このまま、<wbr>STEP 3でためせます。</p><div class="pc en" id="c3"><h4><span><span class="nw">ふくろうの</span><span class="nw">ほしスイッチ</span></span><img src="img/kids-ai-anime-guide/s3.webp" width="270" height="480" alt="" loading="lazy"></h4><div class="px"><pre id="p3"><span class="l">Vertical 9:16, 8 seconds, one continuous scene. Soft 3D animation style, bright gentle light, pastel colors.
+</span><span class="l">
+</span><span class="l">Character: a small round baby owl with fluffy lavender feathers, a cream face and belly, big shiny dark eyes, a tiny orange beak, pink cheeks, and a little yellow hard hat with a white star on it.
+</span><span class="l">
+</span><span class="l">Setting: a mint green hill at sunset, pink and lavender sky, puffy white clouds. Seven unlit star lamps hang from the sky on thin white strings. A big round coral red button on a white base sits in the middle of the hill.
+</span><span class="l">
+</span><span class="l">Camera: eye level, slowly moving closer to the owl.
+</span><span class="l">
+</span><span class="l">0-2s: The owl hops in from the left, stops next to the button, and looks up at the unlit stars.
+</span><span class="l">2-5s: The owl jumps onto the button with both feet. The button sinks with a soft squish, and the stars light up one by one in yellow, pink, mint, orange and light blue.
+</span><span class="l">5-8s: All the stars twinkle together. The owl smiles with closed eyes, bounces happily, spins once in the air, and lands back on the button.
+</span><span class="l">
+</span><span class="l">Audio: a cheerful music box melody, a soft pop when the button is pressed, and a light chime for each star. No dialogue.
+</span><span class="l">
+</span><span class="l">Negative: text, logo, watermark, subtitles, scary, dark, distorted face, extra limbs, extra wings, flickering</span></pre></div><button type="button" class="cp" data-copy="p3"><span><b>英語の文をコピー</b><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg></span></button></div></details></section>
+
+<section class="st" id="s3"><div class="lb"><img src="img/kids-ai-anime-guide/step3.webp" width="1120" height="540" alt="" loading="lazy"><div><p>STEP 3</p><h2><span class="nw">Picsartに<wbr>貼って</span><span class="nw">動画にする</span></h2></div></div><p>僕が<wbr>つまずいた<wbr>所です。<wbr>上から<span class="nw">順番に押します。</span></p><ol class="ps"><li><div class="ui u1" aria-hidden="true"><i class="tab on">AI Playground</i></div><div><h4><span class="nw">AI Playgroundを<wbr>開く</span></h4><p>Picsartの<wbr>中の、<wbr>動画を<span class="nw">作る所です。</span></p></div></li><li><div class="ui u2" aria-hidden="true"><i class="tab">Image</i><i class="tab on hit">Video</i></div><div><h4><span class="nw kb"><span class="nw">「Video」を</span><wbr>選ぶ</span></h4></div></li><li><div class="ui u3" aria-hidden="true"><i class="sel hit">Veo 3.1 Fast<svg viewBox="0 0 12 8"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg></i></div><div><h4><span class="nw">動画を<wbr>作るAIを</span><span class="nw">選ぶ</span></h4><p>8秒と、<wbr>縦長の<wbr>9:16を<wbr>選べるもの。<span class="nw">図は、一例です。</span></p></div></li><li><div class="ui u4" aria-hidden="true"><i class="ra w">16:9</i><i class="ra t on hit">9:16</i><i class="tab on hit">8秒</i></div><div><h4><span class="nw kb"><span class="nw">「9:16」と</span></span><br><span class="nw kb"><span class="nw">「8秒」に</span>する</span></h4><p>9:16は、<wbr>スマホの<span class="nw">縦長の形です。</span></p></div></li><li><div class="ui u5" aria-hidden="true"><i class="tx hit">Vertical 9:16,<br>8 seconds, one…</i></div><div><h4><span class="nw">英語の文を<wbr>貼る</span></h4><p>STEP 2で<wbr>もらった<wbr>文です。</p></div></li><li><div class="ui u6" aria-hidden="true"><i class="cr">24</i><i class="ge hit">Generate</i></div><div><h4><span class="nw">数を<wbr>見て、</span><span class="nw kb"><span class="nw">「Generate」を</span></span><span class="nw">押す</span></h4><p class="kp"><span class="nw">「24」の</span>ような<wbr>数字が、<wbr>使う<span class="nw">クレジットです。</span></p></div></li></ol><a class="open" href="https://picsart.com/ai-playground/" target="_blank" rel="noopener">AI Playgroundを開く</a><p class="small">説明図です。<wbr>実際の<wbr>画面とは、<wbr>見た<wbr>目や<wbr>言葉が<span class="nw">ちがうことがあります。</span></p><h3><span class="nw">あとは、</span><span class="nw">数分<wbr>待つだけ</span></h3><p>待っている<wbr>間は、<wbr>休憩で<wbr>OKです。</p><h3><span class="nw">思った<wbr>動画と、</span><span class="nw">ちがったら</span></h3><p>ChatGPTの<wbr>同じチャットに、<wbr>ちがった<wbr>所を<wbr>送ります。<wbr>直した<wbr>文を、<wbr>もう一度<wbr>Picsartに貼ります。</p><div class="say"><p>ここが<wbr>違った。<wbr>ボタンを<wbr>押す前に、<wbr>星が<wbr>光っている</p></div></section>
+
+<section class="st" id="s4"><div class="lb"><img src="img/kids-ai-anime-guide/step4.webp" width="1120" height="540" alt="" loading="lazy"><div><p>STEP 4</p><h2><span class="nw">YouTubeに、</span><span class="nw">子ども向けで<wbr>投稿</span></h2></div></div><h3><span class="nw">出す前に、</span><span class="nw">3つ<wbr>確かめる</span></h3><ul class="xo"><li><p class="x"><span>有名な<wbr>キャラに、<wbr>似せる</span></p><p class="o"><span>オリジナルの<wbr>キャラだけ</span></p></li><li><p class="x"><span>ほとんど<wbr>同じ動画を、<wbr>何本も<wbr>出す</span></p><p class="o"><span>キャラは<wbr>同じで、<wbr>お話は<wbr>毎回<wbr>変える</span></p></li><li><p class="x"><span>見ないで<wbr>投稿する</span></p><p class="o"><span>1回見て、<wbr>顔や手の<span class="nw">くずれを確かめる</span></span></p></li></ul><p>プロンプトにも<wbr>条件は<wbr>入っていますが、<wbr>最後は<wbr>自分の<span class="nw">目で見ます。</span></p><h3><span class="nw">タイトルも、</span><span class="nw">ChatGPTに<wbr>頼む</span></h3><p>STEP 2と<wbr>同じチャットで、<span class="nw">この文を送ります。</span></p><div class="pc" id="c4"><div class="px"><pre id="p4"><span class="l">この動画の<wbr>タイトルと<wbr>説明文と<wbr>ハッシュタグを<wbr>作って</span></pre></div><button type="button" class="cp" data-copy="p4"><span><b>この文をコピー</b><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4.800C21.200 4.800 22 5.600 22.500 6.600L26 13.700 33.800 14.800C36 15.100 36.900 17.700 35.300 19.300L29.700 24.800 31 32.600C31.400 34.800 29.100 36.500 27.100 35.400L20 31.700 12.900 35.400C10.900 36.500 8.600 34.800 9 32.600L10.300 24.800 4.700 19.300C3.100 17.700 4 15.100 6.200 14.800L14 13.700 17.500 6.600C18 5.600 18.800 4.800 20 4.800Z"/></svg></span></button></div><a class="open" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTubeを開く</a><h3><span class="nw">視聴者は、</span><span class="nw kb"><span class="nw">「は<wbr>い」を</span><wbr>選ぶ</span></h3><div class="aud"><p>視聴者</p><ul><li class="on"><i></i>は<wbr>い、<wbr>子ども向けです</li><li><i></i>いいえ、<wbr>子ども向けではありません</li></ul></div><p>子ども向けの<wbr>動画は、<wbr>こう<wbr>答えるのが<wbr>YouTubeの<wbr>決まりです。<wbr>選ぶと、<wbr>コメントなど、<wbr>使えなくなる<span class="nw">機能があります。</span></p><h3><span class="nw">同じ動画を、</span><span class="nw">ほかにも<wbr>出す</span></h3><p>インスタの<wbr>リールや、<wbr>TikTokにも<wbr>出せます。<wbr>TikTokには、<wbr>AIで<wbr>作ったことを<wbr>示す<span class="nw">設定があります。</span></p></section>
+
+<section id="check">
+<h2><span class="nw">始める<wbr>前に、</span><span class="nw">確かめること</span></h2>
+<h3><span class="nw">広告の収入には、</span><span class="nw">条件がある</span></h3>
+<p>投稿しただけでは、<wbr>収入になりません。<wbr>条件を<wbr>満たして<wbr>申し込み、<wbr>審査に<span class="nw">通ってからです。</span></p>
+<table class="cd"><thead><tr><td></td><th scope="col"><span class="nw">2027年1月</span><span class="nw">までに</span><span class="nw">申し込む</span></th><th scope="col"><span class="nw">2027年2月</span><span class="nw">から</span></th></tr></thead><tbody><tr><th scope="row">登録者</th><td>1,000人</td><td>1,000人</td></tr><tr><th scope="row"><span class="nw">ショートの</span><span class="nw">再生</span><small>90日で</small></th><td>1,000万回</td><td><b>2,000万回</b></td></tr></tbody></table>
+<p class="small">長い<wbr>動画の、<wbr>見られた<wbr>時間で<wbr>申し込む<wbr>条件も<wbr>あります<wbr>（2026年12月の<wbr>時点）。<wbr>子ども向けの<wbr>動画には、<wbr>見る<wbr>人に<wbr>合わせた<wbr>広告が<wbr>出ません。<wbr>伸びるかどうかは、<wbr>出してみないと<span class="nw">分かりません。</span></p>
+<h3><span class="nw">似た<wbr>動画の<wbr>量産に、</span><span class="nw">気を<wbr>つける</span></h3>
+<p>同じような<wbr>動画を<wbr>大量に<wbr>出すと、<wbr>収益の<wbr>対象から<wbr>外れることが<wbr>あります。<wbr>子ども向けは、<wbr>内容の<wbr>質も<span class="nw">見られます。</span></p>
+<h3><span class="nw">AIを<wbr>使ったことの</span><span class="nw">表示</span></h3>
+<p>投稿のときに、<wbr>AIを<wbr>使ったかを<wbr>答える<wbr>所が<wbr>あります。<wbr>アニメだと<wbr>分かる<wbr>動画は、<wbr><span class="nw">「はい」に</span>しなくて<wbr>よいとされています。<wbr>迷ったら、<a href="https://support.google.com/youtube/answer/14328491?hl=ja" target="_blank" rel="noopener"><wbr>YouTubeの<wbr>説明</a>を見ます。</p>
+<h3>会社のきまり</h3>
+<p>就業規則で<wbr>副業が<wbr>どうなっているか、<wbr>届け出がいるかを<span class="nw">見ておきます。</span></p>
+<h3>確定申告</h3>
+<p>会社員の<wbr>場合、<wbr>副業の<wbr>所得が<wbr>年間20万円を<wbr>超えたら<wbr>確定申告、<wbr>が<wbr>目安です。<wbr>所得は、<wbr>売上から、<wbr>かかった<wbr>費用を<span class="nw">引いた額です。</span></p>
+<p class="small">20万円以下でも、<wbr>住民税の<wbr>申告が<wbr>必要な<wbr>場合が<wbr>あります。<wbr>くわしくは<wbr>専門家に<span class="nw">確認してください。</span></p>
+</section>
+
+<section class="end">
+<img class="ng" src="img/kids-ai-anime-guide/night.webp" width="1120" height="640" alt="7つの星がぜんぶ光って、ふくろうの子がボタンの上でよろこんでいるところ" loading="lazy">
+<h2><span class="nw">まずは、<wbr>動画を</span><span class="nw">3本メモする</span></h2>
+<p>STEP 2までは、<wbr>無料で<wbr>できます。<wbr>ChatGPTが<wbr>出した<wbr>ネタを<wbr>見てから、<wbr>Picsartに<wbr>入るかを<span class="nw">決められます。</span></p>
+<a class="big" href="#s1"><span><b>STEP 1を見る</b></span></a>
+</section>
+
+<!--lg--><aside class="lg lg-end"><p class="lg-q">ほかの始め方も知りたい方へ</p><a class="lg-a" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener"><img src="img/line-gift/guide.webp" width="1200" height="675" alt="ここで特別なご案内です。公式LINEで5大特典を無料プレゼント。5大特典を受け取る" decoding="async"></a><div class="lg-list"><div class="lg-i"><span class="lg-n">1</span><span>いま一番始めやすい<wbr>AIマネタイズ手法</span></div><div class="lg-i"><span class="lg-n">2</span><span>ChatGPT収益化<wbr>プロンプト3選</span></div><div class="lg-i"><span class="lg-n">3</span><span>AIマネタイズ<wbr>神テンプレート</span></div><div class="lg-i"><span class="lg-n">4</span><span>マネタイズのための<wbr>生成AIツール3選</span></div><div class="lg-i"><span class="lg-n">5</span><span>AI×SNSで収益を生む<wbr>リアル事例</span></div></div><a class="lg-a" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener"><img src="img/line-gift/button.webp" width="1200" height="480" alt="気になる方は受け取ってください。ここをタップで受け取る" decoding="async"></a></aside><!--/lg-->
+<div class="last"><p>成果や収益を保証するものではありません</p><p>税金や会社のきまりは、状況によって異なります</p></div>
+</main>
+<script>
+(function(){
+  function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  function id(x){return document.getElementById(x)}
+  function keep(k,v){try{if(v===undefined)return sessionStorage.getItem('kan-'+k)||'';sessionStorage.setItem('kan-'+k,v)}catch(e){return ''}}   // 読みこみ直しても消えないように。タブを閉じると消える
+  document.documentElement.classList.add('js');
+
+  // STEP 1のメモ：書いた行だけが、①のプロンプトに入る。1つも書かないときは、例のまま
+  var rows=all('#p1 .l').filter(function(l){return l.querySelector('mark')}),ex=rows.map(function(l){return l.querySelector('mark').textContent}),m=[0,1,2].map(function(k){return[id('m'+k),id('v'+k)]});
+  function memo(){
+    var w=m.map(function(r){return r.map(function(e){return e.value.replace(/\s+/g,' ').trim()}).filter(Boolean).join('｜')}),on=w.filter(Boolean),t=on.length?on.map(function(x,k){return '①②③'[k]+' '+x}):ex;
+    rows.forEach(function(l,k){l.innerHTML='';l.hidden=!t[k];if(!t[k])return;var a=document.createElement('mark');a.textContent=t[k];l.appendChild(a);l.appendChild(document.createTextNode('\n'))});
+    m.forEach(function(r,k){keep('m'+k,r[0].value);keep('v'+k,r[1].value)});
+  }
+  function grow(){m.forEach(function(r){var e=r[0];e.style.height='';if(e.scrollHeight>e.clientHeight)e.style.height=e.scrollHeight+4+'px'})}   // 長いメモは、欄が下にのびて、ぜんぶ見える
+  m.forEach(function(r,k){
+    r[0].value=keep('m'+k);r[1].value=keep('v'+k);
+    r[0].addEventListener('input',function(){if(/\n/.test(r[0].value)){r[0].value=r[0].value.replace(/\n+/g,' ').trim();r[1].focus()}memo();grow()});      // 改行を押したら、となりの欄へ
+    r[1].addEventListener('input',memo);
+  });
+  memo();grow();window.addEventListener('resize',grow);if(document.fonts)document.fonts.ready.then(grow);
+
+  // ネタの番号：押した番号が、②のプロンプトに入る
+  var no=all('.no button'),n2=document.querySelector('#p2 mark');
+  function pick(b){no.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});n2.textContent=b.textContent;keep('no',b.textContent)}
+  no.forEach(function(b){b.addEventListener('click',function(){pick(b)});if(b.textContent===keep('no'))pick(b)});
+
+  // 長いプロンプトは、はじめは短くしておく
+  all('.pc.long').forEach(function(c){
+    var b=c.querySelector('.mo');c.classList.add('fold');
+    b.addEventListener('click',function(){var f=c.classList.toggle('fold');b.textContent=f?'全文を見る':'短くする';b.setAttribute('aria-expanded',f?'false':'true');if(f&&c.getBoundingClientRect().top<0)c.scrollIntoView()});
+  });
+
+  // コピー：ボタンが下がって、星がともる
+  all('button[data-copy]').forEach(function(b){
+    var l=b.querySelector('b'),label=l.textContent,t;
+    l.setAttribute('aria-live','polite');
+    b.addEventListener('click',function(){
+      var text=id(b.dataset.copy).textContent;
+      function done(ok){
+        l.textContent=ok?'コピーしました':'上の文を、長押しでコピー';b.classList.toggle('done',ok);
+        if(!ok){var c=b.closest('.fold');if(c)c.querySelector('.mo').click()}
+        clearTimeout(t);t=setTimeout(function(){l.textContent=label;b.classList.remove('done')},2500);
+      }
+      function old(){
+        var a=document.createElement('textarea'),ok=false;a.value=text;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+        document.body.appendChild(a);a.select();a.setSelectionRange(0,text.length);try{ok=document.execCommand('copy')}catch(e){}a.remove();done(ok);
+      }
+      if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true)},old);else old();
+    });
+  });
+})();
+</script>
+</body>
+</html>
