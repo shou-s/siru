@@ -537,7 +537,7 @@ footer{padding:0 0 calc(40px + env(safe-area-inset-bottom));background:var(--nig
   function src(f){return 'img/japan-photo-guide/s_'+f+'.webp'}
   function find(v){return btns.filter(function(b){return b.dataset.t===v})[0]}
   function show(v,free){                                   // 機械・写真・小さい写真を合わせる。free：「自分で書く」を選んだとき
-    var b=free?null:find(v||EX),f=b?b.dataset.p:'jiyuu',me=++n,go=f!==mode;
+    var b=free?null:find(v||EX),f=b?b.dataset.p:'jiyuu',go=f!==mode,me=go?++n:n;     // 同じ景色で2回よばれても、1回目の入れかえを止めない
     btns.forEach(function(x){x.setAttribute('aria-pressed',String(b?x===b:x.dataset.p==='jiyuu'))});
     led.textContent=b?b.dataset.n:'自分で書く';pn.hidden=!b;pw.hidden=!!b;pn.textContent=b?b.dataset.t:'';
     pics.forEach(function(i){i.src=src(f)});mode=f;
@@ -573,6 +573,9 @@ footer{padding:0 0 calc(40px + env(safe-area-inset-bottom));background:var(--nig
     });
   });
   var old=keep('theme');mode='jihanki';if(old){put(old);show(old)}
+  var ahead=[];                                            // 16の景色は、ページが出たあとに、先に読みこんでおく（押したら、すぐ変わる）。通信量をおさえる設定のスマホでは、押したときに読みこむ
+  function pre(){if(!(navigator.connection||{}).saveData)setTimeout(function(){btns.forEach(function(b){var i=new Image();i.fetchPriority='low';i.src=src(b.dataset.p);ahead.push(i)})},300)}
+  if(document.readyState==='complete')pre();else addEventListener('load',pre);
 
   // 長いプロンプト：はじめは、えらんだ景色の行まで見せる（行の場所は、スマホの幅で変わる）
   all('.pb').forEach(function(d){
