@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ja" class="koi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#3D2A9A">
+<title>しょう式 Amazon×Threads 商品紹介術</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Yusei+Magic&display=swap" rel="stylesheet">
+<style>
+/* お店の棚と、手書きPOP：穴のあいた板のかべに、白い棚。棚の上に見本の絵、その下に紙をつるす */
+:root{
+  --ink:#2A2138; --sub:#5A5171; --wall:#B6B1F4; --red:#DE211C; --blue:#1B57CF; --grn:#0F7A41; --yel:#FFE23A; --pale:#F1EFFE; --line:#D8D3F2; --hole:#A39CEA; --on:var(--ink); --on2:#463C63; --ya:var(--red);      /* hole：紙の穴、on：かべの上の文字、ya：かべの上の矢印 */
+  --u:calc(min(100vw,480px)/390);          /* スマホの幅390のときの、1px */
+  --body:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif; --pop:"Yusei Magic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;
+  --peg:radial-gradient(circle at 13px 12.500px,#9C95E4 0 2px,transparent 2.700px) 0 0/26px 26px,radial-gradient(circle at 13px 14px,rgba(255,255,255,.5) 0 2.200px,transparent 2.900px) 0 0/26px 26px;
+  --bar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 20' preserveAspectRatio='none'%3E%3Cpath d='M1 0v20M4.500 0v20M8 0v20M13 0v20M16 0v20M20.500 0v20M25 0v20M28 0v20M32.500 0v20M36 0v20M39 0v20M43 0v20' stroke='%232A2138' stroke-width='1.400'/%3E%3Cpath d='M10.500 0v20M22.500 0v20M30.500 0v20' stroke='%232A2138' stroke-width='2.400'/%3E%3C/svg%3E");
+  --mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M3 6.200C32 3.600 58 6.800 92 5.100S160 3.400 197 5.800' fill='none' stroke='%231B57CF' stroke-width='4.200' stroke-linecap='round'/%3E%3C/svg%3E");
+  --hook:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 46'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23827D9C'/%3E%3Cstop offset='.400' stop-color='%23FDFDFF'/%3E%3Cstop offset='1' stop-color='%23918CAB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' width='12' height='15' rx='3.500' fill='%23EFEDF8' stroke='%23A39DC0' stroke-width='.800'/%3E%3Ccircle cx='8' cy='4.600' r='1.700' fill='%238A84A8'/%3E%3Crect x='5' y='9' width='6' height='33' rx='3' fill='url(%23g)'/%3E%3Ccircle cx='8' cy='40.500' r='4.600' fill='url(%23g)'/%3E%3C/svg%3E");
+  --ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none'%3E%3Cpath d='M70 5C38 1 6 10 4 30c-2 19 30 27 62 26 30-1 50-11 50-28C116 11 84 2 44 7' fill='none' stroke='%23DE211C' stroke-width='4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+/* 濃い紫のかべ（html に koi が付いたとき） */
+.koi{--wall:#3D2A9A;--hole:#3D2A9A;--on:#fff;--on2:#fff;--ya:var(--yel);--peg:radial-gradient(circle at 13px 12.500px,#1F1263 0 2px,transparent 2.700px) 0 0/26px 26px,radial-gradient(circle at 13px 14px,rgba(178,156,255,.55) 0 2.200px,transparent 2.900px) 0 0/26px 26px}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--wall)}
+html,body{overflow-x:hidden;overflow-x:clip}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.8;background:#ECEAFB}
+main{position:relative;isolation:isolate;overflow:hidden;overflow:clip;background:var(--peg),var(--wall);background-position:50% 0,50% 0,0 0}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+p{margin:0 0 12px}
+ul,ol{list-style:none;margin:0;padding:0}
+figure,dl,dd{margin:0}
+i,em{font-style:normal}
+button,input,summary{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation;cursor:pointer}
+p,li,dt,dd,h1,h2,h3,h4,h5,a,b,button,span,label,div,figcaption,pre,small,summary{line-break:strict;word-break:keep-all;overflow-wrap:anywhere}
+p,li,dd{text-wrap:pretty}
+a{color:#1447B0;text-decoration-thickness:1.500px;text-underline-offset:4px}
+a .nw{text-decoration:inherit;text-underline-offset:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.nw{display:inline-block;text-indent:0}
+.kb{margin-left:-.45em}
+.kp0{text-indent:-.45em}
+h1,h2,h3,h4{font-family:var(--pop);font-weight:400;font-synthesis:none;margin:0;text-wrap:balance;font-feature-settings:"palt"}
+h1{font-size:clamp(30px,10vw,42px);line-height:1.28}
+h2{font-size:clamp(25px,7.700vw,32px);line-height:1.36}
+h2 em{color:var(--red)}
+h3{font-size:21.500px;line-height:1.72;margin:42px 0 12px;scroll-margin-top:16px}
+.u{padding-bottom:7px;background:var(--mk) 0 100%/100% 8px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.small{font-size:13px;line-height:1.7;color:var(--sub);text-wrap:balance}
+.lo{width:24px;height:24px;flex:none;fill:currentColor}
+.lo.ln{fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
+.wk{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);overflow:visible;fill:none;stroke:var(--ink);stroke-width:2.600;stroke-linecap:round;pointer-events:none}
+.wk path{vector-effect:non-scaling-stroke}
+.bc{flex:none;display:block;width:38px;height:18px;background:var(--bar) 0 0/100% 100% no-repeat}
+header{max-width:480px;margin:0 auto;padding:12px 12px 0}
+.cover{display:block;width:100%;border-radius:10px;box-shadow:0 14px 26px -12px rgba(60,46,140,.7)}
+.wait{aspect-ratio:1;display:grid;place-content:center;gap:4px;text-align:center;border:3px dashed var(--blue);background:#fff;padding:20px}
+.wait span{font-size:14px;color:var(--sub)}
+
+/* 棚：絵の下に、板の上の面（::before）と、手前の面（.rl）。値札の形の見出しがつく */
+.tn{position:relative;max-width:480px;margin:calc(58*var(--u)) auto 0;scroll-margin-top:0}
+.tr{position:relative}
+.tr>img{position:relative;width:100%}
+.tr::before,.rw::before{content:"";position:absolute;left:-100vw;right:-100vw;bottom:calc(5.500*var(--u));height:calc(27*var(--u));background:linear-gradient(#D6D1F1,#EFECFB 60%,#fff)}
+.rl{position:relative;z-index:2;height:calc(33*var(--u));margin-top:calc(-5.500*var(--u))}
+.rl::before,.rw::after{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;bottom:0;height:calc(33*var(--u));background:linear-gradient(#fff,#F5F3FD 50%,#DBD6F2);box-shadow:0 12px 16px -5px rgba(60,46,140,.45)}
+.tg{position:absolute;left:14px;top:calc(-4*var(--u));display:flex;align-items:center;gap:11px;height:calc(42*var(--u));margin:0;padding:0 12px;border-radius:3px;background:#fff;box-shadow:0 1px 2px rgba(40,30,90,.4),0 4px 7px -2px rgba(40,30,90,.35)}
+.tg b{font:400 18px/1 var(--pop);font-synthesis:none;white-space:nowrap}
+.tg.n{background:var(--yel)}
+.tg.n b{font-size:22px;letter-spacing:.02em}
+
+/* つるした紙。穴に、とうめいのひもが通る */
+.cd{position:relative;width:calc(100% - 24px);max-width:456px;margin:26px auto 0;padding:40px 18px 34px;background:radial-gradient(circle at 27px 14px,var(--hole) 0 4.500px,transparent 5.200px),radial-gradient(circle at calc(100% - 27px) 14px,var(--hole) 0 4.500px,transparent 5.200px),#fff;border-radius:5px;box-shadow:0 1px 3px rgba(60,46,140,.3),0 20px 26px -16px rgba(60,46,140,.6)}
+.cd::before{content:"";position:absolute;z-index:1;left:26px;right:26px;top:-27px;height:41px;border:solid #fff;border-width:0 2.500px;filter:drop-shadow(0 1px 1px rgba(60,46,140,.45));pointer-events:none}
+.cd>:last-child{margin-bottom:0}
+.cd>h2{text-align:center;margin-bottom:20px}
+.cd>h2+h3{margin-top:22px}
+.who,.top{margin-top:calc(70*var(--u))}
+.who::before,.top::before{top:-24px;height:46px;left:19px;right:19px;border:0;background:var(--hook) 0 0/16px 46px no-repeat,var(--hook) 100% 0/16px 46px no-repeat}
+
+/* はじめ */
+.first{position:relative;max-width:480px;margin:0 auto;padding-top:34px}
+.lg-top+.first{padding-top:8px}
+.hp{position:relative;z-index:2;margin:0 14px;padding:30px 12px 27px;text-align:center;background:var(--yel);box-shadow:0 2px 3px rgba(60,46,140,.3),0 16px 22px -12px rgba(60,46,140,.6);transform:rotate(-1deg)}
+.tip{margin:calc(26*var(--u)) 14px 0;text-align:center;font:400 19px/1.5 var(--pop);font-feature-settings:"palt";color:var(--on)}
+.tip,.po figcaption p,.end>p{background:radial-gradient(closest-side,var(--wall) 78%,transparent)}
+.tip::after{content:"";display:block;width:11px;height:11px;margin:1px auto 0;border:solid var(--ya);border-width:0 3.500px 3.500px 0;transform:rotate(45deg)}
+.ld{position:relative;margin:-10px 22px 0;padding:30px 18px 18px;background:#fff;border-radius:3px;box-shadow:0 14px 22px -14px rgba(60,46,140,.6)}
+.hs{position:relative;margin-top:calc(-2*var(--u))}
+.rw{position:relative;display:grid;grid-template-columns:1fr 1fr;padding-bottom:calc(27.500*var(--u))}
+.rw+.rw{margin-top:calc(-6*var(--u))}
+.rw::before{bottom:calc(33*var(--u));height:calc(26*var(--u))}
+.rw::after{z-index:0}
+.rw button{position:relative;z-index:1;min-width:0;padding:0;border:0;background:none}
+.rw img{width:100%;transform-origin:50% 88%;transition:transform .2s cubic-bezier(.3,1.600,.5,1)}
+.rw b{position:absolute;left:50%;bottom:calc(-31.500*var(--u));transform:translateX(-50%);display:grid;place-items:center;height:calc(36*var(--u));min-width:calc(112*var(--u));padding:0 10px;border-radius:3px;background:#fff;font:400 calc(18.500*var(--u))/1 var(--pop);font-synthesis:none;white-space:nowrap;box-shadow:0 1px 2px rgba(40,30,90,.4),0 4px 7px -2px rgba(40,30,90,.35)}
+.rw button[aria-pressed=true] img{transform:scale(1.045)}
+.rw button[aria-pressed=true] b{background:var(--yel)}
+.rw button[aria-pressed=true] b::after{content:"";position:absolute;inset:-7px -9px -8px;background:var(--ring) 0 0/100% 100% no-repeat}
+.rw button:active img{transform:scale(.97)}
+.po{position:relative;margin:calc(40*var(--u)) 16px 0}
+.pw{position:relative;padding:14px 16px 12px;background:#fff;border-radius:18px;box-shadow:0 1px 3px rgba(60,46,140,.3),0 20px 26px -14px rgba(60,46,140,.6)}
+.pw::before{content:"";position:absolute;left:var(--nx,26%);top:-13px;width:30px;height:30px;margin-left:-15px;background:#fff;border-radius:5px;transform:rotate(45deg);transition:left .25s}
+.ph{position:relative;display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:14px;line-height:1.5}
+.ph .lo{width:22px;height:22px}
+.pt p{margin:0 0 7px;line-height:1.7}
+.pt .pr{margin-bottom:5px}
+.pr em{display:inline-block;padding:1px 9px;border-radius:3px;background:var(--yel);font-weight:700;font-size:15px;line-height:1.7}
+.lk{color:#1447B0;font-weight:700}
+.lk span{text-decoration:underline;text-decoration-thickness:1.500px;text-underline-offset:4px}
+.pt>img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 62%;margin-top:10px;border-radius:12px;background:var(--pale)}
+.ic{display:flex;gap:16px;margin:11px 0 0!important;color:var(--sub)}
+.go .pt{animation:kaki .45s ease-out}
+.go .pt>img{animation:don .5s .05s cubic-bezier(.25,1.300,.5,1) backwards}
+@keyframes kaki{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes don{from{transform:scale(.9);opacity:.2}}
+.po figcaption{padding:15px 4px 0;text-align:center}
+.po figcaption p{margin:0;color:var(--on2)}
+
+/* 小さい棚 */
+.ms{--w:92px;position:relative;display:block;flex:none;width:var(--w);padding-bottom:6px;border-radius:5px 5px 2px 2px;background:#C9C5F7;overflow:hidden}
+.ms::before{content:"";position:absolute;left:0;right:0;bottom:calc(6px + .0277*var(--w));height:calc(.186*var(--w));background:linear-gradient(#DDD9F6,#fff)}
+.ms::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(6px + .0277*var(--w));background:linear-gradient(#fff,#CFC9EE)}
+.ms img{position:relative;z-index:1;width:100%}
+
+/* こんな人向け */
+.wl{display:grid;gap:16px}
+.wl a{display:grid;grid-template-columns:92px 1fr;gap:15px;align-items:center;text-decoration:none;color:inherit;line-height:1.5}
+.wl b{display:block;font:400 18.500px/1.45 var(--pop);font-synthesis:none;font-feature-settings:"palt"}
+.wl em{display:inline-block;margin-top:5px;font-weight:700;font-size:13.500px;line-height:1.6;color:#1447B0;text-decoration:underline;text-decoration-thickness:1.500px;text-underline-offset:4px}
+
+/* 僕の場合 */
+.prof{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.prof img{width:72px;height:72px;border-radius:50%;flex:none;border:3px solid #fff;box-shadow:0 0 0 3px var(--yel),0 0 0 4.500px var(--ink)}
+.prof b{display:block;font:400 21px/1.4 var(--pop);font-synthesis:none}
+.prof span{display:block;margin-top:2px;font-size:13.500px;line-height:1.6}
+.me .cd{padding-bottom:26px}
+.me h2{font-size:clamp(23px,7vw,29px);text-align:left;margin-bottom:14px}
+.ir{display:grid;grid-template-columns:78px 1fr;gap:16px;align-items:center;margin:0 0 14px}
+.ir .ms{--w:78px}
+.ir>div{position:relative;padding:10px 14px 12px;border-radius:14px;background:var(--pale)}
+.ir>div::before{content:"";position:absolute;left:-7px;top:50%;width:16px;height:16px;margin-top:-8px;background:var(--pale);transform:rotate(45deg);border-radius:2px}
+.ir span{font-size:13px;line-height:1.5;color:var(--sub)}
+.ir p{margin:3px 0 0;font:400 19px/1.45 var(--pop);font-synthesis:none;font-feature-settings:"palt"}
+.ir p span{font-size:inherit;line-height:inherit;color:inherit}
+
+/* 3ステップ・用意するもの・しくみ */
+.ov{display:grid;gap:10px;margin:0 -6px}
+.ov a{display:grid;grid-template-columns:42px 1fr 104px;gap:11px;align-items:center;min-height:82px;padding:9px 10px;border-radius:7px;background:var(--pale);color:inherit;text-decoration:none}
+.on{position:relative;display:grid;place-items:center;width:42px;height:42px;font:400 25px/1 var(--pop);color:var(--red);background:var(--ring) 0 0/100% 100% no-repeat}
+.ov b{display:block;font:400 19.500px/1.35 var(--pop);font-synthesis:none;font-feature-settings:"palt"}
+.ov small{display:block;margin-top:3px;font-size:13px;line-height:1.55;color:var(--sub)}
+.ot{position:relative;display:flex;align-items:flex-end;width:104px;height:66px;padding-bottom:5px;border-radius:5px 5px 2px 2px;background:#C9C5F7;overflow:hidden}
+.ot img{position:relative;z-index:1;width:100%}
+.ot::before{content:"";position:absolute;left:0;right:0;bottom:6px;height:8px;background:linear-gradient(#DDD9F6,#fff)}
+.ot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(#fff,#CFC9EE)}
+.nd{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px -6px 0}
+.nd li{display:grid;grid-template-columns:28px 1fr;gap:4px 8px;align-items:center;align-content:start;padding:13px 11px 12px;border-radius:7px;box-shadow:inset 0 0 0 2px var(--line)}
+.nd .lo{width:27px;height:27px}
+.nd b{font:400 16.500px/1.3 var(--pop);font-synthesis:none;font-feature-settings:"palt"}
+.nd>li>span{grid-column:1/-1;font-size:13px;line-height:1.6;color:var(--sub)}
+.sk{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:14px -6px 22px}
+.sk li{position:relative;text-align:center}
+.sk .ms{--w:calc((min(100vw,480px) - 24px - 24px - 33px)/4);width:100%}
+.sk b{display:block;margin-top:7px;font:400 14.500px/1.4 var(--pop);font-synthesis:none;font-feature-settings:"palt"}
+.sk li+li::before{content:"";position:absolute;z-index:2;left:-12px;top:calc(var(--w,76px)*.42);top:32px;border:solid transparent;border-width:9px 0 9px 13px;border-left-color:var(--red);filter:drop-shadow(0 0 1.500px #fff) drop-shadow(0 0 1.500px #fff)}
+.pop{position:relative;margin:20px 0 18px;padding:24px 24px 23px;background:var(--yel);text-align:center;transform:rotate(-.9deg);box-shadow:0 2px 3px rgba(60,46,140,.25),0 12px 16px -10px rgba(60,46,140,.55)}
+.pop em{color:var(--red)}
+.pop p{margin:0;font:400 20.500px/1.5 var(--pop);font-synthesis:none;font-feature-settings:"palt"}
+
+/* ボタンと、リスト */
+.open{display:flex;align-items:center;justify-content:center;gap:11px;min-height:58px;margin:18px 0;padding:8px 14px;border:2.500px solid var(--ink);border-radius:7px;background:#fff;box-shadow:0 4px 0 var(--ink);text-decoration:none;color:var(--ink);line-height:1.35;text-align:center}
+.open b{font:400 18.500px/1.4 var(--pop);font-synthesis:none;font-feature-settings:"palt"}
+.open::after{content:"";width:9px;height:9px;flex:none;border:solid;border-width:2.500px 2.500px 0 0;transform:rotate(45deg)}
+.open:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.pl{counter-reset:n var(--n,0);display:grid;gap:11px;margin:16px 0}
+.pl li{counter-increment:n;position:relative;padding-left:43px;line-height:1.65;min-height:33px;padding-top:2px}
+.pl li::before{content:counter(n);position:absolute;left:0;top:0;width:33px;height:31px;display:grid;place-items:center;font:400 19px/1 var(--pop);color:var(--red);background:var(--ring) 0 0/100% 100% no-repeat}
+.pin{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--red);color:#fff;font:400 16px/1 var(--pop);flex:none;box-shadow:0 0 0 2px #fff}
+.nf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px -6px 16px}
+.nf li{display:grid;grid-template-rows:42px auto auto;padding:8px 4px 10px;text-align:center;border:2.500px solid var(--red);border-radius:5px;line-height:1.4}
+.nf span{align-self:center;font-size:13px;font-weight:700;line-height:1.45}
+.nf b{font:400 20px/1.25 var(--pop);font-synthesis:none;color:var(--red);white-space:nowrap}
+.nf li:first-child b,.nf b i{font-size:32px;line-height:40px}
+.nf small{font-size:12.500px;color:var(--sub)}
+
+/* コピーする文。ボタンは値札。押すと、赤い光で読みとる */
+.pc{position:relative;margin:16px -6px 0;border-radius:7px;background:var(--pale);overflow:hidden}
+.pc h4{display:flex;align-items:center;gap:10px;padding:11px 15px;background:var(--ink);color:#fff;font-size:18px;line-height:1.5}
+.pb{position:relative}
+pre{margin:0;padding:15px 15px 2px;font:400 15px/1.75 var(--body);white-space:pre-wrap}
+pre .l{display:block}
+pre .h{padding-left:1em;text-indent:-1em}
+mark{padding:2px 5px;border-radius:3px;background:var(--yel);color:inherit;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark:empty::before{content:"ここに入ります";font-weight:400;font-size:13px;color:#574E12}
+.js .pb.cl pre{max-height:330px;overflow:hidden}
+.mo{position:absolute;left:0;right:0;bottom:0;height:84px;border:0;display:flex;align-items:flex-end;justify-content:center;padding:0 0 4px;background:linear-gradient(rgba(241,239,254,0),var(--pale) 42%);font-weight:700;font-size:14px;color:#1447B0}
+.mo span{padding:5px 18px;border-radius:99px;background:#fff}
+.mo span::after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pn{margin:4px 15px 0;font-size:13px;line-height:1.7;color:var(--sub)}
+.cp{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% - 24px);min-height:58px;margin:13px 12px 17px;padding:0 16px 0 18px;border:0;border-radius:5px;background:var(--yel);box-shadow:inset 0 0 0 1.500px rgba(42,33,56,.16),0 4px 0 #D9B400,0 11px 13px -5px rgba(60,46,140,.5);overflow:hidden;transition:transform .08s,box-shadow .08s}
+.cp b{flex:1;font:400 20px/1.35 var(--pop);font-synthesis:none;font-feature-settings:"palt";text-align:center}
+.cp .bc{width:46px;height:28px}
+.cp::after{content:"";position:absolute;right:10px;width:58px;height:3px;top:50%;border-radius:9px;background:#FF2A1F;box-shadow:0 0 9px 3px rgba(255,50,30,.75);opacity:0}
+.cp:active{transform:translateY(3px);box-shadow:inset 0 0 0 1.500px rgba(42,33,56,.16),0 1px 0 #D9B400}
+.cp.done{background:#BDF1CF;box-shadow:inset 0 0 0 1.500px rgba(10,60,30,.2),0 4px 0 #57B981,0 11px 13px -5px rgba(60,46,140,.5)}
+.cp.done::after{animation:pi .5s ease-in-out}
+@keyframes pi{0%{opacity:0;transform:translateY(-16px)}20%,80%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+.bk{display:block;width:max-content;margin:10px auto 0;padding:11px 14px;font-weight:700;font-size:14.500px;line-height:1.6}
+
+/* メモとPOP */
+.fd{display:block;margin-top:12px}
+.fm+.small,.pc+.small,.pc+p{margin-top:14px}
+.fd>span{display:block;margin-bottom:3px;font-weight:700;font-size:14px;line-height:1.6}
+.fd input{width:100%;height:48px;padding:0 12px;border:2px solid #A9A1DC;border-radius:7px;background:#fff;font-size:16px}
+.fd input::placeholder{color:#6E6789;opacity:1}
+.fd input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,87,207,.22)}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+.ch button{position:relative;min-height:48px;padding:0 6px;border:0;border-radius:3px;background:var(--pale);font:400 18px/1.3 var(--pop);font-synthesis:none;box-shadow:0 1px 2px rgba(40,30,90,.35)}
+.ch button[aria-pressed=true]{background:var(--yel)}
+.ch button[aria-pressed=true]::after{content:"";position:absolute;inset:-4px 6px;background:var(--ring) 0 0/100% 100% no-repeat}
+.sg{display:grid;gap:8px;margin:14px 0 0}
+.sg li{display:grid;grid-template-columns:8.600em 1fr;gap:10px;align-items:center;padding:10px 12px;border-radius:5px;background:var(--pale);font-size:14.500px;line-height:1.55}
+.sg b{font:400 17.500px/1.4 var(--pop);font-synthesis:none;font-feature-settings:"palt"}
+.pv{position:relative;margin:14px -6px 18px;padding:20px 14px 66px;border-radius:7px;background:var(--peg),var(--wall);background-position:50% 0,50% 0,0 0;overflow:hidden}
+.pv::before{content:"";position:absolute;left:0;right:0;bottom:18px;height:27px;background:linear-gradient(#D6D1F1,#fff)}
+.pv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:linear-gradient(#fff,#D3CDEF)}
+.pv1{position:relative;z-index:1;display:grid;align-content:center;gap:5px;max-width:306px;min-height:178px;margin:0 auto;padding:30px 20px 24px;background:var(--yel);text-align:center;transform:rotate(-1.200deg);box-shadow:0 2px 3px rgba(60,46,140,.3),0 12px 18px -8px rgba(60,46,140,.55)}
+.pv1::before{content:"";position:absolute;z-index:-1;left:50%;top:100%;width:48px;height:45px;margin-left:-24px;transform:rotate(1.200deg);background:linear-gradient(90deg,#A7A1CF,#fff 45%,#9A94C6) 50% 0/6px 38px no-repeat,radial-gradient(ellipse 23px 6px at 50% 38px,#fff 0 72%,#CFC9EC 78% 98%,transparent)}
+.pv1::after{content:"";position:absolute;left:50%;top:calc(100% - 7px);width:34px;height:13px;margin-left:-17px;border-radius:3px;background:#453C5E}
+.pv1 p{margin:0;font-family:var(--pop);font-synthesis:none;font-feature-settings:"palt";line-height:1.4}
+.pv1 .w{font-size:17px}
+.pv1 .nm{font-size:26px;line-height:1.3;color:var(--red)}
+.pv1 .nm.s{font-size:22px}.pv1 .nm.xs{font-size:18px}
+.pv1 .g{font-size:17px}
+.pv1 .g i{display:block;width:max-content;margin:3px auto 5px;padding:1px 12px;border-radius:99px;background:var(--blue);color:#fff;font-size:14px;line-height:1.7}
+.pv1 .u1{word-break:normal;word-break:auto-phrase;line-break:strict}
+.pk{position:absolute;z-index:1;left:-5px;top:-6px;padding:1px 11px;background:var(--ink);color:#fff;font-size:12.500px;font-weight:700;line-height:1.8;border-radius:3px;transform:rotate(-3deg)}
+.pk.mine{background:var(--red)}
+
+/* 説明図 */
+.fg{position:relative;margin:18px -2px 12px;border:2px solid #C3BCE9;border-radius:16px;background:#FAF9FF;overflow:hidden}
+.fh{display:flex;align-items:center;gap:8px;margin:0;padding:9px 14px;background:#fff;border-bottom:2px solid #E0DBF6;font-size:14.500px;line-height:1.6}
+.fh .lo{width:21px;height:21px}
+.fh em{margin-left:auto;padding:0 10px;border-radius:3px;background:var(--ink);color:#fff;font-size:12px;line-height:1.8}
+.fh .pin{margin-left:auto}
+.ap{padding:0}
+.ap s{display:block;height:9px;border-radius:9px;background:#D9D4EE;text-decoration:none}
+.a1{position:relative;padding:13px 14px 74px}
+.a1>.pin{position:absolute;left:18px;top:17px}
+.a2{position:relative}
+.a2 img{width:100%;height:168px;object-fit:cover;border-radius:10px}
+.sh{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(40,30,90,.4)}
+.a2 .pin{position:absolute;right:48px;top:6px}
+.a3{padding:12px 2px 0}
+.a3 b{display:block;font-size:15px;line-height:1.5;margin-bottom:8px}
+.a3 s{width:88%}
+.a3 s+s{width:56%;margin-top:8px}
+.a4{position:relative;margin-top:-52px;padding:16px 14px 14px;border-radius:18px 18px 0 0;background:#fff;box-shadow:0 -6px 18px rgba(60,46,140,.28)}
+.a4 p{display:flex;align-items:center;gap:12px;min-height:38px;margin:0;padding:5px 10px}
+.a4 s{width:46%}
+.a4 .r{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#E6E2F6}
+.a4 .r .lo{width:19px;height:19px}
+.a4 .hi{margin:4px 0;padding:8px 10px;border-radius:10px;background:#FFF7C2;box-shadow:inset 0 0 0 2.500px var(--ink)}
+.a4 .hi b{font-size:14.500px;line-height:1.45;letter-spacing:-.015em}
+.a4 .hi .r{background:#fff}
+.a4 .pin{margin-left:auto}
+.me2{width:max-content;max-width:86%;margin:14px 13px 0 auto;padding:8px 15px;border-radius:17px 17px 4px 17px;background:#DEEAFF;font-size:14.500px;line-height:1.6}
+.an{padding:12px 15px 15px}
+.an p{margin:0 0 7px;line-height:1.7}
+.an p:last-child{margin:0}
+.na{position:relative;margin:16px -6px 18px;padding:17px 16px 19px;border-radius:4px;background:linear-gradient(transparent 31px,#E4E0F5 31px 32px) 0 6px/100% 32px,#FFFEF8;box-shadow:0 1px 3px rgba(60,46,140,.35),0 12px 16px -12px rgba(60,46,140,.6)}
+.na p{margin:0}
+.n0,.n2{width:max-content;padding:1px 12px;border-radius:3px;background:#E4E0F5;font-weight:700;font-size:13px;line-height:1.75}
+.n2{margin-top:15px!important;background:var(--red);color:#fff}
+.n1{padding-top:7px;font-size:16px;line-height:1.85}
+.n1,.n1 .nw{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2.500px}
+.n3{padding-top:6px;font:400 20.500px/1.6 var(--pop);font-synthesis:none;font-feature-settings:"palt";color:var(--red)}
+.cm .c1{padding:13px 14px 14px}
+.cm p{position:relative;margin:0}
+.cm .pr,.cm .lk{display:flex;align-items:center;gap:10px;min-height:32px}
+.c2{position:relative;margin:7px 0;padding:8px 44px 9px 11px;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 1.500px var(--line)}
+.c2 p{line-height:1.65}
+.c2 .pin{position:absolute;right:10px;top:10px}
+.dd{font-size:13.500px;color:var(--sub)}
+.bt{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin-top:8px!important}
+.bt b{padding:6px 24px;border-radius:99px;background:#1B1724;color:#fff;font-size:15px;line-height:1.6}
+.bt .pin{order:-1}
+.wy{display:grid;gap:12px;margin:14px 0 30px}
+.wy div{display:grid;grid-template-columns:106px 1fr;gap:13px;align-items:start}
+.wy dt{display:grid;place-items:center;min-height:42px;background:var(--yel);font:400 18px/1.3 var(--pop);font-synthesis:none;font-feature-settings:"palt";transform:rotate(-1.500deg);box-shadow:0 1px 3px rgba(40,30,90,.35)}
+.wy dd{font-size:15px;line-height:1.7}
+
+/* レシート */
+.rc{--z:radial-gradient(circle 6px at 50% 0,transparent 96%,#000) 0 0/14px 51% repeat-x,radial-gradient(circle 6px at 50% 100%,transparent 96%,#000) 0 100%/14px 51% repeat-x;position:relative;max-width:316px;margin:0 auto 8px;padding:30px 18px 20px;background:#F4F1E6;-webkit-mask:var(--z);mask:var(--z)}
+.rc h4{margin-bottom:12px;text-align:center;font-size:20px;line-height:1.4}
+.rc label{position:relative;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;min-height:48px;padding:7px 0;border-top:1.500px dashed #BDB59B;font-size:14.500px;line-height:1.55;cursor:pointer}
+.rc input{position:relative;width:26px;height:26px;margin:0;appearance:none;-webkit-appearance:none;border:2px solid var(--ink);border-radius:4px;background:#fff;cursor:pointer}
+.rc input:checked::after{content:"";position:absolute;left:-1px;top:-9px;width:34px;height:31px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 31'%3E%3Cpath d='M4 17c3 3 5 6 7 10C15 17 22 8 31 3' fill='none' stroke='%23DE211C' stroke-width='4.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% no-repeat}
+.to{display:flex;justify-content:space-between;align-items:center;min-height:62px;margin:0;padding-top:6px;border-top:3px double #8D8568;font-size:15px}
+.to span{font:400 22px/1.3 var(--pop)}
+.ok{position:absolute;left:50%;bottom:17px;display:grid;place-items:center;width:74px;height:74px;margin-left:-28px;border:4px solid var(--red);border-radius:50%;color:var(--red);font:400 31px/1 var(--pop);transform:rotate(-14deg);opacity:0;pointer-events:none}
+.rc.all .ok{opacity:.9;animation:oku .3s cubic-bezier(.2,1.500,.5,1)}
+@keyframes oku{from{transform:rotate(-14deg) scale(1.900);opacity:0}}
+.ka{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
+.ka li{flex:1 1 auto;padding:10px 8px;text-align:center;background:var(--yel);font:400 18.500px/1.4 var(--pop);font-synthesis:none;white-space:nowrap;box-shadow:0 1px 3px rgba(40,30,90,.35)}
+.ka li:nth-child(1){transform:rotate(-1.500deg)}.ka li:nth-child(3){transform:rotate(1.400deg)}
+
+/* 困ったとき・始める前に */
+.qa{display:grid;gap:9px;margin:0 -6px}
+.qa details{border-radius:5px;background:var(--pale)}
+.qa summary{display:grid;grid-template-columns:26px 1fr 14px;gap:10px;align-items:center;min-height:58px;padding:10px 13px;list-style:none;cursor:pointer;font:400 18px/1.4 var(--pop);font-synthesis:none;font-feature-settings:"palt"}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"？";font-size:25px;line-height:1;color:var(--red);text-align:center;margin-left:-3px}
+.qa summary::after{content:"";width:10px;height:10px;margin-top:-5px;border:solid var(--ink);border-width:0 2.500px 2.500px 0;transform:rotate(45deg);transition:transform .2s}
+.qa details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+.qa details>div{padding:0 14px 15px 49px}
+.qa details p{margin:0;font-size:15px;line-height:1.75}
+.dm{display:grid;gap:9px;margin:14px 0}
+.dm li{position:relative;padding:0 0 0 38px;line-height:1.65}
+.dm li::before{content:"";position:absolute;left:2px;top:1px;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4.500C9 9 15 15 20 20.500M20.500 3.500C15 9 9 15 3.500 20.500' fill='none' stroke='%23DE211C' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100%}
+
+/* さいご */
+.end{margin-top:calc(46*var(--u));padding-bottom:56px;text-align:center}
+.end h2{position:absolute;z-index:1;display:grid;place-content:center;font-size:calc(33*var(--u));line-height:1.3}
+.end>p{margin:calc(34*var(--u)) 24px 0;font-weight:700;color:var(--on)}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:236px;min-height:62px;margin-top:18px;padding:0 26px;border-radius:7px;background:var(--yel);color:var(--ink);text-decoration:none;border:2.500px solid var(--ink);box-shadow:0 5px 0 var(--ink),0 16px 18px -6px rgba(60,46,140,.6)}
+.big b{font:400 22px/1 var(--pop);font-synthesis:none}
+.big::after{content:"";width:10px;height:10px;border:solid;border-width:3px 3px 0 0;transform:rotate(-45deg);margin-top:6px}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+footer{position:relative;padding:8px 0 calc(40px + env(safe-area-inset-bottom));background:#ECEAFB;border-top:8px solid #D3CDF0}
+.last{padding:12px 20px 0;text-align:center;font-size:13px;line-height:1.75;color:#463C63}
+.last p{margin:0}
+
+/* 濃い紫のかべでは、紙と棚の影を濃くする */
+.koi :is(.hp,.ld,.pw,.cover){box-shadow:0 2px 3px rgba(12,3,60,.4),0 16px 22px -10px rgba(12,3,60,.8)}
+.koi .cd{box-shadow:0 1px 3px rgba(12,3,60,.5),0 20px 26px -14px rgba(12,3,60,.8)}
+.koi .rl::before,.koi .rw::after{box-shadow:0 14px 18px -4px rgba(12,3,60,.7)}
+.koi :is(.rw,.end) :focus-visible{outline-color:var(--yel)}
+
+@media(max-width:350px){h3{font-size:20px}.c2{padding-right:38px;padding-left:9px}.c2 .pin{right:8px}.cm .c2 p{font-size:14.500px}.cd{padding-left:14px;padding-right:14px}.wl a{grid-template-columns:78px 1fr;gap:12px}.wl .ms{--w:78px}.wl b{font-size:17px}.ov a{grid-template-columns:36px 1fr 84px;gap:9px}.on{width:36px;height:37px;font-size:22px}.ot{width:84px;height:58px}.ov b{font-size:17.500px}.sg li{grid-template-columns:7.800em 1fr}.sg b{font-size:16px}.nf span{font-size:12px}.nf b{font-size:17px}.nf li:first-child b,.nf b i{font-size:27px}.sk b{font-size:13px}.pop p{font-size:18px}.nd li{grid-template-columns:1fr}.tg.n b{font-size:20px}.cp b{font-size:18px}.ka li{font-size:17px}.wy div{grid-template-columns:92px 1fr}.wy dt{font-size:16px}.ir p{font-size:17.500px}.pv1 .nm{font-size:23px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="lg-css">
+.lg{box-sizing:border-box;width:100%;max-width:560px;margin:28px auto!important;padding:0 14px;text-align:center;color:#1b2648;font-size:16px;line-height:1.8}
+.lg .lg-a{display:block;margin:0;padding:0;border:0;background:none;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.lg .lg-a img{display:block;width:100%;max-width:100%;height:auto;margin:0;padding:0;border:0;border-radius:14px;box-shadow:0 6px 20px rgba(90,70,20,.2)}
+.lg .lg-tap{margin:10px 0 0;font-size:14px;line-height:1.6;font-weight:700;color:#5d5540}
+.lg .lg-list{box-sizing:border-box;margin:18px 0;padding:6px 16px;background:#fff;border:2px solid #dcc387;border-radius:14px;text-align:left}
+.lg .lg-i{display:flex;gap:12px;align-items:center;margin:0;padding:11px 0;border-bottom:1px dashed #e4d6b2;font-size:15px;line-height:1.5;font-weight:700;color:#1b2648;word-break:keep-all;letter-spacing:0}
+.lg .lg-i:last-child{border-bottom:0}
+.lg .lg-n{flex:none;width:30px;height:30px;border-radius:50%;background:#9a6d17;color:#fff;font-size:14px;line-height:30px;text-align:center}
+.lg .lg-q{display:inline-block;margin:0 0 14px;padding:4px 18px;border-radius:12px;background:#fffdf6;font-size:18px;line-height:1.6;font-weight:800;color:#1b2648}
+.lg .lg-tap{display:inline-block;padding:2px 12px;border-radius:999px;background:#fffdf6}
+</style>
+</head>
+<body>
+<main>
+<header><img class="cover" src="img/amazon-threads-guide/cover.webp" width="1080" height="1080" alt="しょう式 Amazon×Threads 商品紹介術。商品選びから投稿まで3ステップ"></header>
+<!--lg--><aside class="lg lg-top"><a class="lg-a" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener"><img src="img/line-gift/top.webp" width="1200" height="480" alt="電気工事士がゼロから始めたAIマネタイズの教科書。5大特典を無料プレゼント。特典を受け取る" decoding="async"></a><p class="lg-tap">タップで受け取れます</p></aside><!--/lg-->
+
+<section class="first">
+<div class="hp"><svg class="wk" viewBox="0 0 334 132" preserveAspectRatio="none" aria-hidden="true"><path d="M-5.0 -0.1Q37.6 0.2 58.9 0.6Q80.2 1.1 101.6 0.5Q122.9 -0.1 144.2 -0.0Q165.5 0.0 186.8 0.1Q208.1 0.2 229.4 -0.3Q250.8 -0.8 272.1 -0.4Q293.4 0.0 314.7 0.2L336.0 0.3M333.2 -3.0Q335.1 43.7 334.8 67.0Q334.5 90.3 334.8 113.7L335.1 137.0M339.0 131.2Q296.3 131.5 275.0 132.3Q253.6 133.2 232.3 132.0Q210.9 130.7 189.6 130.8Q168.2 130.8 146.9 131.2Q125.6 131.6 104.2 131.6Q82.9 131.7 61.5 132.3Q40.2 132.9 18.8 133.1L-2.5 133.3M0.1 136.0Q-1.1 89.0 -1.0 65.5Q-0.8 42.0 -0.7 18.5L-0.7 -5.0"/></svg><h1><span class="nw">Amazonの<wbr>商品を、</span><br><span class="nw">Threadsで</span><span class="nw">紹介する</span></h1></div>
+<p class="ld">お店の<wbr>手書きPOPのように、<wbr>商品の<wbr>いいところを<wbr>短く<wbr>書いて、<span class='nw'><wbr>Threads<wbr><span class="nw">（スレッズ）に</span></span><wbr>投稿します。<wbr>紹介文の<wbr>下書きは、<wbr>ChatGPTに<wbr>頼みます。<wbr>スマホ1つで<span class="nw">進められます。</span></p>
+<p class="tip">商品を<wbr>押すと、<wbr>投稿の<span class="nw">見本が変わります</span></p>
+<div class="hs" role="group" aria-label="商品の見本"><div class="rw"><button type="button" data-p="fan" aria-pressed="false"><img src="img/amazon-threads-guide/i_fan.webp" width="640" height="600" alt=""><b>暑さ対策</b></button><button type="button" data-p="gift" aria-pressed="false"><img src="img/amazon-threads-guide/i_gift.webp" width="640" height="600" alt=""><b>ギフト</b></button></div><div class="rw"><button type="button" data-p="box" aria-pressed="true"><img src="img/amazon-threads-guide/i_box.webp" width="640" height="600" alt=""><b>収納</b></button><button type="button" data-p="chop" aria-pressed="false"><img src="img/amazon-threads-guide/i_chop.webp" width="640" height="600" alt=""><b>時短グッズ</b></button></div></div>
+<figure class="po" id="po"><div class="pw"><p class="ph"><svg class="lo threads" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg><b>投稿の見本</b></p><div class="pt"><p class="pr"><em>PR・AIで作成</em></p><p data-s="a">片づけたいのに、<wbr>床に物がたまっていく人へ。</p><p data-s="b">タオルも<wbr>おもちゃも、<wbr>まとめて<wbr>入れておける<wbr>箱です。<span class="nw">重ねて置けます。</span></p><p data-s="y">使わない<wbr>日は、<wbr>たたむと<wbr>ぺたんこ。<wbr>ここが、<wbr>いいなと<span class="nw">思いました。</span></p><p>気になる<wbr>人は<wbr>チェックしてみてね</p><p class="lk"><span>自分専用のリンク</span></p><img data-pic src="img/amazon-threads-guide/ph_box.webp" width="800" height="600" alt=""><p class="ic" aria-hidden="true"><svg class="lo ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C5 15.500 2.800 12 2.800 8.700A4.700 4.700 0 0 1 12 7.200a4.700 4.700 0 0 1 9.200 1.500c0 3.300-2.200 6.800-9.200 11.800z"/></svg><svg class="lo ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.500 5.300 16A8.700 8.700 0 1 1 8.700 19.400z"/></svg></p></div></div><figcaption><p class="small">商品も<wbr>投稿も、<wbr>説明用に<span class="nw">作った見本です。</span></p></figcaption></figure>
+</section>
+
+<section class="cd who">
+<h2><span class="nw">こんな<wbr>人向けです</span></h2>
+<ul class="wl"><li><a href="#s1"><i class="ms"><img src="img/amazon-threads-guide/w1.webp" width="300" height="300" alt="" loading="lazy"></i><span><b><span class="nw">何を<wbr>紹介すれば</span><span class="nw">いいか<wbr>分からない</span></b><em>STEP 1で、ジャンルから決める</em></span></a></li><li><a href="#s2"><i class="ms"><img src="img/amazon-threads-guide/w2.webp" width="300" height="300" alt="" loading="lazy"></i><span><b><span class="nw">文章を<wbr>書くのが</span><span class="nw">苦手</span></b><em>STEP 2で、ChatGPTに頼む</em></span></a></li><li><a href="#s2"><i class="ms"><img src="img/amazon-threads-guide/w3.webp" width="300" height="300" alt="" loading="lazy"></i><span><b><span class="nw">投稿が、<wbr>売り込みっぽく</span><span class="nw">なってしまう</span></b><em>STEP 2で、自分の言葉に直す</em></span></a></li></ul>
+</section>
+
+<section class="tn me" id="me"><div class="tr"><img src="img/amazon-threads-guide/me.webp" width="1170" height="470" alt="商品を送る段ボール箱が、ならんでいる" loading="lazy"></div><div class="rl"><p class="tg"><b>僕の場合</b><i class="bc" aria-hidden="true"></i></p></div><div class="cd"><div class="prof"><img src="img/amazon-threads-guide/shou.webp" width="480" height="480" alt="しょう" loading="lazy"><div><b>しょう</b><span>電気工事士として<wbr>働きながら、<wbr>AIの<wbr>副業に<wbr>取り組んでいます</span></div></div>
+<h2><span class="nw">友人に、<wbr>商品の<wbr>紹介を</span><span class="nw"><em>頼まれました</em></span></h2>
+<div class="ir"><i class="ms"><img src="img/amazon-threads-guide/f5.webp" width="300" height="300" alt="" loading="lazy"></i><div><span>Amazonで<wbr>物販をしている<wbr>友人</span><p><span class="nw kb">「SNSで、<wbr>商品を</span><span class="nw">紹介してほしい」</span></p></div></div>
+<p>僕が<wbr>始めたのは、<wbr>これが<span class="nw">きっかけです。</span></p>
+<p>この特典に<wbr>まとめたのは、<wbr>自分で<wbr>選んだ<wbr>商品を、<wbr>自分専用の<wbr>リンクで<span class="nw">紹介する方法です。</span></p>
+<p>頼まれて<wbr>紹介するときも、<wbr><span class="nw">「PR」と</span><wbr>書いておくと<wbr>安心です。<wbr>書き方は、<wbr>STEP 3にあります。</p></div></section>
+
+<section class="cd top">
+<h2><span class="nw">やることは、</span><span class="nw"><em>3ステップ</em></span></h2>
+<ol class="ov"><li><a href="#s1"><i class="on">1</i><span><b><span class="nw">商品を<wbr>選ぶ</span></b><small>自分専用の<wbr>リンクも<wbr>作ります</small></span><i class="ot"><img src="img/amazon-threads-guide/s1.webp" width="1170" height="508" alt="" loading="lazy"></i></a></li><li><a href="#s2"><i class="on">2</i><span><b><span class="nw">紹介文を<wbr>作る</span></b><small>ChatGPTに<wbr>頼んで、<wbr>自分の言葉に<wbr>直します</small></span><i class="ot"><img src="img/amazon-threads-guide/s2.webp" width="1170" height="499" alt="" loading="lazy"></i></a></li><li><a href="#s3"><i class="on">3</i><span><b><span class="nw">Threadsに</span><span class="nw">投稿する</span></b><small><span class="nw">「PR」の</span><wbr>表示を<wbr>入れます</small></span><i class="ot"><img src="img/amazon-threads-guide/s3.webp" width="1170" height="556" alt="" loading="lazy"></i></a></li></ol>
+<h3><span class="u"><span class="nw">用意するもの</span></span></h3>
+<ul class="nd"><li><svg class="lo ln" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.600"/><path d="M10.500 19h3"/></svg><b><span class="nw">スマホ</span></b><span>選ぶのも、<wbr>書くのも、<wbr>投稿も</span></li><li><svg class="lo gpt" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><b><span class="nw">ChatGPT</span></b><span>紹介文の<wbr>下書きを<wbr>頼みます</span></li><li><svg class="lo threads" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg><b><span class="nw">Threads</span><span class="nw">（スレッズ）</span></b><span>アカウントは<wbr><span class="nw">「公開」に</span><wbr>します</span></li><li><svg class="lo ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.500V4.500A1.500 1.500 0 0 1 4.500 3h7L21 12.500 12.500 21z"/><circle cx="7.800" cy="7.800" r="1.500"/></svg><b><span class="nw">Amazon</span><span class="nw">アソシエイト</span></b><span>登録は<wbr>無料。<wbr>審査が<wbr>あります</span></li></ul>
+<h3><span class="u"><span class="nw">紹介料が<wbr>入るしく<wbr>み</span></span></h3>
+<ol class="sk"><li><i class="ms"><img src="img/amazon-threads-guide/f1.webp" width="300" height="300" alt="" loading="lazy"></i><b><span class="nw">投稿を</span><br><span class="nw">見る</span></b></li><li><i class="ms"><img src="img/amazon-threads-guide/f2.webp" width="300" height="300" alt="" loading="lazy"></i><b><span class="nw">リンクを</span><br><span class="nw">押す</span></b></li><li><i class="ms"><img src="img/amazon-threads-guide/f3.webp" width="300" height="300" alt="" loading="lazy"></i><b><span class="nw">Amazonで</span><br><span class="nw">買う</span></b></li><li><i class="ms"><img src="img/amazon-threads-guide/f4.webp" width="300" height="300" alt="" loading="lazy"></i><b><span class="nw">紹介料が</span><br><span class="nw">入る</span></b></li></ol>
+<div class="pop"><svg class="wk" viewBox="0 0 330 96" preserveAspectRatio="none" aria-hidden="true"><path d="M-4.0 -0.6Q38.0 0.1 58.9 -0.1Q79.9 -0.3 100.9 -0.0Q121.9 0.2 142.8 0.3Q163.8 0.3 184.8 -0.4Q205.8 -1.0 226.7 -1.1Q247.7 -1.2 268.7 -0.2Q289.7 0.8 310.6 0.1L331.6 -0.6M330.6 -2.4Q328.8 31.7 329.4 48.8Q330.1 65.9 329.6 82.9L329.2 100.0M334.0 96.1Q292.0 95.7 271.0 96.3Q250.0 96.8 229.0 96.3Q208.0 95.7 187.0 95.4Q166.0 95.1 145.0 95.5Q124.0 95.9 103.0 95.7Q82.0 95.4 61.0 95.5Q40.0 95.6 19.0 96.3L-2.0 97.0M0.6 99.2Q0.2 64.8 -0.1 47.6Q-0.5 30.4 -0.8 13.2L-1.1 -4.0"/></svg><p><span class="nw">紹介するだけでは、</span><span class="nw">紹介料は<em><wbr>入りません</em></span></p></div>
+<p>投稿を<wbr>見た<wbr>人が、<wbr>あなた専用の<wbr>リンクから<wbr>買ったときに、入ります。</p>
+</section>
+
+<section class="tn" id="prep"><div class="tr"><img src="img/amazon-threads-guide/prep.webp" width="1170" height="480" alt="「準備中」の札と、申し込みの紙" loading="lazy"></div><div class="rl"><p class="tg"><b>はじめの準備</b><i class="bc" aria-hidden="true"></i></p></div><div class="cd"><h2><span class="nw">Amazonアソシエイトに</span><span class="nw"><em>登録する</em></span></h2><p>自分専用の<wbr>リンクを<wbr>作るための、<wbr>Amazonの<wbr>紹介<span class="nw">プログラムです。</span></p><a class="open" href="https://affiliate.amazon.co.jp/" target="_blank" rel="noopener"><svg class="lo ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.500V4.500A1.500 1.500 0 0 1 4.500 3h7L21 12.500 12.500 21z"/><circle cx="7.800" cy="7.800" r="1.500"/></svg><b><span class="nw">Amazonアソシエイトを</span><span class="nw">開く</span></b></a><ol class="pl"><li>「Amazonアソシエイト・パートナーズ<span class="nw">プログラム」に申し込む</span></li><li>紹介に<wbr>使う<wbr>Threadsの<wbr>URLと、<wbr>発信の<span class="nw">内容を入れる</span></li><li>審査を<wbr>待つ間に、<wbr>プロフィールと<span class="nw">投稿を整える</span></li></ol><p>審査には、<wbr>数日かかることが<wbr>あります。<wbr>投稿を<wbr>始める<wbr>前に、<span class="nw">すませておきます。</span></p><h3><span class="u"><span class="nw">申し込む前に、</span><span class="nw">見ておく<wbr>目安</span></span></h3><ul class="nf"><li><span>Threadsの<wbr>設定</span><b>公開</b><small>にしておく</small></li><li><span>自分で書いた<wbr>投稿</span><b><i>10</i>件</b><small>くらい</small></li><li><span>フォロワーか<wbr>「いいね」</span><b><i>500</i></b><small>くらい</small></li></ul><p>申し込みから<wbr>180日以内に、<wbr>自分の<wbr>リンクから<wbr>3件売れると、<wbr>あらためて<span class="nw">審査があります。</span></p><p class="small">2027年1月に<wbr>調べた<wbr>内容です。<wbr>変わることがあるので、<wbr>始めるときに、<wbr>公式の<wbr>ページで<span class="nw">確かめてください。</span></p><h3><span class="u"><span class="nw">プロフィールに<wbr>入れる<wbr>文</span></span></h3><p>アソシエイトに<wbr>登録した<wbr>人が、<wbr>プロフィールなどに<wbr>書く、<span class="nw">決まった文です。</span></p><label class="fd"><span>Threadsのアカウント名</span><input type="text" data-f="acc" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="アカウント名"></label><div class="pc" id="c3"><pre id="p3"><span class="l">Amazonの<wbr>アソシエイトとして、<wbr><mark data-k="acc">（アカウント名）</mark>は<wbr>適格販売に<wbr>より<wbr>収入を<wbr>得ています。</span></pre><button type="button" class="cp" data-copy="p3"><b>この文をコピー</b><i class="bc" aria-hidden="true"></i></button></div></div></section>
+
+<section class="tn" id="s1"><div class="tr"><img src="img/amazon-threads-guide/s1.webp" width="1170" height="508" alt="白い商品がならぶ中に、色のついた収納ボックスが1つ。「これ！」のPOPが立っている" loading="lazy"></div><div class="rl"><p class="tg n"><b>STEP 1</b><i class="bc" aria-hidden="true"></i></p></div><div class="cd"><h2><span class="nw">商品を<em><wbr>選ぶ</em></span></h2><h3><span class="u"><span class="nw">ジャンルを、<wbr>1つ<wbr>決める</span></span></h3><p>自分が<wbr>紹介しやすいものにします。<wbr>たとえば、<wbr>この4つです。<wbr>押すと、<wbr>メモの<wbr>例が<span class="nw">変わります。</span></p><div class="ch" role="group" aria-label="ジャンルの例"><button type="button" data-p="fan" aria-pressed="false">暑さ対策</button><button type="button" data-p="gift" aria-pressed="false">ギフト</button><button type="button" data-p="box" aria-pressed="true">収納</button><button type="button" data-p="chop" aria-pressed="false">時短グッズ</button></div><h3><span class="u"><span class="nw">その中から、</span><span class="nw">商品を<wbr>探す</span></span></h3><ul class="sg"><li><b><span class="nw">売れ筋</span></b><span>ランキングを<wbr>見る</span></li><li><b><span class="nw">季節に合うもの</span></b><span>暑い<wbr>時期、<wbr>お祝いの<wbr>時期</span></li><li><b><span class="nw">いつも<wbr>使うもの</span></b><span>毎日の<wbr>暮らしの<wbr>道具</span></li></ul><a class="open" href="https://www.amazon.co.jp/gp/bestsellers" target="_blank" rel="noopener"><svg class="lo ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M4.500 21v-7h5v7M9.500 21V8h5v13M14.500 21v-9h5v9"/></svg><b><span class="nw">Amazonの</span><span class="nw">ランキングを<wbr>開く</span></b></a><p>はじめは、<wbr>自分が<wbr><span class="nw">「いいな」と</span><wbr>思えるものや、<wbr>使う場面が<wbr>思い浮かぶものを選びます。</p><h3 id="memo"><span class="u"><span class="nw">商品のことを、<wbr>メモする</span></span></h3><p>書くと、<wbr>POPが<wbr>できていきます。<wbr>同じ<wbr>言葉が、<wbr>STEP 2の<span class="nw">文にも入ります。</span></p><div class="pv" id="pv"><div class="pv1"><svg class="wk" viewBox="0 0 300 176" preserveAspectRatio="none" aria-hidden="true"><path d="M-5.0 -0.5Q38.9 -1.0 60.8 -0.3Q82.7 0.4 104.6 -0.4Q126.6 -1.2 148.5 -0.5Q170.4 0.1 192.4 -0.1Q214.3 -0.4 236.2 -0.8Q258.1 -1.2 280.1 -0.6L302.0 0.0M301.3 -3.0Q300.2 43.0 300.7 66.0Q301.2 89.0 301.2 112.0Q301.1 135.0 300.7 158.0L300.2 181.0M305.0 175.1Q261.1 177.1 239.1 176.9Q217.1 176.8 195.2 176.2Q173.2 175.6 151.2 175.2Q129.3 174.7 107.3 175.3Q85.4 175.8 63.4 176.0Q41.4 176.3 19.5 175.5L-2.5 174.7M-1.3 180.0Q1.0 133.8 0.2 110.6Q-0.6 87.5 -0.8 64.4Q-1.0 41.2 -1.0 18.1L-1.1 -5.0"/></svg><em class="pk">見本</em><p class="w"><span data-m="who">床に物がたまってしまう<wbr>人</span><span>へ</span></p><p class="nm"><span data-m="name">折りたためる<wbr>収納ボックス</span></p><p class="g"><i>ここがいい！</i><span data-m="good">使わない<wbr>日は、<wbr>ぺたんこになるところ</span></p></div></div><div class="fm"><label class="fd"><span>商品名</span><input type="text" data-f="name" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="例：折りたためる収納ボックス"></label><label class="fd"><span>商品の特徴</span><input type="text" data-f="feat" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="例：たためる、重ねられる"></label><label class="fd"><span>価格帯</span><input type="text" data-f="price" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="例：1,000円台"></label><label class="fd"><span>おすすめしたい人</span><input type="text" data-f="who" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="例：床に物がたまってしまう人"></label><label class="fd"><span>使うシーン</span><input type="text" data-f="when" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="例：タオルやおもちゃの片づけ"></label><label class="fd"><span>自分が良いと思ったポイント</span><input type="text" data-f="good" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="例：使わない日は、ぺたんこになるところ"></label></div><p class="small">価格帯は、<wbr>ChatGPTに<wbr>伝えるための<wbr>メモです。<wbr>投稿には、<wbr>値段を<span class="nw">書きません。</span></p><h3><span class="u"><span class="nw">自分専用の<wbr>リンクを<wbr>作る</span></span></h3><ol class="pl"><li>Amazonの<wbr>アプリで、<wbr>商品の<span class="nw">ページを開く</span></li><li><span class="nw">「共有」の</span><wbr>ボタンを<wbr>押す</li><li><span class="nw">「アソシエイトリンク」の</span><wbr>ボタンを<span class="nw">押して、コピーする</span></li></ol><div class="fg ap" aria-hidden="true"><div class="a1"><div class="a2"><img data-pic src="img/amazon-threads-guide/ph_box.webp" width="800" height="600" alt=""><i class="sh"><svg class="lo ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.800 7.500 12 3.300l4.200 4.200M6 11H5v10h14V11h-1"/></svg></i><i class="pin">2</i></div><div class="a3"><b data-s="name">折りたためる収納ボックス</b><s></s><s></s></div><i class="pin">1</i></div><div class="a4"><p><s class="r"></s><s></s></p><p class="hi"><i class="r"><svg class="lo ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.500V4.500A1.500 1.500 0 0 1 4.500 3h7L21 12.500 12.500 21z"/><circle cx="7.800" cy="7.800" r="1.500"/></svg></i><b>アソシエイト<wbr>リンクを<wbr>コピー</b><i class="pin">3</i></p><p><s class="r"></s><s></s></p></div></div><p class="small">先に、<wbr>アソシエイトに<wbr>登録した<wbr>アカウントで、<wbr>Amazonの<wbr>アプリに<wbr>ログインしておきます。<wbr>ボタンの<wbr>名前は、<wbr>少しちがうことがあります。</p></div></section>
+
+<section class="tn" id="s2"><div class="tr"><img src="img/amazon-threads-guide/s2.webp" width="1170" height="499" alt="下書きの文を、赤いペンで直しているところ" loading="lazy"></div><div class="rl"><p class="tg n"><b>STEP 2</b><i class="bc" aria-hidden="true"></i></p></div><div class="cd"><h2><span class="nw">紹介文を<em><wbr>作る</em></span></h2><p>STEP 1の<wbr>メモが<wbr>入った<wbr>文です。<wbr>コピーして、<wbr>ChatGPTに送ります。</p><div class="pc" id="c1"><h4><svg class="lo gpt" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><span><span class="nw">紹介文を<wbr>作って<wbr>もらう</span></span></h4><div class="pb"><pre id="p1"><span class="l">あなたは、<wbr>Threadsで<wbr>読者の<wbr>興味を<wbr>引く<wbr>商品紹介文を<wbr>作る<wbr>プロの<wbr>SNSライターです。
+</span><span class="l">以下の<wbr>【商品情報】を<wbr>もとに、<wbr>Amazon商品を<wbr>紹介する<wbr>Threads投稿文を<wbr>作成してください。
+</span><span class="l">
+</span><span class="l">【商品情報】
+</span><span class="l h">・商品名：<mark data-k="name"></mark>
+</span><span class="l h">・商品の<wbr>特徴：<mark data-k="feat"></mark>
+</span><span class="l h">・価格帯：<mark data-k="price"></mark>
+</span><span class="l h">・おすすめしたい<wbr>人：<mark data-k="who"></mark>
+</span><span class="l h">・使うシーン：<mark data-k="when"></mark>
+</span><span class="l h">・自分が<wbr>良いと<wbr>思った<wbr>ポイント：<mark data-k="good"></mark>
+</span><span class="l">
+</span><span class="l">【出力の<wbr>条件】
+</span><span class="l h">・最初の<wbr>1文で<wbr>「ちょっと<wbr>気になる」と<wbr>思って<wbr>もらえる<wbr>書き出しにする
+</span><span class="l h">・商品の<wbr>魅力が<wbr>伝わる<wbr>短い<wbr>紹介文にする
+</span><span class="l h">・押し売り感を<wbr>出しすぎず、<wbr>自然な<wbr>口コミ風にする
+</span><span class="l h">・1文を<wbr>短くして、<wbr>スマホで<wbr>読みやすくする
+</span><span class="l h">・絵文字は<wbr>使いすぎず、<wbr>投稿の<wbr>雰囲気に<wbr>合う<wbr>範囲で<wbr>入れる
+</span><span class="l h">・最後に<wbr>「気になる<wbr>人は<wbr>チェックしてみてね」<wbr>程度の<wbr>自然な<wbr>一言を<wbr>入れる
+</span><span class="l h">・実際に<wbr>無い<wbr>効果、<wbr>誇張した<wbr>数字、<wbr>断定的な<wbr>表現は<wbr>使わない
+</span><span class="l h">・【商品情報】に<wbr>書いていない<wbr>体験や<wbr>感想は<wbr>作らない
+</span><span class="l h">・具体的な<wbr>金額は<wbr>書かない</span></pre><button type="button" class="mo" hidden><span>つづきを見る</span></button></div><button type="button" class="cp" data-copy="p1"><b>プロンプトをコピー</b><i class="bc" aria-hidden="true"></i></button></div><a class="bk" href="#memo">メモを書きなおす</a><a class="open" href="https://chatgpt.com/" target="_blank" rel="noopener"><svg class="lo gpt" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><b><span class="nw">ChatGPTを<wbr>開く</span></b></a><div class="fg ct"><p class="fh"><svg class="lo gpt" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><b>ChatGPT</b><em>見本</em></p><p class="me2">コピーした<wbr>文を<wbr>貼って、<wbr>送る</p><div class="an"><p data-s="a">片づけたいのに、<wbr>床に物がたまっていく人へ。</p><p data-s="b">タオルも<wbr>おもちゃも、<wbr>まとめて<wbr>入れておける<wbr>箱です。<span class="nw">重ねて置けます。</span></p><p data-s="x">使わないときは<wbr>コンパクトに<wbr>収納できるのも、<wbr>うれしい<span class="nw">ポイントです。</span></p><p>気になる<wbr>人は<wbr>チェックしてみてね</p></div></div><p class="small">説明図です。<wbr>実際の<wbr>画面とは<span class="nw">少しちがいます。</span></p><h3><span class="u"><span class="nw">自分の言葉に、</span><span class="nw">少し<wbr>直す</span></span></h3><p>そのまま<wbr>投稿しないで、<wbr><span class="nw">「自分なら、<wbr>こう<wbr>言うかも」と</span><wbr>いう<span class="nw">言葉に直します。</span></p><div class="na"><p class="n0">ChatGPTの文</p><p class="n1" data-s="x">使わないときは<wbr>コンパクトに<wbr>収納できるのも、<wbr>うれしい<span class="nw">ポイントです。</span></p><p class="n2">自分なら、こう言うかも</p><p class="n3" data-s="y">使わない<wbr>日は、<wbr>たたむと<wbr>ぺたんこ。<wbr>ここが、<wbr>いいなと<wbr>思いました。</p></div><p>使った感想や、<wbr>いいと<wbr>思った<wbr>理由を<wbr>足すと、<wbr>もっと<wbr>自然になります。<wbr>使っていない<wbr>商品は、<wbr>使ったように<span class="nw">書きません。</span></p><h3><span class="u"><span class="nw">文が<wbr>長いときは</span></span></h3><div class="pc" id="c2"><h4><svg class="lo gpt" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><span><span class="nw">続けて<wbr>送る<wbr>文</span></span></h4><pre id="p2"><span class="l">もっと<wbr>短く、<wbr>スマホで<wbr>読みやすくしてください。</span></pre><button type="button" class="cp" data-copy="p2"><b>この文をコピー</b><i class="bc" aria-hidden="true"></i></button></div></div></section>
+
+<section class="tn" id="s3"><div class="tr"><img src="img/amazon-threads-guide/s3.webp" width="1170" height="556" alt="投稿の画面を出したスマホと、「PR」のPOP。ハートがついている" loading="lazy"></div><div class="rl"><p class="tg n"><b>STEP 3</b><i class="bc" aria-hidden="true"></i></p></div><div class="cd"><h2><span class="nw">Threadsに<em><wbr>投稿する</em></span></h2><a class="open" href="https://www.threads.com/" target="_blank" rel="noopener"><svg class="lo threads" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg><b><span class="nw">Threadsを<wbr>開く</span></b></a><ol class="pl"><li>新しい<wbr>投稿を<wbr>作る</li><li>1行目に<wbr>「PR・AIで<span class="nw">作成」と入れる</span></li><li>直した<wbr>紹介文を<wbr>貼る。<wbr>商品名や、<wbr>ひとことを<span class="nw">足してもよい</span></li><li>最後に、<wbr>自分専用の<wbr>リンクを<wbr>貼る</li><li>投稿する</li></ol><div class="fg cm" aria-hidden="true"><p class="fh"><svg class="lo threads" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg><b>新しい投稿</b><i class="pin">1</i></p><div class="c1"><p class="pr"><em>PR・AIで作成</em><i class="pin">2</i></p><div class="c2"><p data-s="a">片づけたいのに、<wbr>床に物がたまっていく人へ。</p><p class="dd">（紹介文のつづき）</p><i class="pin">3</i></div><p class="lk"><span>自分専用のリンク</span><i class="pin">4</i></p><p class="bt"><b>投稿</b><i class="pin">5</i></p></div></div><p class="small">説明図です。<wbr>実際の<wbr>画面とは<span class="nw">少しちがいます。</span></p><div class="pc" id="c4"><pre id="p4"><span class="l">PR・AIで<wbr>作成</span></pre><button type="button" class="cp" data-copy="p4"><b>1行目の文をコピー</b><i class="bc" aria-hidden="true"></i></button></div><p class="small">写真を<wbr>付けるときは、<wbr>自分で撮ったものにします。</p><h3><span class="u"><span class="nw">1行目の<wbr>表示が、</span><span class="nw">必要なわけ</span></span></h3><dl class="wy"><div><dt>PR</dt><dd>広告だと<wbr>分かるように<wbr>書きます。<wbr>景品表示法と、<wbr>Amazonの<span class="nw">きまりです。</span></dd></div><div><dt>AIで作成</dt><dd>AIで<wbr>作ったものには、<wbr>そう<wbr>分かる<wbr>表示が<wbr>いります。<wbr>2026年4月からの、<wbr>Amazonの<span class="nw">きまりです。</span></dd></div></dl><div class="rc" id="rc"><h4><span class="nw">投稿する<wbr>前に、</span><span class="nw">確かめる</span></h4><label><input type="checkbox"><span>1行目に<wbr><span class="nw">「PR」が</span>ある</span></label><label><input type="checkbox"><span>だれに<wbr>合う<wbr>商品か、<wbr>書いてある</span></label><label><input type="checkbox"><span>値段や<wbr>在庫を、<wbr>書いていない</span></label><label><input type="checkbox"><span>使っていない<wbr>商品を、<wbr>使ったように<span class="nw">書いていない</span></span></label><label><input type="checkbox"><span>写真は、<wbr>自分で撮ったもの</span></label><label><input type="checkbox"><span>リンクを<wbr>押すと、<wbr>その商品が<wbr>開く</span></label><p class="to"><b>確かめた数</b><span><i id="rn">0</i> / 6</span></p><em class="ok" aria-hidden="true">OK</em></div><h3><span class="u"><span class="nw">投稿したら、</span><span class="nw">反応を<wbr>見る</span></span></h3><p>1回で<wbr>終わらせないで、<wbr>少しずつ<wbr>変えながら続けます。<wbr>変えてみるのは、<span class="nw">この3つです。</span></p><ul class="ka"><li>時間</li><li>書き出し</li><li>ジャンル</li></ul><p>反応が良かった<wbr>投稿は、<wbr>次の<wbr>商品選びの<span class="nw">手がかりになります。</span></p></div></section>
+
+<section class="tn" id="fix"><div class="tr"><img src="img/amazon-threads-guide/fix.webp" width="1170" height="460" alt="棚の商品がたおれて、「あれ…？」のPOPが立っている" loading="lazy"></div><div class="rl"><p class="tg"><b>困ったとき</b><i class="bc" aria-hidden="true"></i></p></div><div class="cd"><h2><span class="nw">うまく<wbr>いかないときは</span></h2><div class="qa"><details><summary><span><span class="nw">何を<wbr>選べばいいか、</span><span class="nw">分からない</span></span></summary><div><p>Amazonの<wbr>ランキングや、<wbr>これからの<wbr>季節の<wbr>行事を<wbr>見ます。<wbr>そこから、<wbr>いま必要になりそうな<span class="nw">商品を探します。</span></p></div></details><details><summary><span><span class="nw">売り込みっぽくなる</span></span></summary><div><p class="kp0"><span class="nw">「買って」と</span>は<wbr>書きません。<wbr><span class="nw">「こういう<wbr>人に<wbr>便利そう」と</span><wbr>いう<span class="nw">言い方に変えます。</span></p></div></details><details><summary><span><span class="nw">反応が<wbr>少ない</span></span></summary><div><p>投稿する<wbr>時間、<wbr>書き出し、<wbr>商品の<wbr>ジャンルを、<wbr>少しずつ<span class="nw">変えて試します。</span></p></div></details><details><summary><span><span class="nw">文が<wbr>長くなる</span></span></summary><div><p>ChatGPTに、<wbr><span class="nw">「もっと<wbr>短く、<wbr>スマホで<wbr>読みやすく」と</span><wbr>続けて<wbr>頼みます。<a href="#c2"><span class="nw">送る文はこちら</span></a></p></div></details><details><summary><span><span class="nw">アソシエイトの<wbr>審査に、</span><span class="nw">通らない</span></span></summary><div><p>プロフィールと<wbr>投稿を<wbr>見直します。<wbr>何を<wbr>紹介する<wbr>アカウントか、<wbr>ひと目で<wbr>分かるようにしてから、<wbr>もう<wbr>一度<span class="nw">申し込みます。</span></p></div></details><details><summary><span><span class="nw">リンクを、</span><span class="nw">押してもらえない</span></span></summary><div><p>どんな<wbr>人に、<wbr>どんな<wbr>場面で<wbr>便利かを、くわしく<wbr>書きます。<wbr>その流れで、<span class="nw">リンクを置きます。</span></p></div></details></div></div></section>
+
+<section class="tn" id="check"><div class="tr"><img src="img/amazon-threads-guide/check.webp" width="1170" height="489" alt="黄色い注意の看板と、確かめる紙と、虫めがね" loading="lazy"></div><div class="rl"><p class="tg"><b>始める前に</b><i class="bc" aria-hidden="true"></i></p></div><div class="cd"><h2><span class="nw"><em>確かめて</em><wbr>おくこと</span></h2><h3><span class="u"><span class="nw">Amazonの<wbr>きまり</span></span></h3><p>アソシエイトでは、<wbr>次のことは<span class="nw">できません。</span></p><ul class="dm"><li>自分や<wbr>家族、<wbr>友人に、<wbr>自分の<wbr>リンクから<span class="nw">買ってもらう</span></li><li>Amazonの<wbr>商品写真や<span class="nw">レビューを、写して使う</span></li><li>値段や<wbr>在庫を、<wbr>投稿に<wbr>書く</li><li>リンクを、<wbr>メールや<wbr>DMで<wbr>送る</li><li>リンク付きの<wbr>投稿を、<wbr>お金を<span class="nw">払って広告に出す</span></li></ul><p class="small"><a href="https://affiliate.amazon.co.jp/help/operating/policies/" target="_blank" rel="noopener">Amazonアソシエイトの<wbr>きまり</a>は、<wbr>変わることが<wbr>あります。<wbr>2027年1月に<span class="nw">調べた内容です。</span></p><h3><span class="u"><span class="nw">会社の<wbr>きまり</span></span></h3><p>会社の<wbr>就業規則で、<wbr>副業が<wbr>できるか、<wbr>届け出がいるかを<span class="nw">見ておきます。</span></p><h3><span class="u"><span class="nw">確定申告</span></span></h3><p>会社員の<wbr>場合は、<wbr>副業の<wbr>所得が<wbr>年間20万円を<wbr>超えたら<wbr>確定申告、<wbr>が<wbr>目安です。<wbr>所得は、<wbr>入った<wbr>紹介料から、<wbr>かかった<wbr>費用を<span class="nw">引いた額です。</span></p><p class="small">20万円以下でも、<wbr>住民税の<wbr>申告が<wbr>必要な<wbr>場合が<wbr>あります。<wbr>くわしくは<wbr>専門家に<span class="nw">確認してください。</span></p></div></section>
+
+<section class="tn end">
+<div class="tr"><img src="img/amazon-threads-guide/end.webp" width="1170" height="527" alt="" loading="lazy"><h2 style="left:30.33%;top:8.77%;width:39.34%;height:61.71%;transform:rotate(1.95deg)"><span><span class="nw">まずは、</span><br><span class="nw">1つ<wbr>選ぶ</span></span></h2></div><div class="rl"></div>
+<p>身近な<wbr>商品を<wbr>1つ<wbr>選んで、<wbr>短い<wbr>投稿を<span class="nw">作るところから。</span></p>
+<a class="big" href="#s1"><b>STEP 1を見る</b></a>
+</section>
+</main>
+<footer><!--lg--><aside class="lg lg-end"><p class="lg-q">ほかの始め方も知りたい方へ</p><a class="lg-a" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener"><img src="img/line-gift/guide.webp" width="1200" height="675" alt="ここで特別なご案内です。公式LINEで5大特典を無料プレゼント。5大特典を受け取る" decoding="async"></a><div class="lg-list"><div class="lg-i"><span class="lg-n">1</span><span>いま一番始めやすい<wbr>AIマネタイズ手法</span></div><div class="lg-i"><span class="lg-n">2</span><span>ChatGPT収益化<wbr>プロンプト3選</span></div><div class="lg-i"><span class="lg-n">3</span><span>AIマネタイズ<wbr>神テンプレート</span></div><div class="lg-i"><span class="lg-n">4</span><span>マネタイズのための<wbr>生成AIツール3選</span></div><div class="lg-i"><span class="lg-n">5</span><span>AI×SNSで収益を生む<wbr>リアル事例</span></div></div><a class="lg-a" href="https://utage-system.com/line/open/fgm8BuGtakAp?mtid=f0WFx4w17zIF" target="_blank" rel="noopener"><img src="img/line-gift/button.webp" width="1200" height="480" alt="気になる方は受け取ってください。ここをタップで受け取る" decoding="async"></a></aside><!--/lg-->
+<div class="last"><p>成果や収益を保証するものではありません</p><p>税金や会社のきまりは、状況によって異なります</p></div></footer>
+<script>
+(function(){
+  function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  function id(x){return document.getElementById(x)}
+  function keep(k,v){try{if(v===undefined)return sessionStorage.getItem('azt-'+k)||'';sessionStorage.setItem('azt-'+k,v)}catch(e){return ''}}   // 書いたことは、読みこみ直しても消えない。タブを閉じると消える
+  document.documentElement.classList.add('js');
+  var S={"fan":{"name":"充電式のハンディファン","feat":"手でも机でも使える、音が静かめ","price":"2,000円台","who":"夏の通勤がつらい人","when":"駅までの道、会社の机","good":"持っても、置いても使えるところ","a":"夏の<wbr>通勤、<wbr>駅に<wbr>着く<wbr>ころには<span class=\"nw\">汗だくの人へ。</span>","b":"手で<wbr>持てて、<wbr>会社では<wbr>机にも<wbr>置ける、<wbr>充電式の<wbr>扇風機です。<span class=\"nw\">音は静かめ。</span>","x":"オンでも<wbr>オフでも<wbr>活躍する、<wbr>2WAY仕様が魅力です。","y":"行きは<wbr>手に<wbr>持って、<wbr>着いたら<wbr>机に<wbr>置く。<wbr>ここが、<wbr>いいなと<span class=\"nw\">思いました。</span>","h":{"name":"充電式の<wbr>ハンディファン","who":"夏の<wbr>通勤が<wbr>つらい<wbr>人","good":"持っても、<wbr>置いても<wbr>使えるところ"}},"gift":{"name":"ペアのマグカップ","feat":"並べると絵がつながる、箱入り","price":"3,000円台","who":"結婚祝いに迷っている人","when":"お祝いを渡すとき","good":"2つ並べてみたくなるところ","a":"友だちの<wbr>結婚祝い、<wbr>何にするか<span class=\"nw\">迷っている人へ。</span>","b":"2つ<wbr>並べると、<wbr>ハートの<wbr>絵が<wbr>つながる<wbr>マグカップです。<wbr>リボンの<wbr>ついた<wbr>箱に<span class=\"nw\">入っています。</span>","x":"特別な<wbr>日を<wbr>彩る、<wbr>心温まる<wbr>贈り物に<span class=\"nw\">ぴったりです。</span>","y":"もらったら、<wbr>つい<wbr>並べたくなる。<wbr>ここが、<wbr>いいなと<span class=\"nw\">思いました。</span>","h":{"name":"ペアの<wbr>マグカップ","who":"結婚祝いに<wbr>迷っている<wbr>人","good":"2つ<wbr>並べてみたくなるところ"}},"box":{"name":"折りたためる収納ボックス","feat":"たためる、重ねられる","price":"1,000円台","who":"床に物がたまってしまう人","when":"タオルやおもちゃの片づけ","good":"使わない日は、ぺたんこになるところ","a":"片づけたいのに、<wbr>床に物がたまっていく人へ。","b":"タオルも<wbr>おもちゃも、<wbr>まとめて<wbr>入れておける<wbr>箱です。<span class=\"nw\">重ねて置けます。</span>","x":"使わないときは<wbr>コンパクトに<wbr>収納できるのも、<wbr>うれしい<span class=\"nw\">ポイントです。</span>","y":"使わない<wbr>日は、<wbr>たたむと<wbr>ぺたんこ。<wbr>ここが、<wbr>いいなと<span class=\"nw\">思いました。</span>","h":{"name":"折りたためる<wbr>収納ボックス","who":"床に物がたまってしまう<wbr>人","good":"使わない<wbr>日は、<wbr>ぺたんこになるところ"}},"chop":{"name":"ひもを引く、みじん切り器","feat":"電源がいらない、ふた付き","price":"1,000円台","who":"みじん切りが苦手な人","when":"平日の夕飯づくり","good":"ひもを引くだけなところ","a":"玉ねぎのみじん切りで、<span class=\"nw\">毎回泣いている人へ。</span>","b":"切って<wbr>入れて、<wbr>ひもを<wbr>引くだけで、<wbr>細かくなる<wbr>道具です。<wbr>電源は<span class=\"nw\">いりません。</span>","x":"忙しい<wbr>毎日の<wbr>時短調理を、<wbr>しっかり<span class=\"nw\">サポートしてくれます。</span>","y":"平日の<wbr>夕飯づくりに、<wbr>ちょうどいい。<wbr>ここが、<wbr>いいなと<span class=\"nw\">思いました。</span>","h":{"name":"ひもを<wbr>引く、<wbr>みじん切り器","who":"みじん切りが<wbr>苦手な<wbr>人","good":"ひもを<wbr>引くだけなところ"}}},now='box',n=0,memo={},po=id('po'),btns=all('button[data-p]'),fields=all('[data-f]'),pics=all('[data-pic]');
+  function src(k){return 'img/amazon-threads-guide/ph_'+k+'.webp'}
+  function tidy(t){return t.replace(/[\s\u00a0\u200b]+/g,' ').replace(/^ | $/g,'')}
+
+  // メモ：書いた言葉が、POPと、コピーする文に入る。書いていない所は、POPには見本が出て、コピーする文では空のまま
+  function pop(){
+    var mine=false;
+    all('[data-m]').forEach(function(e){var k=e.dataset.m,v=memo[k];if(v){mine=true;e.textContent=v}else e.innerHTML=S[now].h[k];e.classList.toggle('u1',!!v)});
+    var nm=(memo.name||S[now].name).length,b=all('.pv1 .nm')[0],t=all('.pk')[0];b.classList.toggle('s',nm>11&&nm<=20);b.classList.toggle('xs',nm>20);
+    t.textContent=mine?'あなたのPOP':'見本';t.classList.toggle('mine',mine);
+  }
+  function put(k,v){
+    memo[k]=v=tidy(v);keep(k,v);
+    all('mark[data-k='+k+']').forEach(function(m){m.textContent=v||m.dataset.d});
+    pop();
+  }
+  all('mark[data-k]').forEach(function(m){m.dataset.d=m.textContent});
+  fields.forEach(function(f,i){
+    var k=f.dataset.f,old=keep(k);if(old){f.value=old;put(k,old)}
+    f.addEventListener('input',function(){put(k,f.value)});
+    f.addEventListener('blur',function(){f.value=memo[k]||''});
+    f.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();f.blur()}});
+  });
+
+  // 見本の商品：棚か、ジャンルの札を押すと、投稿の見本・メモの例・ChatGPTの答えの見本が、そろって変わる
+  function show(k){
+    now=k;var d=S[k],i=['fan','gift','box','chop'].indexOf(k);
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.p===k))});
+    all('[data-s]').forEach(function(e){if(e.dataset.s==='name')e.textContent=d.name;else e.innerHTML=d[e.dataset.s]});
+    pics.forEach(function(p){p.src=src(k)});
+    fields.forEach(function(f){if(d[f.dataset.f])f.placeholder='例：'+d[f.dataset.f]});
+    po.style.setProperty('--nx',i%2?'74%':'26%');pop();keep('sample',k);
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.p,me=++n,im=new Image();im.src=src(k);
+      function go(){if(me!==n)return;show(k);po.classList.remove('go');void po.offsetWidth;po.classList.add('go');
+        if(b.closest('.hs')){var q=po.getBoundingClientRect(),d=q.top+190-innerHeight;if(d>0)scrollBy(0,d)}}      // 投稿の見本が画面の下にかくれている時は、見える所まで動かす
+      if(im.decode)Promise.race([im.decode(),new Promise(function(r){setTimeout(r,700)})]).then(go,go);else go();
+    });
+  });
+  var o=keep('sample');if(S[o]&&o!==now)show(o);else pop();
+  function pre(){if(!(navigator.connection||{}).saveData)setTimeout(function(){Object.keys(S).forEach(function(k){var i=new Image();i.fetchPriority='low';i.src=src(k)})},300)}
+  if(document.readyState==='complete')pre();else addEventListener('load',pre);
+
+  // 長いプロンプト：はじめは、メモの言葉が入る所まで見せる（行の場所は、スマホの幅で変わる）
+  all('.pb').forEach(function(d){
+    var b=d.querySelector('.mo'),q=d.querySelector('pre'),ms=all('mark',q),m=ms[ms.length-1].closest('.l');d.classList.add('cl');b.hidden=false;
+    function fit(){if(d.classList.contains('cl')&&m.offsetHeight)q.style.maxHeight=Math.round(m.getBoundingClientRect().bottom-q.getBoundingClientRect().top+74)+'px'}
+    if(window.ResizeObserver){var ro=new ResizeObserver(fit);all('.l',q).forEach(function(l){ro.observe(l)})}
+    addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+    b.addEventListener('click',function(){d.classList.remove('cl');q.style.maxHeight='';b.remove()});
+  });
+
+  // コピー
+  all('button[data-copy]').forEach(function(b){
+    var l=b.querySelector('b'),label=l.textContent,t;
+    l.setAttribute('aria-live','polite');
+    b.addEventListener('click',function(){
+      var text=id(b.dataset.copy).textContent;
+      function done(ok){l.textContent=ok?'コピーしました':'上の文を、長押しでコピー';b.classList.remove('done');void b.offsetWidth;b.classList.toggle('done',ok);clearTimeout(t);t=setTimeout(function(){l.textContent=label;b.classList.remove('done')},2500)}
+      function old(){
+        var a=document.createElement('textarea'),ok=false;a.value=text;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+        document.body.appendChild(a);a.select();a.setSelectionRange(0,text.length);try{ok=document.execCommand('copy')}catch(e){}a.remove();done(ok);
+      }
+      if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true)},old);else old();
+    });
+  });
+
+  // レシート：確かめた数を数えて、ぜんぶ済んだら「OK」のはんこ
+  var rc=id('rc'),cs=all('input',rc);
+  function count(){var c=cs.filter(function(x){return x.checked}).length;id('rn').textContent=c;rc.classList.toggle('all',c===cs.length)}
+  cs.forEach(function(x){x.addEventListener('change',count)});count();
+})();
+</script>
+</body>
+</html>
